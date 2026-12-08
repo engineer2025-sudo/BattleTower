@@ -1,0 +1,110 @@
+[
+  {
+    "Name": "cp_01",
+    "Index": 0,
+    "Label": "Marina Straight",
+    "WorldX_cm": -400,
+    "WorldY_cm": 2200,
+    "YawDegrees": -90,
+    "GateWidth_cm": 1000
+  },
+  {
+    "Name": "cp_02",
+    "Index": 1,
+    "Label": "West Palm Entry",
+    "WorldX_cm": -2000,
+    "WorldY_cm": 2200,
+    "YawDegrees": -90,
+    "GateWidth_cm": 1000
+  },
+  {
+    "Name": "cp_03",
+    "Index": 2,
+    "Label": "La Boutique Approach",
+    "WorldX_cm": -2100,
+    "WorldY_cm": 700,
+    "YawDegrees": 180,
+    "GateWidth_cm": 950
+  },
+  {
+    "Name": "cp_04",
+    "Index": 3,
+    "Label": "Couture Sweep",
+    "WorldX_cm": -1900,
+    "WorldY_cm": -1000,
+    "YawDegrees": 180,
+    "GateWidth_cm": 950
+  },
+  {
+    "Name": "cp_05",
+    "Index": 4,
+    "Label": "Aurum Mart Chicane",
+    "WorldX_cm": -1800,
+    "WorldY_cm": -2600,
+    "YawDegrees": 180,
+    "GateWidth_cm": 950
+  },
+  {
+    "Name": "cp_06",
+    "Index": 5,
+    "Label": "Tower West Hairpin",
+    "WorldX_cm": -1200,
+    "WorldY_cm": -3300,
+    "YawDegrees": 90,
+    "GateWidth_cm": 950
+  },
+  {
+    "Name": "cp_07",
+    "Index": 6,
+    "Label": "Tower Plaza Apex",
+    "WorldX_cm": 1000,
+    "WorldY_cm": -3300,
+    "YawDegrees": 90,
+    "GateWidth_cm": 950
+  },
+  {
+    "Name": "cp_08",
+    "Index": 7,
+    "Label": "Caffè Aurelia Bend",
+    "WorldX_cm": 1900,
+    "WorldY_cm": -2400,
+    "YawDegrees": 0,
+    "GateWidth_cm": 950
+  },
+  {
+    "Name": "cp_09",
+    "Index": 8,
+    "Label": "El Dorado Neon Run",
+    "WorldX_cm": 1900,
+    "WorldY_cm": -900,
+    "YawDegrees": 0,
+    "GateWidth_cm": 950
+  },
+  {
+    "Name": "cp_10",
+    "Index": 9,
+    "Label": "Casino Strip Sprint",
+    "WorldX_cm": 1900,
+    "WorldY_cm": 800,
+    "YawDegrees": 0,
+    "GateWidth_cm": 950
+  },
+  {
+    "Name": "cp_11",
+    "Index": 10,
+    "Label": "Oceanfront Drift",
+    "WorldX_cm": 1500,
+    "WorldY_cm": 3900,
+    "YawDegrees": -90,
+    "GateWidth_cm": 1100
+  },
+  {
+    "Name": "cp_12",
+    "Index": 11,
+    "Label": "Boardwalk Finish Gate",
+    "WorldX_cm": 0,
+    "WorldY_cm": 3900,
+    "YawDegrees": 180,
+    "GateWidth_cm": 1100
+  }
+]

@@ -1,0 +1,106 @@
+{
+  "facts": {
+    "startingLives": 3,
+    "banLevelThreshold": 0,
+    "totalPokedex": 1025,
+    "totalLegendaries": 94,
+    "totalMythicals": 23,
+    "allLegendariesAreMythicals": false,
+    "maxAcesAllowed": 1,
+    "baseStabMultiplier": 1.5,
+    "aceExtraStabMultiplier": 1.5,
+    "fakemonVsConceptualNote": "Fakémon exist directly in Real-Time Battle T.O.W.E.R., whereas Conceptual Fakémon are unimplemented design concepts not active in real-time play."
+  },
+  "types": [
+    {
+      "name": "Normal",
+      "color": "#d4d4c7",
+      "bg": "rgba(168,167,122,0.2)"
+    },
+    {
+      "name": "Fire",
+      "color": "#ff9248",
+      "bg": "rgba(238,129,48,0.22)"
+    },
+    {
+      "name": "Water",
+      "color": "#6390f0",
+      "bg": "rgba(99,144,240,0.22)"
+    },
+    {
+      "name": "Electric",
+      "color": "#f7d02c",
+      "bg": "rgba(247,208,44,0.22)"
+    },
+    {
+      "name": "Grass",
+      "color": "#7ac74c",
+      "bg": "rgba(122,199,76,0.22)"
+    },
+    {
+      "name": "Ice",
+      "color": "#96d9d6",
+      "bg": "rgba(150,217,214,0.22)"
+    },
+    {
+      "name": "Fighting",
+      "color": "#e0534d",
+      "bg": "rgba(194,46,40,0.22)"
+    },
+    {
+      "name": "Poison",
+      "color": "#c86ac6",
+      "bg": "rgba(163,62,161,0.22)"
+    },
+    {
+      "name": "Ground",
+      "color": "#e2bf65",
+      "bg": "rgba(226,191,101,0.22)"
+    },
+    {
+      "name": "Flying",
+      "color": "#a98ff3",
+      "bg": "rgba(169,143,243,0.22)"
+    },
+    {
+      "name": "Psychic",
+      "color": "#f95587",
+      "bg": "rgba(249,85,135,0.22)"
+    },
+    {
+      "name": "Bug",
+      "color": "#a6b91a",
+      "bg": "rgba(166,185,26,0.22)"
+    },
+    {
+      "name": "Rock",
+      "color": "#c8b458",
+      "bg": "rgba(182,161,54,0.22)"
+    },
+    {
+      "name": "Ghost",
+      "color": "#9d7cc7",
+      "bg": "rgba(115,87,151,0.24)"
+    },
+    {
+      "name": "Dragon",
+      "color": "#8f63ff",
+      "bg": "rgba(111,53,252,0.24)"
+    },
+    {
+      "name": "Dark",
+      "color": "#a68c76",
+      "bg": "rgba(112,87,70,0.26)"
+    },
+    {
+      "name": "Steel",
+      "color": "#b7b7ce",
+      "bg": "rgba(183,183,206,0.22)"
+    },
+    {
+      "name": "Fairy",
+      "color": "#f4a5c7",
+      "bg": "rgba(214,133,173,0.22)"
+    }
+  ]
+}

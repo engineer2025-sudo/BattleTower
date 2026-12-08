@@ -1,0 +1,18 @@
+---,Id,DisplayName,Category,RangeTag,Price,AtkBonus,DefBonus,SpdBonus,CritBonus,HealBonus,SynergyClass,Description
+chanook,chanook,Chanook,relic,Mid,540,12,4,8,0.05,0,sharpshooter,Signature Battle T.O.W.E.R. high-velocity tactical launcher favored by veteran climbers.
+pistol,pistol,Pistol,firearm,Mid,260,7,0,5,0.06,0,sharpshooter,Reliable sleek sidearm with quick draw speed and sharp critical accuracy.
+knife,knife,Knife,melee,Close,150,5,0,6,0.04,0,martial_artist,Lightweight carbon-steel blade — fast entry weapon for Floor 1 challengers.
+switchblade,switchblade,Switchblade,melee,Close,320,9,0,9,0.07,0,martial_artist,Spring-loaded boulevard blade built for rapid close-range follow-ups.
+ancient-switchblade,ancient-switchblade,Ancient-Switchblade,relic,Close,780,16,3,12,0.09,0,ancient_artist,Runed switchblade tempered with Ancient Shards — flickers between dimensions.
+lava-sword,lava-sword,Lava-Sword,melee,Close,890,22,2,3,0.06,0,,Molten obsidian broadblade radiating volcanic heat on every slash.
+ancient-shield,ancient-shield,Ancient-Shield,shield,Close,760,4,24,0,0.02,0,ancient_artist,Relic bastion etched with golden seals that heavily fortifies Defense.
+ak-47,ak-47,AK-47,firearm,Long,920,21,0,4,0.08,0,sharpshooter,Heavy full-auto assault platform delivering sustained long-distance pressure.
+greatsword,greatsword,Greatsword,melee,Close,680,20,6,-2,0.05,0,martial_artist,Massive two-handed gilded slab engineered for crushing high-impact blows.
+shuriken,shuriken,Shuriken,thrown,Mid,360,9,0,14,0.08,0,martial_artist,Precision four-point throwing stars balancing speed and rapid crit procs.
+axe,axe,Axe,melee,Close,440,15,2,0,0.05,0,,Heavy double-bevel war axe capable of cleaving armored opponents.
+cursed-anchor,cursed-anchor,Cursed Anchor,relic,Mid,980,24,12,-4,0.04,0,necromancer,Dredged abyssal iron anchor bound in violet chains — immense brute weight.
+doctors-knife,doctors-knife,Doctor's Knife,melee,Close,580,11,4,8,0.07,0.18,doctor,Razor-sterile diamond-edged scalpel boosting healing potency (+18%).
+scythe,scythe,Scythe,relic,Mid,850,19,3,7,0.1,0,necromancer,Crescent reaper scythe — iconic relic of the Necromancer class.
+depins,depins,DEPINS,thrown,Mid,620,13,5,11,0.09,0,,Specialized Battle T.O.W.E.R. tactical needle pins disabling enemy poise.
+kunai,kunai,Kunai,thrown,Mid,390,10,1,13,0.08,0,martial_artist,Balanced ring-pommel shinobi kunai adaptable for melee or thrown strikes.
+isoluney,isoluney,Isoluney,relic,Long,1150,23,9,11,0.11,0,ace,Mythic lunar-frost relic prized by Battle T.O.W.E.R. Apex champions.

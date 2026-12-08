@@ -1,0 +1,80 @@
+[
+  {
+    "Name": "rift-marina-west",
+    "Id": "rift-marina-west",
+    "DisplayName": "Beginner’s Neon Rift",
+    "District": "Sunset Marina West",
+    "DimensionId": "sky_deck",
+    "WorldX_cm": -1400,
+    "WorldY_cm": 4400,
+    "MinLevel": 4,
+    "MaxLevel": 18,
+    "AccentColorHex": "#38e8ff",
+    "SpeciesPool": "taybel|noob|amongus|beginner|frugue|voltgeist"
+  },
+  {
+    "Name": "rift-boutique-garden",
+    "Id": "rift-boutique-garden",
+    "DisplayName": "Emerald Flora Rift",
+    "District": "West Promenade",
+    "DimensionId": "ancient_sanctuary",
+    "WorldX_cm": -2300,
+    "WorldY_cm": 800,
+    "MinLevel": 12,
+    "MaxLevel": 32,
+    "AccentColorHex": "#4ade80",
+    "SpeciesPool": "verdantix|chillmantis|ritrockol|valididdly|wingz07"
+  },
+  {
+    "Name": "rift-casino-alley",
+    "Id": "rift-casino-alley",
+    "DisplayName": "Crimson Edge Rift",
+    "District": "El Dorado South",
+    "DimensionId": "crimson_rift",
+    "WorldX_cm": 2400,
+    "WorldY_cm": 1000,
+    "MinLevel": 22,
+    "MaxLevel": 48,
+    "AccentColorHex": "#fb7185",
+    "SpeciesPool": "solflare|fangborn|discaled|virex|raikitsu"
+  },
+  {
+    "Name": "rift-mart-biosphere",
+    "Id": "rift-mart-biosphere",
+    "DisplayName": "Abyssal Mirror Rift",
+    "District": "Aurum Quarter",
+    "DimensionId": "abyssal_mirror",
+    "WorldX_cm": -2100,
+    "WorldY_cm": -3500,
+    "MinLevel": 30,
+    "MaxLevel": 60,
+    "AccentColorHex": "#60a5fa",
+    "SpeciesPool": "mirelux|magistreel|viscosythe|sed|egnever"
+  },
+  {
+    "Name": "rift-caffe-terrace",
+    "Id": "rift-caffe-terrace",
+    "DisplayName": "Chromatic Spire Rift",
+    "District": "Caffè Aurelia Terrace",
+    "DimensionId": "solar_sanctum",
+    "WorldX_cm": 2200,
+    "WorldY_cm": -3600,
+    "MinLevel": 48,
+    "MaxLevel": 78,
+    "AccentColorHex": "#fbbf24",
+    "SpeciesPool": "ferrumax|umbravex|draghastor|chromatic|isor"
+  },
+  {
+    "Name": "rift-apex-pier",
+    "Id": "rift-apex-pier",
+    "DisplayName": "Apex Sovereign Rift",
+    "District": "Outer North-East Alley",
+    "DimensionId": "crimson_rift",
+    "WorldX_cm": 5600,
+    "WorldY_cm": 4200,
+    "MinLevel": 68,
+    "MaxLevel": 96,
+    "AccentColorHex": "#c084fc",
+    "SpeciesPool": "videochairaquazaex|dayrazaqaz|calyrexhollow|draghastor|chromatic"
+  }
+]

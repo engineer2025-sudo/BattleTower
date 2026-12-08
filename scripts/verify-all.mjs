@@ -1,0 +1,163 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { createServer } from 'vite';
+
+const server = await createServer({
+  logLevel: 'error',
+  server: { middlewareMode: true },
+  appType: 'custom',
+});
+
+let passed = 0;
+function check(label, fn) {
+  fn();
+  passed += 1;
+  console.log(`  [PASS] ${label}`);
+}
+
+try {
+  const vicesMod = await server.ssrLoadModule('/src/data/vices.ts');
+  const canonMod = await server.ssrLoadModule('/src/data/towerCanon.ts');
+  const npcsMod = await server.ssrLoadModule('/src/data/npcs.ts');
+  const wardrobeMod = await server.ssrLoadModule('/src/data/wardrobe.ts');
+  const towerMod = await server.ssrLoadModule('/src/data/tower.ts');
+  const raceMod = await server.ssrLoadModule('/src/data/raceCircuit.ts');
+  const typeChartMod = await server.ssrLoadModule('/src/data/typeChart.ts');
+  const openWorldMod = await server.ssrLoadModule('/src/data/openWorldExtras.ts');
+  const motion3dMod = await server.ssrLoadModule('/src/engine/motion3d.ts');
+
+  console.log('Battle Tower: City of Gold — Comprehensive Verification Suite');
+
+  check('Exactly 7 canonical NPCs (no unrequested characters)', () => {
+    assert.equal(npcsMod.NPC_LIST.length, 7);
+    const names = npcsMod.NPC_LIST.map((n) => n.name);
+    assert.ok(names.includes('Carr'));
+    assert.ok(names.includes('Gentleman Fabian'));
+  });
+
+  check('Exactly 6 core Vices + 23 canonical Real-Time Fakémon = 29 species', () => {
+    const all = Object.values(vicesMod.VICE_SPECIES);
+    assert.equal(all.length, 29);
+    assert.equal(canonMod.TOWER_FAKEMON_LIST.length, 23);
+    const mustInclude = [
+      'Taybel', 'Noob', 'Ritrockol', 'Among Us', 'Frugue', 'Chillmantis',
+      'Fangborn', 'Discaled', 'Magistreel', 'Virex', 'Valididdly', 'Raikitsu',
+      'Viscosythe', 'Wingz07', 'Japanese Symbol for Beginner', 'Draghastor',
+      'Chromatic', 'Videochairaquazaex', 'Egnever', 'sed.____', 'Dayrazaqaz',
+      'Isor', 'Calyrex-Hollow Rider',
+    ];
+    const fkNames = new Set(canonMod.TOWER_FAKEMON_LIST.map((f) => f.name));
+    for (const nm of mustInclude) assert.ok(fkNames.has(nm), `Missing Fakemon: ${nm}`);
+  });
+
+  check('6 Classes, 17 Weapons, 18 Pokémon Types, Pokédex lore (1025/94/23)', () => {
+    assert.equal(canonMod.TOWER_CLASS_LIST.length, 6);
+    assert.equal(canonMod.TOWER_WEAPON_LIST.length, 17);
+    assert.equal(canonMod.POKEMON_TYPES.length, 18);
+    assert.equal(canonMod.TOWER_POKEDEX_FACTS.totalPokedex, 1025);
+    assert.equal(canonMod.TOWER_POKEDEX_FACTS.totalLegendaries, 94);
+    assert.equal(canonMod.TOWER_POKEDEX_FACTS.totalMythicals, 23);
+    assert.equal(canonMod.TOWER_POKEDEX_FACTS.allLegendariesAreMythicals, false);
+  });
+
+  check('18x18 Pokémon Type Chart parity & dual-type edge cases', () => {
+    assert.equal(typeChartMod.TYPE_ORDER.length, 18);
+    assert.equal(typeChartMod.getPokemonTypeMultiplier('Normal', ['Ghost']), 0);
+    assert.equal(typeChartMod.getPokemonTypeMultiplier('Electric', ['Ground']), 0);
+    assert.equal(typeChartMod.getPokemonTypeMultiplier('Dragon', ['Fairy']), 0);
+    assert.equal(typeChartMod.getPokemonTypeMultiplier('Ice', ['Dragon', 'Flying']), 4);
+    assert.equal(typeChartMod.getPokemonTypeMultiplier('Fire', ['Water', 'Dragon']), 0.25);
+  });
+
+  check('5 wearable T-Shirts in La Boutique wardrobe', () => {
+    const tshirts = wardrobeMod.WARDROBE_ITEMS.filter((w) => w.id.startsWith('tshirt-'));
+    assert.equal(tshirts.length, 5);
+  });
+
+  check('10 Battle Tower floors & 12 Race Checkpoints', () => {
+    assert.equal(towerMod.TOWER_FLOORS.length, 10);
+    assert.equal(raceMod.RACE_CHECKPOINTS.length, 12);
+  });
+
+  check('Open-world v4 tables (12 stashes, 4 ramps, 6 rifts, 5 dimensions, 8 contracts)', () => {
+    assert.equal(openWorldMod.WORLD_STASHES.length, 12);
+    assert.equal(openWorldMod.STUNT_RAMPS.length, 4);
+    assert.equal(openWorldMod.WILD_RIFTS.length, 6);
+    assert.equal(Object.keys(openWorldMod.BATTLE_DIMENSIONS).length, 5);
+    assert.equal(openWorldMod.DAILY_CONTRACTS.length, 8);
+    const validNpcIds = new Set(npcsMod.NPC_LIST.map((n) => n.id));
+    for (const c of openWorldMod.DAILY_CONTRACTS) {
+      assert.ok(validNpcIds.has(c.issuerNpcId), `Contract uses unknown NPC: ${c.issuerNpcId}`);
+    }
+  });
+
+  check('Motion3D Mini Engine (cannon-es + Spring1D + VehicleSuspensionRig)', () => {
+    const sp = new motion3dMod.Spring1D(0, 140, 18);
+    for (let i = 0; i < 120; i++) sp.step(1 / 60, 10);
+    assert.ok(Math.abs(sp.value - 10) < 0.05, `Spring failed to converge: ${sp.value}`);
+
+    const mw = new motion3dMod.Motion3DWorld();
+    const initStats = mw.getStats();
+    assert.equal(initStats.totalBodies, 24);
+    assert.equal(initStats.enabled, true);
+    // Simulate a supercar blasting through the golden apex cone at (-26, 0.4, 15.6)
+    const hit = mw.step(1 / 60, -26, 0, 15.6, 28, 0, 2.15, true);
+    assert.ok(hit.hitCount >= 1, 'Expected supercar impulse to strike golden cone');
+    assert.ok(mw.getStats().propHits >= 1);
+    mw.resetProps();
+    mw.dispose();
+  });
+
+  check('HDR Graphics Guard — zero RoomEnvironment imports & linear Reflector shader used', () => {
+    const engineDir = path.resolve('src/engine');
+    const compDir = path.resolve('src/components');
+    const files = [
+      ...fs.readdirSync(engineDir).filter((f) => f.endsWith('.ts')).map((f) => path.join(engineDir, f)),
+      ...fs.readdirSync(compDir).filter((f) => f.endsWith('.tsx')).map((f) => path.join(compDir, f)),
+    ];
+    for (const fp of files) {
+      const txt = fs.readFileSync(fp, 'utf8');
+      assert.ok(!/from\s+['"][^'"]*RoomEnvironment/.test(txt), `Forbidden RoomEnvironment import in ${fp}`);
+    }
+    const cityTxt = fs.readFileSync(path.join(engineDir, 'cityBuilder.ts'), 'utf8');
+    const intTxt = fs.readFileSync(path.join(engineDir, 'interiorBuilder.ts'), 'utf8');
+    assert.ok(cityTxt.includes('createLinearReflectorShader()'));
+    assert.ok(intTxt.includes('createLinearReflectorShader()'));
+  });
+
+  check('UE5 DataTables & C++ source sync check', () => {
+    const dtDir = path.resolve('unreal/BattleTowerUE5/Content/DataTables');
+    const required = [
+      'DT_Vices.json',
+      'DT_Fakemons_Tower.json',
+      'DT_Classes.json',
+      'DT_Weapons.json',
+      'DT_TypeChart_18x18.json',
+      'DT_BattleDimensions.json',
+      'DT_WorldStashes.json',
+      'DT_WildRifts.json',
+      'DT_DailyContracts.json',
+      'DT_GaragePaints.json',
+      'DT_Achievements.json',
+      'DT_SpeciesLore.json',
+      'DT_CityLandmarks.json',
+      'DT_StudyGuide_Exams.json',
+    ];
+    for (const f of required) {
+      const p = path.join(dtDir, f);
+      assert.ok(fs.existsSync(p), `Missing UE5 DataTable: ${f}`);
+      JSON.parse(fs.readFileSync(p, 'utf8'));
+    }
+  });
+
+  check('All 14 bespoke JPEG portraits & key art exist in public/assets/', () => {
+    const assetDir = path.resolve('public/assets');
+    const jpgs = fs.readdirSync(assetDir).filter((f) => f.endsWith('.jpg'));
+    assert.equal(jpgs.length, 14);
+  });
+
+  console.log(`\nAll ${passed} verification checks PASSED.`);
+} finally {
+  await server.close();
+}

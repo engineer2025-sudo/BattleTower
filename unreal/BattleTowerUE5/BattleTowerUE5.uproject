@@ -1,0 +1,25 @@
+{
+  "FileVersion": 3,
+  "EngineAssociation": "5.4",
+  "Category": "",
+  "Description": "Battle T.O.W.E.R.: City of Gold — Unreal Engine 5.4+ Lumen/Nanite C++ & DataTable Starter Project",
+  "Modules": [
+    {
+      "Name": "BattleTowerUE5",
+      "Type": "Runtime",
+      "LoadingPhase": "Default",
+      "AdditionalDependencies": [
+        "Engine",
+        "CoreUObject",
+        "UMG"
+      ]
+    }
+  ],
+  "Plugins": [
+    { "Name": "ModelingToolsEditorMode", "Enabled": true, "TargetAllowList": ["Editor"] },
+    { "Name": "EnhancedInput", "Enabled": true },
+    { "Name": "ChaosVehiclesPlugin", "Enabled": true },
+    { "Name": "Niagara", "Enabled": true },
+    { "Name": "Water", "Enabled": true }
+  ]
+}

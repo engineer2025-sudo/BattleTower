@@ -1,0 +1,74 @@
+[
+  {
+    "Name": "ace",
+    "Id": "ace",
+    "DisplayName": "Ace",
+    "ShortCode": "ACE",
+    "RequiredItemLabel": "NONE (Free Voluntary Class)",
+    "RequiredItemId": "",
+    "RequiredItemQty": 0,
+    "MaxAces": 1,
+    "PassiveLabel": "LOCKED-IN · 1 Ace Max · 2.25× Stacked S.T.A.B. · Tough-Out · +Dodge/+Crit/+Acc",
+    "Summary": "Voluntarily bond with ONE designated Ace Pokémon/Fakémon. Enters LOCKED-IN state granting an omni-boost plus elevated crit rate, toughing-out fatal hits at 1 HP, dodge chance, accuracy, and an extra 1.5× S.T.A.B. multiplier on top of base S.T.A.B. (2.25× total)."
+  },
+  {
+    "Name": "necromancer",
+    "Id": "necromancer",
+    "DisplayName": "Necromancer",
+    "ShortCode": "NECRO",
+    "RequiredItemLabel": "Scythe",
+    "RequiredItemId": "class-scythe",
+    "RequiredItemQty": 1,
+    "MaxAces": 0,
+    "PassiveLabel": "Soul Siphon: Heal 18% of attack damage dealt",
+    "Summary": "Channel spectral scythe energy to siphon life force from opponents on every strike in Battle T.O.W.E.R."
+  },
+  {
+    "Name": "ancient_artist",
+    "Id": "ancient_artist",
+    "DisplayName": "Ancient-Artist",
+    "ShortCode": "ANCIENT",
+    "RequiredItemLabel": "5× Ancient Shards",
+    "RequiredItemId": "ancient-shard",
+    "RequiredItemQty": 5,
+    "MaxAces": 0,
+    "PassiveLabel": "Relic Mastery: +18% Special & Ultimate move damage, +10% DEF",
+    "Summary": "Master forbidden Ancient-Arts forged from five crystallized Ancient Shards, amplifying Special & Ultimate arts."
+  },
+  {
+    "Name": "martial_artist",
+    "Id": "martial_artist",
+    "DisplayName": "Martial-Artist",
+    "ShortCode": "MARTIAL",
+    "RequiredItemLabel": "Scroll",
+    "RequiredItemId": "martial-scroll",
+    "RequiredItemQty": 1,
+    "MaxAces": 0,
+    "PassiveLabel": "Iron Flow: +22% Basic Attack dmg & +10 extra Energy per basic hit",
+    "Summary": "Disciplined close-quarters Martial-Arts unlocked by studying the Sacred Scroll — relentless tempo and rapid Energy generation."
+  },
+  {
+    "Name": "doctor",
+    "Id": "doctor",
+    "DisplayName": "Doctor",
+    "ShortCode": "DOC",
+    "RequiredItemLabel": "Glowing Diamond",
+    "RequiredItemId": "glowing-diamond",
+    "RequiredItemQty": 1,
+    "MaxAces": 0,
+    "PassiveLabel": "Miracle Triage: +35% Healing & +6% Max HP regen each turn",
+    "Summary": "Precision field-medic discipline powered by the Glowing Diamond — superior healing output and end-of-turn recovery."
+  },
+  {
+    "Name": "sharpshooter",
+    "Id": "sharpshooter",
+    "DisplayName": "Sharpshooter",
+    "ShortCode": "SS",
+    "RequiredItemLabel": "Infused Dark Arrow",
+    "RequiredItemId": "infused-dark-arrow",
+    "RequiredItemQty": 1,
+    "MaxAces": 0,
+    "PassiveLabel": "Deadeye Pierce: +16% Crit Rate, +12% Accuracy, ignores 15% enemy DEF",
+    "Summary": "Long-distance precision specialist (SS) unlocked via the Infused Dark Arrow — pierces enemy armor with lethal accuracy."
+  }
+]

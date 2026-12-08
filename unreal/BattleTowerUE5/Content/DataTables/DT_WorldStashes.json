@@ -1,0 +1,122 @@
+[
+  {
+    "Name": "stash-tower-west",
+    "Id": "stash-tower-west",
+    "DisplayName": "Spire West Cache",
+    "District": "Battle Tower Plaza",
+    "WorldX_cm": -2100,
+    "WorldY_cm": -4800,
+    "RewardAurels": 260,
+    "BonusItemId": "ancient-shard"
+  },
+  {
+    "Name": "stash-tower-east",
+    "Id": "stash-tower-east",
+    "DisplayName": "Spire East Cache",
+    "District": "Battle Tower Plaza",
+    "WorldX_cm": 2100,
+    "WorldY_cm": -4800,
+    "RewardAurels": 260,
+    "BonusItemId": ""
+  },
+  {
+    "Name": "stash-north-alley",
+    "Id": "stash-north-alley",
+    "DisplayName": "Penthouse Rear Bullion",
+    "District": "Aurum Quarter",
+    "WorldX_cm": -5600,
+    "WorldY_cm": -4000,
+    "RewardAurels": 300,
+    "BonusItemId": "aurel-orb"
+  },
+  {
+    "Name": "stash-ne-terrace",
+    "Id": "stash-ne-terrace",
+    "DisplayName": "Aurelia Rooftop Drop",
+    "District": "Caffè Aurelia Terrace",
+    "WorldX_cm": 5600,
+    "WorldY_cm": -3600,
+    "RewardAurels": 300,
+    "BonusItemId": "ancient-shard"
+  },
+  {
+    "Name": "stash-boutique-lane",
+    "Id": "stash-boutique-lane",
+    "DisplayName": "Couture Backstreet Case",
+    "District": "La Boutique Row",
+    "WorldX_cm": -5600,
+    "WorldY_cm": -1000,
+    "RewardAurels": 250,
+    "BonusItemId": ""
+  },
+  {
+    "Name": "stash-casino-vault",
+    "Id": "stash-casino-vault",
+    "DisplayName": "High-Roller Drop Box",
+    "District": "El Dorado Plaza",
+    "WorldX_cm": 5700,
+    "WorldY_cm": -800,
+    "RewardAurels": 320,
+    "BonusItemId": "gold-elixir"
+  },
+  {
+    "Name": "stash-west-pass",
+    "Id": "stash-west-pass",
+    "DisplayName": "Palm Alley Trunk",
+    "District": "La Boutique Row",
+    "WorldX_cm": -4200,
+    "WorldY_cm": 700,
+    "RewardAurels": 240,
+    "BonusItemId": "aurel-orb"
+  },
+  {
+    "Name": "stash-east-pass",
+    "Id": "stash-east-pass",
+    "DisplayName": "Velvet Arcade Trunk",
+    "District": "El Dorado Plaza",
+    "WorldX_cm": 4200,
+    "WorldY_cm": 900,
+    "RewardAurels": 240,
+    "BonusItemId": ""
+  },
+  {
+    "Name": "stash-sw-corner",
+    "Id": "stash-sw-corner",
+    "DisplayName": "Riviera West Stash",
+    "District": "Sunset Marina",
+    "WorldX_cm": -5800,
+    "WorldY_cm": 2400,
+    "RewardAurels": 280,
+    "BonusItemId": "solar-shard"
+  },
+  {
+    "Name": "stash-se-corner",
+    "Id": "stash-se-corner",
+    "DisplayName": "Harbor East Stash",
+    "District": "Sunset Marina",
+    "WorldX_cm": 5800,
+    "WorldY_cm": 2600,
+    "RewardAurels": 280,
+    "BonusItemId": "aurel-orb"
+  },
+  {
+    "Name": "stash-marina-west",
+    "Id": "stash-marina-west",
+    "DisplayName": "Boardwalk Pier Gold",
+    "District": "Sunset Marina",
+    "WorldX_cm": -2400,
+    "WorldY_cm": 4600,
+    "RewardAurels": 300,
+    "BonusItemId": ""
+  },
+  {
+    "Name": "stash-marina-east",
+    "Id": "stash-marina-east",
+    "DisplayName": "Yacht Slip Bullion",
+    "District": "Sunset Marina",
+    "WorldX_cm": 2600,
+    "WorldY_cm": 4600,
+    "RewardAurels": 350,
+    "BonusItemId": "sovereign-orb"
+  }
+]

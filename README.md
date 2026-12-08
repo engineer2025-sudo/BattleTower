@@ -1,1 +1,104 @@
-# BattleTower
+# Battle T.O.W.E.R.: City of Gold (v4.1)
+
+A playable **3D luxury monster-battler RPG** inspired by Pokémon companions and GTA 6's golden-hour open-world ambition — built with **Three.js WebGL2 PBR**, a compact **Motion3D Mini Engine** (`cannon-es` rigid-body physics + `motion` `LazyMotion` spring UI), **React 19**, **TypeScript**, and **Tailwind CSS v4**, plus a synced **Unreal Engine 5.4+ starter C++20 & DataTable export** (`unreal/BattleTowerUE5/`).
+
+---
+
+## Quick Start — Play in Browser (WebGL)
+
+```bash
+npm install
+npm run dev
+```
+Open **`http://localhost:5173`** (or click the **Live Preview** URL in Arena).
+On **macOS**, you can also double-click **`Play-BattleTower-Mac.command`** — see **`MACOS_GUIDE.md`** for complete Apple Silicon / Intel, Safari/Chrome Metal WebGL2, Xcode `clang++`, and UE5.4+ Mac setup steps.
+
+Production build (code-split vendor chunks):
+```bash
+npm run build
+npm run preview
+```
+
+Run full verification suite (UE5 DataTable export + `g++ -std=c++20` kernel tests + runtime assertions + production build):
+```bash
+npm run verify
+```
+
+Individual commands:
+```bash
+npm run export:ue5   # Re-export 22 synced UE5 DataTables (JSON & CSV)
+npm run test:cpp     # Compile & run standalone C++20 BattleTowerCore tests
+```
+
+---
+
+## What's Inside (v4.1)
+
+### 1. Startup Flow
+- **Custom Username**
+- **Choose Your Partner**: toggle between the **6 Core Vices** (`Solflare`, `Voltgeist`, `Mirelux`, `Verdantix`, `Umbravex`, `Ferrumax`) and **all 23 Canonical Real-Time Battle T.O.W.E.R. Fakémon**.
+- **Starting Level Choice**:
+  - **Random Roll (1–100)** — animated slot roll from Lv. 1 to Lv. 100.
+  - **Choose Form (1–10)** — manual tier selector where **Form 10 = Level 100 (Sovereign)**.
+
+### 2. Battle T.O.W.E.R. Canon, Assessment I & Final Exam (`[B]` Codex)
+- **3-Lives & Level-0 Ban Law**: Start with **3 Lives**. Losing a battle deducts 1 life; hitting **0 lives** OR dropping to **Level 0** (`level < 1`) triggers the **BANNED from Battle T.O.W.E.R.** screen (with full reset or moderator pardon appeal).
+- **23 Real-Time Fakémon** (with custom procedural 3D PBR models, Stage I–III evolutions, types, and signature moves):
+  `Taybel`, `Noob`, `Ritrockol`, `Among Us`, `Frugue`, `Chillmantis`, `Fangborn`, `Discaled`, `Magistreel`, `Virex`, `Valididdly`, `Raikitsu`, `Viscosythe`, `Wingz07`, `Japanese Symbol for Beginner`, `Draghastor`, `Chromatic`, `Videochairaquazaex`, `Egnever`, `sed.____`, `Dayrazaqaz`, `Isor`, `Calyrex-Hollow Rider`.
+- **6 Canonical Classes & Exact Class-Switch Items**:
+  - **Ace** (`NONE` — strictly **1 Ace max** per squad; activates **`LOCKED-IN`**: `+18%` ATK/DEF omni-boost, **extra `1.5×` S.T.A.B. (`2.25×` stacked)**, `+16%` crit, `16%` dodge, and 1×/battle fatal **1-HP tough-out**).
+  - **Necromancer** (`Scythe` — 18% lifesteal + unlocks `Scythe` weapon).
+  - **Ancient-Artist** (`5× Ancient Shards` — `+18%` special/ultimate damage, `+10%` DEF).
+  - **Martial-Artist** (`Scroll` — `+22%` basic attack damage, `+10` energy).
+  - **Doctor** (`Glowing Diamond` — `+35%` healing, `6%` end-of-turn HP regen).
+  - **Sharpshooter / SS** (`Infused Dark Arrow` — `+16%` crit, ignores `15%` DEF).
+- **17 Player-Accessible Weapons**:
+  `Chanook`, `Pistol`, `Knife`, `Switchblade`, `Ancient-Switchblade`, `Lava-Sword`, `Ancient-Shield`, `AK-47`, `Greatsword`, `Shuriken`, `Axe`, `Cursed Anchor`, `Doctor's Knife`, `Scythe`, `DEPINS`, `Kunai`, `Isoluney`.
+- **18 Canonical Pokémon Types & Lore**: All 18 types, official Pokédex totals (`1,025` species / `94` Legendaries / `23` Mythicals), Real-Time vs. Conceptual Fakémon rule, and Extra Rules topics (Ultra Beasts, Pseudo-Legendaries, Mythicals, Fakémon, Legendaries, Classes, Weapons, Dimensions, Distance, Secret Stats).
+- **Interactive Assessment I & Final Exam Quizzes + Answer Keys**: Pass with `≥ 5/6` to earn Aurels and class-switching items (`+₵500` & `2× Ancient Shard` for Assessment I; `+₵900` & `1× Martial Scroll` for Final Exam).
+
+### 3. The City of Gold & Walk-In 3D Interiors
+- **La Boutique** (Curated by Madame Camille) — Luxury suits, jackets, trousers, eyewear, accessories, and **5 wearable short-sleeve T-Shirts** rendered directly in 3D on your character.
+- **El Dorado Grand Casino** (Viktor Vance) — Playable **Slots**, **Blackjack**, and **Roulette**.
+- **Aurum Vice Mart** (Dr. Maris) — Free squad heals, potions, evolution stones (`Ascendancy Stone`, `Sovereign Catalyst`), class-switching items, and Vice adoption.
+- **Battle Tower (10 Floors)** — Escalating PvE battles up to **Floor 10 (Gentleman Fabian)**.
+- **Carr's 12-Checkpoint Street Race Strip** — Drivable supercars with 1-lap & 2-lap time trials, nitro refills (`+22%`/gate), live split HUD, cyan map markers, and medal payouts (`Carr's Record`, `Gold`, `Silver`, `Bronze`).
+- **Cast** — `Carr`, `Gentleman Fabian`, `Madame Camille`, `Viktor Vance`, `Elena Sol`, `DJ Sol`, and `Dr. Maris` (all 7 NPCs & 6 core Vices include bespoke generated portrait art in `public/assets/`).
+
+### 4. Visual Engine, Motion3D Mini Engine & Controls
+- **Calibrated WebGL2 HDR PBR Pipeline**: Custom twilight-to-amber golden-hour PMREM IBL (`src/engine/hdrHelpers.ts`), physically clamped linear `Reflector` planar mirrors (`createLinearReflectorShader()`), MSAA `HalfFloatType` `EffectComposer`, selective `UnrealBloomPass` (`threshold: 1.55`, `strength: 0.14`), single `OutputPass` (ACES Filmic + sRGB), clamped LDR `CinematicLensShader`, `8×` anisotropic procedural PBR textures, landmark ambient-occlusion contact shadows, Art-Deco crosswalks & brass-trimmed granite curbs, animated shoreline surf foam, and **Graphics Studio (`[G]`)** with live FPS, **ACES Exposure** (`0.55–1.25`), and 1-click **Visual Look Presets** (`Cinematic`, `Moody Noir`, `Vivid Vice`, `Crisp Raw`).
+- **Motion3D Mini Engine (`src/engine/motion3d.ts` + `src/components/MotionProvider.tsx`)**: Compact **59.9 kB gzipped** bundle combining **`cannon-es`** (`SAPBroadphase` + body sleeping, 24 knockable interactive street props — gold apex cones, champagne crates, velvet stanchions, and marina beach balls), second-order damped 3D spring kinematics (`Spring1D` / `Spring3D`, 4-channel supercar suspension pitch/roll/heave + dynamic speed FOV, character turn banking, battle squash-and-stretch + impact hit-stop), and tree-shaken **`motion/react`** (`LazyMotion` + `domAnimation`) spring UI animations.
+- **Open-World Systems**: **AurumOS Smartphone (`[Tab]`)** (Carr's Custom Garage, 8 Daily Contracts, 4-station FM Radio, Snapmatic photo filters, Secret Stats), **6 Wild Dimensional Rifts** (catch Vices/Fakémon with Aurel & Sovereign Orbs), **4 Neon Stunt Jump Ramps**, **12 Golden Vault Stashes**, **5-Star City Spotlight Heat**, rotating **5 Battle Dimensions**, **Distance × Weapon range synergy**, and **full 18×18 Pokémon Type Chart**.
+- **3-Stage Vice Evolutions**: Stage I (Lv. 1, `1.0×`), Stage II (Lv. 30 / Ascendancy Stone, `1.22×`), Stage III (Lv. 65 / Sovereign Catalyst, `1.48×`) with dedicated 3D evolution visuals and celebration overlay.
+
+| Key | Action |
+| --- | --- |
+| `W A S D` / `Arrow Keys` | Walk / Drive supercar |
+| `Shift` | Sprint on foot / V12 Turbo Boost while driving |
+| `Space` (while driving) | Handbrake drift with smoke trails |
+| `Tab` | Open **AurumOS Smartphone** (Garage, Contracts, Radio, Snapmatic, Stats) |
+| `Mouse Drag` / `Q` / `C` | Orbit third-person camera left / right |
+| `Mouse Wheel` | Zoom camera in & out |
+| `E` | Interact (talk to NPCs, enter 3D interiors, Wild Rifts, Carr's Race) |
+| `F` | Enter / Exit nearest supercar |
+| `B` | Open **Battle T.O.W.E.R. Codex** (Exams, 23 Fakémon, 6 Classes, 17 Weapons, 18×18 Types) |
+| `V` | Squad & Storage Box, Inventory, Evolutions & Quests |
+| `T` | **Prestige & Trophies** (36 canonical achievements, 8 ranks, Aurel & Secret Stat rewards) |
+| `L` | **Tactical Matchup Lab** (18×18 Counter Calculator, field notes & 100-trial 1v1 simulator) |
+| `M` | Full City Map (fast-travel, Rifts, Ramps, Stashes & 12 race checkpoints) |
+| `G` | Graphics Studio (Exposure, Look Presets, Motion3D Mini Physics, Weather, Reflections, FPS) |
+| `P` | Toggle clean cinematic Photo Mode |
+| `Esc` | Close active modal |
+
+---
+
+## Unreal Engine 5.4+ Starter Export (`unreal/BattleTowerUE5/`)
+
+Because a cloud web sandbox cannot compile/bundle a multi-gigabyte native UE5 executable inside a browser tab, this repository ships a **real, clean UE5.4+ C++ starter project** pre-configured for **Lumen GI, Hardware Ray-Traced Reflections, Nanite, Virtual Shadow Maps, TSR, Niagara, and Chaos Vehicles** alongside **synced JSON & CSV DataTables** (`npm run export:ue5`).
+
+See **`unreal/BattleTowerUE5/README_UE5.md`** for step-by-step setup in Unreal Engine 5.4+ with Visual Studio 2022 / Xcode.
+
+---
+
+## Note on Scope ("1/5 of GTA 6")
+For transparency: a AAA open-world release like GTA 6 spans millions of lines of proprietary engine/gameplay code, thousands of person-years, and hundreds of gigabytes of photogrammetry, mocap, and licensed audio. Rather than generating fake or bloated filler files, this project focuses on **clean, working, hand-architected code** delivering every requested feature in an immediately playable 3D WebGL RPG — plus a modular UE5.4+ C++ & DataTable foundation ready to scale with Fab/Quixel Megascans and high-poly assets on a workstation GPU.

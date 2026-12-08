@@ -1,0 +1,13 @@
+[
+  {
+    "_instructions": "Add your own custom NPC rows here (and mirror in src/data/customRegistry.ts). Zero unrequested characters are pre-populated.",
+    "Name": "example_slot_replace_me",
+    "DisplayName": "",
+    "Role": "",
+    "District": "",
+    "Greeting": "",
+    "bCanBattle": false,
+    "RewardAurels": 0,
+    "PortraitAsset": ""
+  }
+]

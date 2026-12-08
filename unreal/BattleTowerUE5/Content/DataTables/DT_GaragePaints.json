@@ -1,0 +1,85 @@
+{
+  "paints": [
+    {
+      "name": "Matte Aurum Gold",
+      "hex": "#c49d45",
+      "price": 0
+    },
+    {
+      "name": "Stealth Carbon Black",
+      "hex": "#17171f",
+      "price": 240
+    },
+    {
+      "name": "Riviera Pearl White",
+      "hex": "#eae4d5",
+      "price": 240
+    },
+    {
+      "name": "El Dorado Crimson",
+      "hex": "#b91c3a",
+      "price": 320
+    },
+    {
+      "name": "Solaris Sunset Orange",
+      "hex": "#ea580c",
+      "price": 340
+    },
+    {
+      "name": "Vice Neon Cyan",
+      "hex": "#0891b2",
+      "price": 380
+    },
+    {
+      "name": "Sovereign Amethyst",
+      "hex": "#6d28d9",
+      "price": 420
+    },
+    {
+      "name": "Emerald Monaco",
+      "hex": "#047857",
+      "price": 420
+    }
+  ],
+  "underglows": [
+    {
+      "name": "Aurel Gold",
+      "hex": "#ffd86b",
+      "price": 0
+    },
+    {
+      "name": "Electric Cyan",
+      "hex": "#38e8ff",
+      "price": 180
+    },
+    {
+      "name": "Miami Rose",
+      "hex": "#fb7185",
+      "price": 180
+    },
+    {
+      "name": "Venom Emerald",
+      "hex": "#34d399",
+      "price": 200
+    },
+    {
+      "name": "Astral Violet",
+      "hex": "#c084fc",
+      "price": 220
+    },
+    {
+      "name": "Pure Xenon",
+      "hex": "#ffffff",
+      "price": 240
+    },
+    {
+      "name": "Stealth Off",
+      "hex": "#000000",
+      "price": 0
+    }
+  ],
+  "upgradeCosts": {
+    "2": 650,
+    "3": 1450
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "name": "battletower",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Battle Tower: City of Gold — 3D Luxury Monster-Battler RPG",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0 --port 5173",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview --host 0.0.0.0 --port 4173",
+    "test": "vitest run",
+    "export:ue5": "node scripts/export-ue5-datatables.mjs",
+    "test:cpp": "CXX=\"${CXX:-$(command -v g++ || command -v clang++)}\"; \"$CXX\" -std=c++20 -O2 -Wall -Wextra -Werror tests/cpp/test_battletower_core.cpp -o /tmp/test_battletower_core && /tmp/test_battletower_core && rm -f /tmp/test_battletower_core",
+    "verify": "npm run export:ue5 && npm run test:cpp && npm test && node scripts/verify-all.mjs && npm run build"
+  },
+  "dependencies": {
+    "@fontsource/cinzel": "^5.3.1",
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "@fontsource/outfit": "^5.3.1",
+    "cannon-es": "^0.20.0",
+    "lucide-react": "^1.88.0",
+    "motion": "^15.0.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.187.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  }
+}

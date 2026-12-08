@@ -1,0 +1,74 @@
+[
+  {
+    "Name": "normal",
+    "AttackType": "Normal"
+  },
+  {
+    "Name": "fire",
+    "AttackType": "Fire"
+  },
+  {
+    "Name": "water",
+    "AttackType": "Water"
+  },
+  {
+    "Name": "electric",
+    "AttackType": "Electric"
+  },
+  {
+    "Name": "grass",
+    "AttackType": "Grass"
+  },
+  {
+    "Name": "ice",
+    "AttackType": "Ice"
+  },
+  {
+    "Name": "fighting",
+    "AttackType": "Fighting"
+  },
+  {
+    "Name": "poison",
+    "AttackType": "Poison"
+  },
+  {
+    "Name": "ground",
+    "AttackType": "Ground"
+  },
+  {
+    "Name": "flying",
+    "AttackType": "Flying"
+  },
+  {
+    "Name": "psychic",
+    "AttackType": "Psychic"
+  },
+  {
+    "Name": "bug",
+    "AttackType": "Bug"
+  },
+  {
+    "Name": "rock",
+    "AttackType": "Rock"
+  },
+  {
+    "Name": "ghost",
+    "AttackType": "Ghost"
+  },
+  {
+    "Name": "dragon",
+    "AttackType": "Dragon"
+  },
+  {
+    "Name": "dark",
+    "AttackType": "Dark"
+  },
+  {
+    "Name": "steel",
+    "AttackType": "Steel"
+  },
+  {
+    "Name": "fairy",
+    "AttackType": "Fairy"
+  }
+]

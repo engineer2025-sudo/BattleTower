@@ -1,0 +1,156 @@
+[
+  {
+    "id": "a1-q1",
+    "exam": "assessment1",
+    "question": "What happens when you run out of levels (below 1)?",
+    "options": [
+      "You respawn at Level 1 with half Aurels",
+      "When you reach Level 0, you get BANNED!",
+      "Your Vice automatically evolves",
+      "You are sent to La Boutique"
+    ],
+    "correctIndex": 1,
+    "answerKeyNote": "When you reach level 0, you get banned!"
+  },
+  {
+    "id": "a1-q2",
+    "exam": "assessment1",
+    "question": "What happens when you die and run out of lives?",
+    "options": [
+      "You pay ₵500 at El Dorado Casino",
+      "You just get banned.",
+      "You lose one weapon only",
+      "You drop 1 Tower floor"
+    ],
+    "correctIndex": 1,
+    "answerKeyNote": "You just get banned."
+  },
+  {
+    "id": "a1-q3",
+    "exam": "assessment1",
+    "question": "How many lives do you start with when first starting?",
+    "options": [
+      "1 Life",
+      "3 Lives",
+      "5 Lives",
+      "10 Lives"
+    ],
+    "correctIndex": 1,
+    "answerKeyNote": "3 Lives are allocated incipiently (when first starting)."
+  },
+  {
+    "id": "a1-q4",
+    "exam": "assessment1",
+    "question": "Why can’t you have multiple Ace Pokémon at one time?",
+    "options": [
+      "You need 2 Glowing Diamonds",
+      "Only Floor 10 players can own 2 Aces",
+      "The basic rules of the Ace class forbid having more than one Ace at a time",
+      "Weapons disable secondary Aces"
+    ],
+    "correctIndex": 2,
+    "answerKeyNote": "The basic rules of the Ace class do not allow you to have more than one ace at one time."
+  },
+  {
+    "id": "a1-q5",
+    "exam": "assessment1",
+    "question": "Which item set matches Necromancer, Ancient-Arts, Martial-Arts, Doctor, SS & ACE?",
+    "options": [
+      "Scythe | 5 Ancient Shards | Scroll | Glowing Diamond | Infused Dark Arrow | NONE",
+      "Axe | 3 Ancient Shards | Kunai | Gold Elixir | Pistol | Crown",
+      "Cursed Anchor | 5 Scrolls | Knife | Solar Shard | Shuriken | NONE",
+      "Scythe | 1 Ancient Shard | Scroll | Aether Potion | AK-47 | Glowing Diamond"
+    ],
+    "correctIndex": 0,
+    "answerKeyNote": "Necromancer: Scythe | Ancient-Arts: 5 Ancient Shards | Martial-Arts: Scroll | Doctor: Glowing Diamond | SS: Infused Dark Arrow | ACE: NONE."
+  },
+  {
+    "id": "a1-q6",
+    "exam": "assessment1",
+    "question": "Which of these are ALL official Real-Time Battle T.O.W.E.R. Fakémon?",
+    "options": [
+      "Taybel, Noob, Chillmantis, Videochairaquazaex, Calyrex-Hollow Rider",
+      "Pikachu, Charizard, Mewtwo, Rayquaza",
+      "Taybel, Among Us, Iron Man, Mario",
+      "Chromatic, Egnever, sed.____, Blue-Eyes White Dragon"
+    ],
+    "correctIndex": 0,
+    "answerKeyNote": "All 23 Real-Time Fakémon are registered in the Fakémon Dex tab (Taybel through Calyrex-Hollow Rider)!"
+  },
+  {
+    "id": "fe-q1",
+    "exam": "final",
+    "question": "How much EXTRA S.T.A.B. multiplier does an Ace Pokémon/Fakémon gain on top of existing S.T.A.B.?",
+    "options": [
+      "1.1× extra S.T.A.B.",
+      "1.25× extra S.T.A.B.",
+      "1.5× extra S.T.A.B.",
+      "3.0× extra S.T.A.B."
+    ],
+    "correctIndex": 2,
+    "answerKeyNote": "An Ace gains LOCKED-IN omni-boosts, crit/dodge/accuracy/tough-out bonuses, plus an extra 1.5× S.T.A.B. multiplier on top of their existing S.T.A.B. (2.25× total!)."
+  },
+  {
+    "id": "fe-q2",
+    "exam": "final",
+    "question": "How many total Pokémon are in the official Pokédex?",
+    "options": [
+      "898",
+      "905",
+      "1,008",
+      "1,025"
+    ],
+    "correctIndex": 3,
+    "answerKeyNote": "1,025 Pokémon in the Pokédex."
+  },
+  {
+    "id": "fe-q3",
+    "exam": "final",
+    "question": "How many Legendary and Mythical Pokémon are there?",
+    "options": [
+      "94 Legendary & 23 Mythical",
+      "50 Legendary & 50 Mythical",
+      "23 Legendary & 94 Mythical",
+      "108 Legendary & 18 Mythical"
+    ],
+    "correctIndex": 0,
+    "answerKeyNote": "94 Legendary Pokémon and 23 Mythical Pokémon."
+  },
+  {
+    "id": "fe-q4",
+    "exam": "final",
+    "question": "Garrett thinks all Legendaries are Mythicals. Do you agree with him?",
+    "options": [
+      "Y (Yes)",
+      "N (No — Legendaries and Mythicals are distinct!)"
+    ],
+    "correctIndex": 1,
+    "answerKeyNote": "No (N)! Legendaries (94) and Mythicals (23) are separate official categories."
+  },
+  {
+    "id": "fe-q5",
+    "exam": "final",
+    "question": "What is the key difference between Fakémon and Conceptual Fakémon?",
+    "options": [
+      "Conceptual Fakémon deal double damage",
+      "Fakémon are in Real-Time Battle T.O.W.E.R.",
+      "Only Doctors can use Fakémon",
+      "There is no difference"
+    ],
+    "correctIndex": 1,
+    "answerKeyNote": "Fakémon are active in Real-Time Battle T.O.W.E.R.!"
+  },
+  {
+    "id": "fe-q6",
+    "exam": "final",
+    "question": "How many canonical Pokémon types AND player-accessible Battle T.O.W.E.R. weapons exist?",
+    "options": [
+      "15 Types & 12 Weapons",
+      "18 Types & 17 Weapons",
+      "20 Types & 25 Weapons",
+      "12 Types & 10 Weapons"
+    ],
+    "correctIndex": 1,
+    "answerKeyNote": "18 Pokémon Types (Normal → Fairy) and 17 Player-Accessible Weapons (Chanook → Isoluney)."
+  }
+]

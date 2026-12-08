@@ -1,0 +1,122 @@
+[
+  {
+    "Name": "floor_01",
+    "Floor": 1,
+    "Title": "Marble Lobby Qualifier",
+    "Subtitle": "Floor 01 · Entry Gate",
+    "TrainerName": "Marco Bell",
+    "TrainerRole": "Valet Challenger",
+    "BaseLevel": 5,
+    "RewardAurels": 350,
+    "RewardXp": 240,
+    "TeamSpecies": "verdantix:stg1"
+  },
+  {
+    "Name": "floor_02",
+    "Floor": 2,
+    "Title": "Amber Glass Atrium",
+    "Subtitle": "Floor 02 · Coastal View",
+    "TrainerName": "Sienna Cruz",
+    "TrainerRole": "Marina Stylist",
+    "BaseLevel": 12,
+    "RewardAurels": 480,
+    "RewardXp": 360,
+    "TeamSpecies": "mirelux:stg1"
+  },
+  {
+    "Name": "floor_03",
+    "Floor": 3,
+    "Title": "Midnight Drift Deck",
+    "Subtitle": "Floor 03 · Rival Clash",
+    "TrainerName": "Carr",
+    "TrainerRole": "Midnight Street Rival",
+    "BaseLevel": 20,
+    "RewardAurels": 680,
+    "RewardXp": 520,
+    "TeamSpecies": "voltgeist:stg1|solflare:stg1"
+  },
+  {
+    "Name": "floor_04",
+    "Floor": 4,
+    "Title": "Couture Gallery Salon",
+    "Subtitle": "Floor 04 · Velvet Wing",
+    "TrainerName": "Julian Moreau",
+    "TrainerRole": "Runway Duelist",
+    "BaseLevel": 30,
+    "RewardAurels": 840,
+    "RewardXp": 680,
+    "TeamSpecies": "verdantix:stg1|umbravex:stg1"
+  },
+  {
+    "Name": "floor_05",
+    "Floor": 5,
+    "Title": "The Monocle Conservatory",
+    "Subtitle": "Floor 05 · Aristocrat Duel",
+    "TrainerName": "Gentleman Fabian",
+    "TrainerRole": "Aristocrat & Style Arbiter",
+    "BaseLevel": 42,
+    "RewardAurels": 1150,
+    "RewardXp": 900,
+    "TeamSpecies": "mirelux:stg2|verdantix:stg2"
+  },
+  {
+    "Name": "floor_06",
+    "Floor": 6,
+    "Title": "Bullion Reserve Vault",
+    "Subtitle": "Floor 06 · 24K Fortress",
+    "TrainerName": "Captain Sterling",
+    "TrainerRole": "Gold Vault Warden",
+    "BaseLevel": 54,
+    "RewardAurels": 1400,
+    "RewardXp": 1150,
+    "TeamSpecies": "ferrumax:stg2|voltgeist:stg2"
+  },
+  {
+    "Name": "floor_07",
+    "Floor": 7,
+    "Title": "High-Roller Sky Lounge",
+    "Subtitle": "Floor 07 · VIP Casino Suite",
+    "TrainerName": "Viktor \"Ace\" Vance",
+    "TrainerRole": "El Dorado Director",
+    "BaseLevel": 66,
+    "RewardAurels": 1850,
+    "RewardXp": 1450,
+    "TeamSpecies": "umbravex:stg2|ferrumax:stg2"
+  },
+  {
+    "Name": "floor_08",
+    "Floor": 8,
+    "Title": "Neon Thunder Observatory",
+    "Subtitle": "Floor 08 · Storm Ring",
+    "TrainerName": "Nova Kestrel",
+    "TrainerRole": "Skyline Tactician",
+    "BaseLevel": 78,
+    "RewardAurels": 2300,
+    "RewardXp": 1800,
+    "TeamSpecies": "voltgeist:stg2|mirelux:stg3|solflare:stg3"
+  },
+  {
+    "Name": "floor_09",
+    "Floor": 9,
+    "Title": "Twin Eclipse Terrace",
+    "Subtitle": "Floor 09 · Rematch Summit",
+    "TrainerName": "Carr · Apex Spec",
+    "TrainerRole": "Co-Finalist Rival",
+    "BaseLevel": 88,
+    "RewardAurels": 2900,
+    "RewardXp": 2300,
+    "TeamSpecies": "solflare:stg3|voltgeist:stg3|umbravex:stg3"
+  },
+  {
+    "Name": "floor_10",
+    "Floor": 10,
+    "Title": "The Sovereign Penthouse",
+    "Subtitle": "Floor 10 · GRAND CHAMPION",
+    "TrainerName": "Elena Sol",
+    "TrainerRole": "Gilded Sovereign Champion",
+    "BaseLevel": 96,
+    "RewardAurels": 5000,
+    "RewardXp": 3500,
+    "TeamSpecies": "solflare:stg3|mirelux:stg3|ferrumax:stg3"
+  }
+]
