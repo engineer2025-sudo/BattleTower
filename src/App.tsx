@@ -16,6 +16,7 @@ import { MatchupLabModal } from './components/MatchupLabModal';
 import { OwnerEncounterOverlay } from './components/OwnerEncounterOverlay';
 import { AnikaVirusOverlay } from './components/AnikaVirusOverlay';
 import { AnikaSeriesModal } from './components/AnikaSeriesModal';
+import { TouchControlsOverlay } from './components/TouchControlsOverlay';
 import {
   ANIKA_DEATH_LINES,
   ANIKA_REVIVE_LINES,
@@ -90,13 +91,14 @@ const TOD_ORDER: TimeOfDay[] = ['golden', 'sunset', 'midnight', 'noon'];
 const RADIO_ORDER: RadioStation[] = ['synthwave', 'lounge', 'pulse', 'coast', 'off'];
 
 const DEFAULT_GRAPHICS: GraphicsSettings = {
-  quality: 'ultra',
-  reflections: true,
-  bloomStrength: 0.14,
+  quality: 'high',
+  reflections: false,
+  bloomStrength: 0.1,
   exposure: 0.86,
-  lensFx: true,
+  lensFx: false,
   godRays: true,
   motion3d: true,
+  autoFps: true,
   weather: 'clear',
 };
 
@@ -132,15 +134,27 @@ function migrateSave(raw: Partial<GameSaveState>): GameSaveState | null {
   const q = raw.quality ?? 'ultra';
   const rawG = raw.graphics as Partial<GraphicsSettings> | undefined;
   const hadLegacyBloom = rawG?.exposure === undefined && (rawG?.bloomStrength ?? 0) > 0.25;
-  const mergedGraphics: GraphicsSettings = {
-    ...DEFAULT_GRAPHICS,
-    ...(rawG ?? {}),
-    quality: rawG?.quality ?? q,
-    bloomStrength: hadLegacyBloom
-      ? DEFAULT_GRAPHICS.bloomStrength
-      : Math.min(0.45, Math.max(0, rawG?.bloomStrength ?? DEFAULT_GRAPHICS.bloomStrength)),
-    exposure: Math.min(1.25, Math.max(0.55, rawG?.exposure ?? DEFAULT_GRAPHICS.exposure)),
-  };
+  // One-time upgrade for pre-v5.1 un-tuned Ultra saves that caused ~20 FPS on integrated Mac/mobile GPUs
+  const needsPerfTuning =
+    rawG?.autoFps === undefined &&
+    (rawG?.quality === 'ultra' || q === 'ultra') &&
+    rawG?.reflections !== false;
+  const mergedGraphics: GraphicsSettings = needsPerfTuning
+    ? {
+        ...DEFAULT_GRAPHICS,
+        weather: rawG?.weather ?? 'clear',
+        exposure: Math.min(1.25, Math.max(0.55, rawG?.exposure ?? DEFAULT_GRAPHICS.exposure)),
+      }
+    : {
+        ...DEFAULT_GRAPHICS,
+        ...(rawG ?? {}),
+        quality: rawG?.quality ?? q,
+        autoFps: rawG?.autoFps ?? true,
+        bloomStrength: hadLegacyBloom
+          ? DEFAULT_GRAPHICS.bloomStrength
+          : Math.min(0.45, Math.max(0, rawG?.bloomStrength ?? DEFAULT_GRAPHICS.bloomStrength)),
+        exposure: Math.min(1.25, Math.max(0.55, rawG?.exposure ?? DEFAULT_GRAPHICS.exposure)),
+      };
   const ownedCloth = raw.ownedClothing ?? [
     DEFAULT_OUTFIT.jacket,
     DEFAULT_OUTFIT.trousers,
@@ -403,6 +417,10 @@ export default function App() {
   const [anikaVirusPhase, setAnikaVirusPhase] = useState<'alive' | 'dead' | 'revived'>('alive');
   const [anikaVirusCycle, setAnikaVirusCycle] = useState(0);
   const [anikaBannerText, setAnikaBannerText] = useState('');
+  const [isTouchDevice] = useState(() =>
+    typeof window !== 'undefined' &&
+    ('ontouchstart' in window || navigator.maxTouchPoints > 0 || /iPhone|iPad|iPod|Android/i.test(navigator.userAgent))
+  );
   const ANIKA_MAX_CYCLES = 6;
 
   const canvasMountRef = useRef<HTMLDivElement | null>(null);
@@ -1799,6 +1817,7 @@ export default function App() {
           settings={save.graphics}
           timeOfDay={save.timeOfDay}
           fps={telemetry.fps}
+          perf={telemetry.perf}
           motion3dStats={telemetry.motion3d}
           onChangeSettings={(next) =>
             setSave((prev) => (prev ? { ...prev, graphics: next, quality: next.quality } : prev))
@@ -2034,6 +2053,28 @@ export default function App() {
           onClose={() => setActiveModal(null)}
         />
       )}
+
+      {/* iPhone / iPad Native Virtual Touch Controls */}
+      <TouchControlsOverlay
+        visible={
+          isTouchDevice &&
+          !activeModal &&
+          !activeBattle &&
+          !showOwnerEncounter &&
+          !showRaceStart &&
+          !raceResult &&
+          !evolutionEvent &&
+          !save.isBanned
+        }
+        isDriving={telemetry.isDriving}
+        hasNearbyInteraction={Boolean(telemetry.nearbyInteraction)}
+        interactionLabel={telemetry.nearbyInteraction?.label}
+        onStickChange={(mx, my, b) => engineRef.current?.setVirtualInput(mx, my, b)}
+        onCameraDrag={(dyaw, dpitch) => engineRef.current?.rotateCameraBy(dyaw, dpitch)}
+        onInteract={() => engineRef.current?.triggerTouchInteract()}
+        onToggleVehicle={() => engineRef.current?.triggerTouchVehicle()}
+        onOpenPhone={() => setActiveModal('phone')}
+      />
 
       {/* LIVE ANIKA "AKSHAJ!!" CHASE & ANIKA VIRUS FAKE-DEATH/REVIVE OVERLAY */}
       {!activeBattle && !showOwnerEncounter && (

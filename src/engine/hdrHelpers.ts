@@ -120,3 +120,51 @@ export function buildGoldenHourEnvTexture(pmrem: THREE.PMREMGenerator): THREE.Te
   coolMat.dispose();
   return rt.texture;
 }
+
+/**
+ * Throttles a Three.js planar Reflector's expensive full-scene re-render to once every `everyNFrames`
+ * frames (reusing its cached GPU reflection texture on skipped frames). Cuts mirror CPU/GPU cost
+ * dramatically while preserving crisp wet-asphalt and La Boutique dressing-room reflections.
+ */
+export function throttleReflector(reflector: THREE.Object3D, everyNFrames = 3): void {
+  const orig = reflector.onBeforeRender;
+  let frame = 0;
+  let hasRenderedOnce = false;
+  reflector.onBeforeRender = function (
+    renderer,
+    scene,
+    camera,
+    geometry,
+    material,
+    group
+  ) {
+    frame += 1;
+    if (!hasRenderedOnce || frame % everyNFrames === 0) {
+      hasRenderedOnce = true;
+      orig.call(this, renderer, scene, camera, geometry, material, group);
+    }
+  };
+}
+
+/**
+ * Detects integrated desktop GPUs (e.g. Intel UHD / Iris Plus on MacBook Air), software renderers,
+ * or mobile touch devices so the engine picks bandwidth-friendly FBO/MSAA/shadow defaults.
+ */
+export function detectLowBandwidthGpu(renderer: THREE.WebGLRenderer): boolean {
+  try {
+    const gl = renderer.getContext();
+    const dbg = gl.getExtension('WEBGL_debug_renderer_info');
+    if (dbg) {
+      const name = String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) || '');
+      if (/Intel|SwiftShader|llvmpipe|Software|Mesa|Microsoft Basic/i.test(name)) {
+        return true;
+      }
+    }
+  } catch {
+    // Ignore restricted WebGL contexts
+  }
+  if (typeof navigator !== 'undefined') {
+    if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) return true;
+  }
+  return false;
+}

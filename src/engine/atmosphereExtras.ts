@@ -198,13 +198,11 @@ export function buildAtmosphereExtras(): AtmosphereExtrasHandle {
       pGroup.position.set(px, 0.16, pz);
       const base = new THREE.Mesh(boxGeo, stoneMat);
       base.position.y = 0.28;
-      base.castShadow = true;
       base.receiveShadow = true;
       const rim = new THREE.Mesh(rimGeo, brassMat);
       rim.position.y = 0.56;
       const hedge = new THREE.Mesh(hedgeGeo, hedgeMat);
       hedge.position.y = 0.72;
-      hedge.castShadow = true;
       pGroup.add(base, rim, hedge);
       for (let b = -1; b <= 1; b++) {
         const bud = new THREE.Mesh(budGeo, bloomMat);

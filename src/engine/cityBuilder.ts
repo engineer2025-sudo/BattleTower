@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { Reflector } from 'three/examples/jsm/objects/Reflector.js';
-import { createLinearReflectorShader } from './hdrHelpers';
+import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import { createLinearReflectorShader, throttleReflector } from './hdrHelpers';
 import {
   createContactShadowTexture,
   createMarbleTexture,
@@ -99,59 +100,87 @@ function makeNameSprite(title: string, subtitle: string, accent: string): THREE.
   return sprite;
 }
 
+// Module-shared palm tree PBR materials (avoids 32 duplicate materials & shader switches)
+const SHARED_PALM_TRUNK_MAT = new THREE.MeshStandardMaterial({
+  color: '#4e392a',
+  roughness: 0.9,
+});
+const SHARED_PALM_FROND_MAT = new THREE.MeshStandardMaterial({
+  color: '#1b4730',
+  roughness: 0.65,
+  side: THREE.DoubleSide,
+});
+
 function buildPalmTree(height = 10.5): THREE.Group {
   const g = new THREE.Group();
-  const trunkMat = new THREE.MeshStandardMaterial({
-    color: '#4e392a',
-    roughness: 0.9,
-  });
-  const frondMat = new THREE.MeshStandardMaterial({
-    color: '#1b4730',
-    roughness: 0.65,
-    side: THREE.DoubleSide,
-  });
+  const trunkGeos: THREE.BufferGeometry[] = [];
+  const frondGeos: THREE.BufferGeometry[] = [];
+  const tmpMat = new THREE.Matrix4();
+  const tmpQuat = new THREE.Quaternion();
+  const tmpPos = new THREE.Vector3();
+  const tmpScale = new THREE.Vector3();
+  const tmpEuler = new THREE.Euler();
 
-  const segments = 7;
+  const segments = 6;
   let curX = 0;
   let curY = 0;
   const curveAmt = 0.22;
   for (let i = 0; i < segments; i++) {
     const segH = height / segments;
-    const rBot = 0.34 - i * 0.032;
-    const rTop = 0.31 - i * 0.032;
-    const seg = new THREE.Mesh(new THREE.CylinderGeometry(rTop, rBot, segH + 0.08, 7), trunkMat);
-    seg.position.set(curX, curY + segH / 2, 0);
-    seg.rotation.z = -curveAmt * (i / segments) * 0.45;
-    seg.castShadow = true;
-    g.add(seg);
+    const rBot = 0.34 - i * 0.036;
+    const rTop = 0.30 - i * 0.036;
+    const geo = new THREE.CylinderGeometry(rTop, rBot, segH + 0.08, 6);
+    tmpEuler.set(0, 0, -curveAmt * (i / segments) * 0.45);
+    tmpQuat.setFromEuler(tmpEuler);
+    tmpPos.set(curX, curY + segH / 2, 0);
+    tmpScale.set(1, 1, 1);
+    tmpMat.compose(tmpPos, tmpQuat, tmpScale);
+    geo.applyMatrix4(tmpMat);
+    trunkGeos.push(geo);
     curY += segH;
-    curX += Math.sin(curveAmt * (i / segments)) * 0.36;
+    curX += Math.sin(curveAmt * (i / segments)) * 0.38;
   }
 
-  const crown = new THREE.Group();
-  crown.position.set(curX, curY, 0);
-  g.add(crown);
+  const mergedTrunk = mergeGeometries(trunkGeos, false);
+  trunkGeos.forEach((tg) => tg.dispose());
+  if (mergedTrunk) {
+    const trunkMesh = new THREE.Mesh(mergedTrunk, SHARED_PALM_TRUNK_MAT);
+    trunkMesh.castShadow = true;
+    g.add(trunkMesh);
+  }
 
+  const crownMat = new THREE.Matrix4().makeTranslation(curX, curY, 0);
+  const pivotMat = new THREE.Matrix4();
   const frondCount = 9;
   for (let i = 0; i < frondCount; i++) {
     const a = (i / frondCount) * Math.PI * 2 + (i % 2) * 0.2;
-    const pivot = new THREE.Group();
-    pivot.rotation.y = a;
+    pivotMat.makeRotationY(a).premultiply(crownMat);
 
     const len = 3.2 + (i % 3) * 0.55;
-    const blade1 = new THREE.Mesh(new THREE.ConeGeometry(0.62, len, 4), frondMat);
-    blade1.scale.set(1.0, 1, 0.14);
-    blade1.rotation.x = Math.PI / 2 - 0.32 + (i % 2) * 0.24;
-    blade1.position.set(0, 0.35, len * 0.48);
-    pivot.add(blade1);
+    const b1 = new THREE.ConeGeometry(0.62, len, 4);
+    tmpEuler.set(Math.PI / 2 - 0.32 + (i % 2) * 0.24, 0, 0);
+    tmpQuat.setFromEuler(tmpEuler);
+    tmpPos.set(0, 0.35, len * 0.48);
+    tmpScale.set(1.0, 1, 0.14);
+    tmpMat.compose(tmpPos, tmpQuat, tmpScale).premultiply(pivotMat);
+    b1.applyMatrix4(tmpMat);
+    frondGeos.push(b1);
 
-    const tip = new THREE.Mesh(new THREE.ConeGeometry(0.42, len * 0.65, 4), frondMat);
-    tip.scale.set(1.0, 1, 0.12);
-    tip.rotation.x = Math.PI / 2 + 0.36;
-    tip.position.set(0, 0.18, len * 1.02);
-    pivot.add(tip);
+    const tip = new THREE.ConeGeometry(0.42, len * 0.65, 4);
+    tmpEuler.set(Math.PI / 2 + 0.36, 0, 0);
+    tmpQuat.setFromEuler(tmpEuler);
+    tmpPos.set(0, 0.18, len * 1.02);
+    tmpScale.set(1.0, 1, 0.12);
+    tmpMat.compose(tmpPos, tmpQuat, tmpScale).premultiply(pivotMat);
+    tip.applyMatrix4(tmpMat);
+    frondGeos.push(tip);
+  }
 
-    crown.add(pivot);
+  const mergedFronds = mergeGeometries(frondGeos, false);
+  frondGeos.forEach((fg) => fg.dispose());
+  if (mergedFronds) {
+    const frondMesh = new THREE.Mesh(mergedFronds, SHARED_PALM_FROND_MAT);
+    g.add(frondMesh);
   }
   return g;
 }
@@ -175,10 +204,10 @@ export function buildCityOfGold(scene: THREE.Scene, renderer: THREE.WebGLRendere
   const sunLight = new THREE.DirectionalLight('#ffb566', 1.55);
   sunLight.position.set(-60, 48, -95);
   sunLight.castShadow = true;
-  sunLight.shadow.mapSize.set(2048, 2048);
-  sunLight.shadow.camera.near = 10;
-  sunLight.shadow.camera.far = 260;
-  const d = 80;
+  sunLight.shadow.mapSize.set(1024, 1024);
+  sunLight.shadow.camera.near = 12;
+  sunLight.shadow.camera.far = 230;
+  const d = 66;
   sunLight.shadow.camera.left = -d;
   sunLight.shadow.camera.right = d;
   sunLight.shadow.camera.top = d;
@@ -224,28 +253,30 @@ export function buildCityOfGold(scene: THREE.Scene, renderer: THREE.WebGLRendere
       uniform vec3 uCloudTint;
       varying vec3 vWorldDir;
 
+      // Trig-free fast polynomial hash (avoids slow per-pixel sin() on integrated/mobile GPUs)
       float hash(vec2 p) {
-        return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
+        vec3 p3 = fract(vec3(p.xyx) * 0.1031);
+        p3 += dot(p3, p3.yzx + 33.33);
+        return fract((p3.x + p3.y) * p3.z);
       }
       float noise(vec2 p) {
         vec2 i = floor(p);
         vec2 f = fract(p);
         vec2 u = f * f * (3.0 - 2.0 * f);
         return mix(
-          mix(hash(i + vec2(0.0,0.0)), hash(i + vec2(1.0,0.0)), u.x),
-          mix(hash(i + vec2(0.0,1.0)), hash(i + vec2(1.0,1.0)), u.x),
+          mix(hash(i), hash(i + vec2(1.0, 0.0)), u.x),
+          mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x),
           u.y
         );
       }
-      float fbm(vec2 p) {
-        float v = 0.0;
-        float a = 0.5;
-        for (int i = 0; i < 4; i++) {
-          v += a * noise(p);
-          p *= 2.04;
-          a *= 0.5;
-        }
+      float fbm3(vec2 p) {
+        float v = 0.50 * noise(p);
+        v += 0.28 * noise(p * 2.04);
+        v += 0.15 * noise(p * 4.16);
         return v;
+      }
+      float fbm2(vec2 p) {
+        return 0.62 * noise(p) + 0.32 * noise(p * 2.08);
       }
 
       void main() {
@@ -255,31 +286,33 @@ export function buildCityOfGold(scene: THREE.Scene, renderer: THREE.WebGLRendere
         vec3 col = mix(uHorizonColor, uMidColor, smoothstep(0.0, 0.28, h));
         col = mix(col, uTopColor, smoothstep(0.24, 0.85, h));
 
-        // Subtle atmospheric volumetric horizon bands (softly clamped so sky stays vivid & never washes out!)
+        // Atmospheric golden-hour horizon & sun halo
         float sunAmt = max(dot(dir, normalize(uSunDir)), 0.0);
-        col += uSunColor * pow(sunAmt, 9.0) * 0.22;
-        col += uSunColor * pow(sunAmt, 220.0) * 0.72;
+        float s2 = sunAmt * sunAmt;
+        float s8 = (s2 * s2) * (s2 * s2);
+        col += uSunColor * (s8 * sunAmt) * 0.22;
+        if (sunAmt > 0.94) {
+          col += uSunColor * pow(sunAmt, 200.0) * 0.72;
+        }
 
-        // Dual-layer GTA 6 coastal clouds: puffy lower backlit cumulus + wispy high cirrus
+        // Dual-layer GTA 6 coastal clouds: puffy backlit cumulus + wispy high cirrus (fast ALU)
         if (dir.y > 0.015) {
           float horizonFade = smoothstep(0.015, 0.20, dir.y) * smoothstep(0.92, 0.16, dir.y);
 
-          // Lower cumulus layer with warm sun-facing silver-gold rim lighting
           vec2 uv1 = dir.xz / (dir.y + 0.24) * 1.38 + vec2(uTime * 0.009, -uTime * 0.004);
-          float c1 = fbm(uv1);
-          float c1Sun = fbm(uv1 + normalize(uSunDir.xz + vec2(0.001)) * 0.14);
+          float c1 = fbm3(uv1);
+          float c1Sun = fbm2(uv1 + normalize(uSunDir.xz + vec2(0.001)) * 0.14);
           float edgeRim = clamp((c1 - c1Sun) * 2.6 + 0.35, 0.0, 1.0);
-          float mask1 = smoothstep(0.46, 0.76, c1) * horizonFade;
+          float mask1 = smoothstep(0.42, 0.72, c1) * horizonFade;
           vec3 cloudShadow = mix(uMidColor * 0.58, uCloudTint * 0.72, 0.55);
-          vec3 cloudBright = mix(uCloudTint, uSunColor * 0.96, pow(sunAmt, 2.2) * 0.68 + edgeRim * 0.32);
-          vec3 litCumulus = mix(cloudShadow, cloudBright, smoothstep(0.42, 0.78, c1) * 0.65 + edgeRim * 0.35);
+          vec3 cloudBright = mix(uCloudTint, uSunColor * 0.96, s2 * 0.68 + edgeRim * 0.32);
+          vec3 litCumulus = mix(cloudShadow, cloudBright, smoothstep(0.38, 0.74, c1) * 0.65 + edgeRim * 0.35);
           col = mix(col, litCumulus, mask1 * 0.56);
 
-          // High-altitude wispy cirrus streaks
           vec2 uv2 = dir.xz / (dir.y + 0.14) * vec2(2.8, 1.15) + vec2(uTime * 0.016, uTime * 0.003);
-          float c2 = fbm(uv2);
+          float c2 = fbm2(uv2);
           float mask2 = smoothstep(0.56, 0.84, c2) * smoothstep(0.08, 0.35, dir.y) * smoothstep(0.95, 0.3, dir.y);
-          vec3 litCirrus = mix(uCloudTint * 1.05, uSunColor, 0.38 + pow(sunAmt, 4.0) * 0.4);
+          vec3 litCirrus = mix(uCloudTint * 1.05, uSunColor, 0.38 + (s2 * s2) * 0.4);
           col = mix(col, litCirrus, mask2 * 0.28);
 
           // Subtle twinkling twilight/midnight stars when zenith is dark
@@ -348,8 +381,8 @@ export function buildCityOfGold(scene: THREE.Scene, renderer: THREE.WebGLRendere
         vec3 n = normalize(vec3(nx, 1.0, nz));
 
         vec3 viewDir = normalize(cameraPosition - vWorldPos);
-        float ndv = max(dot(viewDir, n), 0.0);
-        float fresnel = pow(1.0 - ndv, 3.4);
+        float oneMinus = 1.0 - max(dot(viewDir, n), 0.0);
+        float fresnel = oneMinus * oneMinus * oneMinus;
 
         // Coastal turquoise shallow absorption near city island perimeter (~86m radius)
         float shoreDist = max(abs(vWorldPos.x), abs(vWorldPos.z)) - 76.0;
@@ -357,12 +390,18 @@ export function buildCityOfGold(scene: THREE.Scene, renderer: THREE.WebGLRendere
         vec3 turquoise = vec3(0.11, 0.44, 0.52);
         vec3 baseWater = mix(uDeepColor, mix(uShallowColor, turquoise, 0.42), clamp(shallowMask * 0.72 + fresnel * 0.65, 0.0, 1.0));
 
-        // Subtle warm-magenta sunset sky reflection + crisp sparkling sun-path glints
+        // Fast polynomial specular sun-path glints (zero pow() stalls on mobile/Intel GPUs)
         vec3 sunDirN = normalize(uSunDir);
         vec3 refl = reflect(-sunDirN, n);
-        float glintTight = pow(max(dot(refl, viewDir), 0.0), 140.0);
-        float glintBroad = pow(max(dot(refl, viewDir), 0.0), 22.0);
-        float skyBounce = pow(max(dot(reflect(normalize(vec3(-0.25, -0.32, -1.0)), n), viewDir), 0.0), 10.0);
+        float rd = max(dot(refl, viewDir), 0.0);
+        float rd2 = rd * rd;
+        float rd4 = rd2 * rd2;
+        float rd16 = (rd4 * rd4) * (rd4 * rd4);
+        float glintBroad = rd16 * rd4;
+        float glintTight = rd > 0.9 ? (rd16 * rd16 * rd16 * rd16 * rd16 * rd16) : 0.0;
+        float sb = max(dot(reflect(normalize(vec3(-0.25, -0.32, -1.0)), n), viewDir), 0.0);
+        float sb2 = sb * sb;
+        float skyBounce = sb2 * sb2 * sb2 * sb2;
         vec3 col = baseWater + uSunColor * (glintTight * 0.92 + glintBroad * 0.24) + vec3(0.45, 0.24, 0.36) * skyBounce * 0.14 + uShallowColor * fresnel * 0.18;
 
         // Animated shoreline surf foam ripples
@@ -453,15 +492,16 @@ export function buildCityOfGold(scene: THREE.Scene, renderer: THREE.WebGLRendere
   islandBase.receiveShadow = true;
   root.add(islandBase);
 
-  // Physically clamped linear HDR wet-asphalt reflection mirror underneath main Aurelia Boulevard!
+  // Physically clamped linear HDR wet-asphalt reflection mirror (256x256 diffused + 3-frame throttle = 12x faster!)
   const roadReflector = new Reflector(new THREE.PlaneGeometry(46, 98), {
     clipBias: 0.004,
-    textureWidth: 512,
-    textureHeight: 512,
+    textureWidth: 256,
+    textureHeight: 256,
     color: 0x353042,
     multisample: 0,
     shader: createLinearReflectorShader(),
   });
+  throttleReflector(roadReflector, 3);
   roadReflector.rotation.x = -Math.PI / 2;
   roadReflector.position.set(0, -0.008, -2);
   root.add(roadReflector);
@@ -482,31 +522,52 @@ export function buildCityOfGold(scene: THREE.Scene, renderer: THREE.WebGLRendere
   const rail = new THREE.Mesh(new THREE.BoxGeometry(148, 0.14, 0.42), goldMat);
   rail.position.set(0, 1.15, 60.4);
   root.add(rail);
-  for (let x = -70; x <= 70; x += 6) {
-    const post = new THREE.Mesh(new THREE.BoxGeometry(0.4, 1.1, 0.4), marbleMat);
-    post.position.set(x, 0.6, 60.4);
-    root.add(post);
+  {
+    const postXs: number[] = [];
+    for (let x = -70; x <= 70; x += 6) postXs.push(x);
+    const postInst = new THREE.InstancedMesh(new THREE.BoxGeometry(0.4, 1.1, 0.4), marbleMat, postXs.length);
+    const pm = new THREE.Matrix4();
+    postXs.forEach((x, i) => {
+      pm.makeTranslation(x, 0.6, 60.4);
+      postInst.setMatrixAt(i, pm);
+    });
+    postInst.instanceMatrix.needsUpdate = true;
+    root.add(postInst);
   }
 
-  // Painted boulevard glowing gold center line strips
+  // Painted boulevard glowing gold center line strips (single InstancedMesh draw call)
   const laneLineMat = new THREE.MeshStandardMaterial({
     color: '#c9a145',
     emissive: '#8f600f',
     emissiveIntensity: 0.35,
     roughness: 0.2,
   });
-  for (let z = -26; z <= 38; z += 5.5) {
-    if (Math.abs(z) < 11) continue;
-    const dash = new THREE.Mesh(new THREE.PlaneGeometry(0.32, 2.8), laneLineMat);
-    dash.rotation.x = -Math.PI / 2;
-    dash.position.set(0, 0.015, z);
-    root.add(dash);
-  }
-  for (let x = -56; x <= 56; x += 5.5) {
-    const dash = new THREE.Mesh(new THREE.PlaneGeometry(2.8, 0.32), laneLineMat);
-    dash.rotation.x = -Math.PI / 2;
-    dash.position.set(x, 0.015, 22);
-    root.add(dash);
+  {
+    const dashes: { x: number; z: number; rotY: number }[] = [];
+    for (let z = -26; z <= 38; z += 5.5) {
+      if (Math.abs(z) < 11) continue;
+      dashes.push({ x: 0, z, rotY: 0 });
+    }
+    for (let x = -56; x <= 56; x += 5.5) {
+      dashes.push({ x, z: 22, rotY: Math.PI / 2 });
+    }
+    const dashGeo = new THREE.PlaneGeometry(0.32, 2.8);
+    dashGeo.rotateX(-Math.PI / 2);
+    const dashInst = new THREE.InstancedMesh(dashGeo, laneLineMat, dashes.length);
+    const dm = new THREE.Matrix4();
+    const dq = new THREE.Quaternion();
+    const dv = new THREE.Vector3();
+    const ds = new THREE.Vector3(1, 1, 1);
+    const de = new THREE.Euler();
+    dashes.forEach((d, i) => {
+      de.set(0, d.rotY, 0);
+      dq.setFromEuler(de);
+      dv.set(d.x, 0.015, d.z);
+      dm.compose(dv, dq, ds);
+      dashInst.setMatrixAt(i, dm);
+    });
+    dashInst.instanceMatrix.needsUpdate = true;
+    root.add(dashInst);
   }
 
   // Central octagonal marble fountain plaza
@@ -1020,19 +1081,23 @@ export function buildCityOfGold(scene: THREE.Scene, renderer: THREE.WebGLRendere
   casinoSign.position.set(0, 10.6, 9.35);
   casino.add(casinoSign);
 
-  // Animated chase bulbs around marquee
-  for (let i = -9; i <= 9; i += 1.5) {
-    const bulb = new THREE.Mesh(
-      new THREE.SphereGeometry(0.18, 6, 6),
+  // Animated chase bulbs around marquee (3 shared phase materials instead of 13 unique ones!)
+  const casinoBulbMats = [0, 1, 2].map(
+    () =>
       new THREE.MeshStandardMaterial({
         color: '#f2ca74',
         emissive: '#d67e18',
-        emissiveIntensity: 1.2,
+        emissiveIntensity: 0.25,
       })
-    );
+  );
+  const sharedBulbGeo = new THREE.SphereGeometry(0.18, 6, 6);
+  let bulbIdx = 0;
+  for (let i = -9; i <= 9; i += 1.5) {
+    const bulb = new THREE.Mesh(sharedBulbGeo, casinoBulbMats[bulbIdx % 3]);
     bulb.position.set(i, 8.2, 9.5);
     casino.add(bulb);
     casinoBulbs.push(bulb);
+    bulbIdx += 1;
   }
 
   // Vertical neon accent pillars
@@ -1281,14 +1346,28 @@ export function buildCityOfGold(scene: THREE.Scene, renderer: THREE.WebGLRendere
     [-14, 44],
     [14, 44],
   ];
-  lampSpots.forEach(([lx, lz]) => {
-    const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.14, 5.4, 8), darkGoldMat);
-    pole.position.set(lx, 2.7, lz);
-    root.add(pole);
-    const globe = new THREE.Mesh(new THREE.SphereGeometry(0.32, 10, 10), glowGoldMat);
-    globe.position.set(lx, 5.55, lz);
-    root.add(globe);
-  });
+  {
+    const poleInst = new THREE.InstancedMesh(
+      new THREE.CylinderGeometry(0.08, 0.14, 5.4, 7),
+      darkGoldMat,
+      lampSpots.length
+    );
+    const globeInst = new THREE.InstancedMesh(
+      new THREE.SphereGeometry(0.32, 8, 8),
+      glowGoldMat,
+      lampSpots.length
+    );
+    const lm = new THREE.Matrix4();
+    lampSpots.forEach(([lx, lz], i) => {
+      lm.makeTranslation(lx, 2.7, lz);
+      poleInst.setMatrixAt(i, lm);
+      lm.makeTranslation(lx, 5.55, lz);
+      globeInst.setMatrixAt(i, lm);
+    });
+    poleInst.instanceMatrix.needsUpdate = true;
+    globeInst.instanceMatrix.needsUpdate = true;
+    root.add(poleInst, globeInst);
+  }
 
   // === 16. DRIVABLE LUXURY SUPERCARS ===
   const supercars: SupercarHandle[] = SUPERCAR_SPAWNS.map((sp) => {
@@ -1670,6 +1749,8 @@ export function buildCityOfGold(scene: THREE.Scene, renderer: THREE.WebGLRendere
   };
 
   let baseSunIntensity = sunLight.intensity;
+  let particleUploadParity = 0;
+  let particleDtAccum = 0;
   const origUpdateTod = updateTimeOfDay;
   const wrappedUpdateTod = (tod: TimeOfDay, sc: THREE.Scene, r: THREE.WebGLRenderer) => {
     origUpdateTod(tod, sc, r);
@@ -1757,28 +1838,33 @@ export function buildCityOfGold(scene: THREE.Scene, renderer: THREE.WebGLRendere
       bar.position.y = 0.25 + s * 0.5;
     });
 
-    // Animate fountain spray
-    const fArr = fountainParticles.geometry.attributes.position.array as Float32Array;
-    for (let i = 0; i < fpCount; i++) {
-      fArr[i * 3 + 1] += dt * 1.45;
-      if (fArr[i * 3 + 1] > 4.6) {
-        const a = Math.random() * Math.PI * 2;
-        const r = 0.35 + Math.random() * 2.4;
-        fArr[i * 3] = Math.cos(a) * r;
-        fArr[i * 3 + 1] = 0.9;
-        fArr[i * 3 + 2] = Math.sin(a) * r;
+    // Animate fountain spray & golden dust at 30 Hz (halves GPU bufferSubData stalls, identical speed!)
+    particleUploadParity = (particleUploadParity + 1) & 1;
+    particleDtAccum += dt;
+    if (particleUploadParity === 0) {
+      const pdt = particleDtAccum;
+      particleDtAccum = 0;
+      const fArr = fountainParticles.geometry.attributes.position.array as Float32Array;
+      for (let i = 0; i < fpCount; i++) {
+        fArr[i * 3 + 1] += pdt * 1.45;
+        if (fArr[i * 3 + 1] > 4.6) {
+          const a = Math.random() * Math.PI * 2;
+          const r = 0.35 + Math.random() * 2.4;
+          fArr[i * 3] = Math.cos(a) * r;
+          fArr[i * 3 + 1] = 0.9;
+          fArr[i * 3 + 2] = Math.sin(a) * r;
+        }
       }
-    }
-    fountainParticles.geometry.attributes.position.needsUpdate = true;
+      fountainParticles.geometry.attributes.position.needsUpdate = true;
 
-    // Gentle golden dust drift
-    const dArr = goldDust.geometry.attributes.position.array as Float32Array;
-    for (let i = 0; i < dustCount; i++) {
-      dArr[i * 3 + 1] += Math.sin(t + i) * dt * 0.16;
-      dArr[i * 3] += dt * 0.22;
-      if (dArr[i * 3] > 60) dArr[i * 3] = -60;
+      const dArr = goldDust.geometry.attributes.position.array as Float32Array;
+      for (let i = 0; i < dustCount; i++) {
+        dArr[i * 3 + 1] += Math.sin(t + i) * pdt * 0.16;
+        dArr[i * 3] += pdt * 0.22;
+        if (dArr[i * 3] > 60) dArr[i * 3] = -60;
+      }
+      goldDust.geometry.attributes.position.needsUpdate = true;
     }
-    goldDust.geometry.attributes.position.needsUpdate = true;
 
     // Subtle idle breathing & halo animation for living NPCs
     npcAnimHandles.forEach((nh) => {
@@ -1792,12 +1878,11 @@ export function buildCityOfGold(scene: THREE.Scene, renderer: THREE.WebGLRendere
       ring.scale.set(sc, sc, 1);
     });
 
-    // Chase marquee bulbs
-    const activeIdx = Math.floor(t * 7) % casinoBulbs.length;
-    casinoBulbs.forEach((b, i) => {
-      const m = b.material as THREE.MeshStandardMaterial;
-      m.emissiveIntensity = (i + activeIdx) % 3 === 0 ? 1.35 : 0.25;
-    });
+    // Chase marquee bulbs (only updates 3 shared phase materials!)
+    const activePhase = Math.floor(t * 7) % 3;
+    for (let p = 0; p < 3; p++) {
+      casinoBulbMats[p].emissiveIntensity = p === activePhase ? 1.35 : 0.25;
+    }
 
     // Cruising outer traffic loop
     trafficCars.forEach((tc) => {

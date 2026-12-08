@@ -1,0 +1,68 @@
+# 📱 Battle Tower: City of Gold — iPhone & 60 FPS Guide
+
+You now have **TWO** ways to play **Battle Tower: City of Gold** smoothly on your **iPhone** (plus a huge **60 FPS** upgrade on your MacBook Air!):
+
+---
+
+## ⚡ Option 1 — Instant iPhone App over Wi-Fi (0 GB download, works in 10 seconds!)
+
+Best if your Intel MacBook Air doesn't have 15–30 GB free for Xcode.
+
+1. Make sure your **Mac** and **iPhone** are on the **same Wi-Fi**.
+2. On your Mac, double-click **`Play-On-iPhone-WiFi.command`**.
+3. On your iPhone, open **Safari** and enter the `http://192.168.x.x:5179` address printed in Terminal.
+4. *(Optional — makes it a full-screen Home Screen app with the Battle Tower icon!)*
+   - Tap the **Share** button (square with arrow) → **Add to Home Screen** → **Add**.
+5. Play with the new **native-style dual-thumb touch controls**:
+   - **Left thumbstick**: Walk / steer supercar (drag past the outer ring to **sprint / nitro**!)
+   - **Right screen swipe**: Smooth 360° camera orbit
+   - **Right thumb buttons**: Context **Talk / Enter / Race**, **🚗 Drive / Summon Car**, **📱 AurumOS Phone**, **⚡ Boost / Wild Fight**
+
+---
+
+## 🍎 Option 2 — Native Swift + SwiftUI + SceneKit (Metal 60 / 120 FPS) iPhone Game
+
+Located in **`ios/BattleToweriOS/`** — a 100% native iOS 16+ Swift codebase with **zero external dependencies**, using **Apple Metal** directly for locked **60 FPS** (and **120 Hz ProMotion** on iPhone Pro!).
+
+### How to run on your real iPhone (Free Apple ID — no $99 developer account needed!)
+1. Install **Xcode** (14.3, 15, or 16) from the Mac App Store.
+2. Double-click **`Open-iPhone-Xcode.command`** (or open `ios/BattleToweriOS/BattleTower.xcodeproj` directly — no `xcodegen` required!).
+3. Plug in your iPhone via USB and tap **Trust This Computer**.
+4. In Xcode, click the blue **BattleTower** project in the left sidebar → **BattleTower** target → **Signing & Capabilities**:
+   - Check **Automatically manage signing**.
+   - Select your **Apple ID (Personal Team)** under **Team**.
+   - If Xcode says the bundle identifier is taken, change `com.battletower.cityofgold` to something unique like `com.yourname.battletower`.
+5. Pick your iPhone from the device menu at the top of Xcode and hit **⌘R (Run)**.
+6. First launch only on iPhone: **Settings → General → VPN & Device Management → tap your Apple ID → Trust**.
+7. *(Optional)* Run the unit test suite (`BattleTowerCoreTests`) with **`⌘U`** in Xcode or `swift test` inside `ios/BattleToweriOS/`.
+
+### What's included natively in Swift
+- **Full Apple Metal 3D City of Gold** (`CitySceneController.swift`): GTA 6 golden-hour sunset dome, animated wave-shader ocean, yacht, sandy beach, palm boardwalk, Art Deco skyscrapers, towering gold Battle Tower with spinning crown, neon El Dorado Casino, La Boutique, Vice Mart, glowing fountain, **3 drivable supercars w/ nitro**, and **12 glowing race rings**.
+- **All 23 Canonical Real-Time Fakémon** verbatim (zero invented names), 3-stage evolutions, custom procedural avatars, & 3D companion follower.
+- **All 7 User-Given Characters**: `Carr`, `Gentleman Fabian`, `Radiance`, `Lord Context (L)`, `Senior (L)`, `Anika`, and **`THE OWNER`** (complete with his **real 6.42s `owner-recording.wav` voice playback** via `AVAudioPlayer`, live animated audio waveform meter, and 24K golden-spark vanish!).
+- **Anika Live Chase & Anika Virus**: Yells `"AKSHAJ!!"`, chases you through the 3D city, and on touch triggers the hilarious **6-cycle fake death / revive comedy loop** (`3 canonical lives NEVER deducted!`) + **The Anika Series** (6 playable episodes, **`₽54,000,000`** total).
+- **Weak Pokédollar (`₽`) Economy**: `$1.00 USD = ₽10,000`, live USD conversion, **20 weapons** including `Ancient Shards`, `Ancient-Switchblade`, `Ancient Greatsword`, and **`Ancient Sword` = 1 TB DDR5 ECC RAM (`$8,500 USD` / `₽85,000,000`)**.
+- **Complete Battle T.O.W.E.R. Canon**: Full 18×18 type chart, 6 classes & exact switch items, single-Ace `LOCKED-IN` (`2.25×` stacked S.T.A.B.), 3-Lives & Lv. 0 ban, 5 wearable T-shirts + Fabian's Elegance gift, El Dorado Casino (Slots, Blackjack, Roulette), 10-Floor Battle Tower, and 12-question Study Guide Exam (`1,025 / 94 / 23`).
+- **Native Audio & Haptics** (`SoundManager.swift`): `AVAudioPlayer` + procedural `AVAudioEngine` synth + `UIImpactFeedbackGenerator` / `UINotificationFeedbackGenerator`.
+
+---
+
+## 🚀 Why the 20 FPS Problem Won't Happen Again
+
+### On the Native Swift iPhone App (Metal)
+- **Flattened static city skyline**: Over a hundred buildings, palm trunks/fronds, curbs, and signs are flattened via `SCNNode.flattenedClone()` into tiny Metal draw-call batches.
+- **Zero full-scene mirror/reflector passes**: Uses lightweight baked gradient skies and Metal `SCNShaderModifierEntryPoint` ocean waves instead of re-rendering the scene multiple times per frame.
+- **Dynamic thermal & FPS protection**: Watches `ProcessInfo.processInfo.thermalState` **and** a rolling frame-time EMA; automatically trims `contentScaleFactor` if the iPhone warms up or dips below target FPS.
+- **Low-overhead HUD**: SceneKit updates SwiftUI telemetry at **10 Hz** (not 60/120 Hz) to eliminate SwiftUI re-layout stutter.
+- **3 quality presets + ProMotion toggle** in Graphics Studio: `Turbo 60`, `High 60` (default), and `Ultra Metal`, plus a `60 FPS` / `120 Hz ProMotion` frame-rate selector.
+
+### On the Web / Intel MacBook Air Build (Three.js)
+- Fixed the root causes of 20 FPS on Intel UHD/Iris integrated graphics:
+  - Direct rendering bypass when bloom is minimal (saves full-screen post-processing + MSAA resolve passes on low-bandwidth GPUs).
+  - Half-res `UnrealBloomPass` & `samples = 0` on Intel/Safari/mobile GPUs.
+  - Merged 16 palm trees + instanced road dashes, lamp posts, & bollards + 3 shared casino bulb materials.
+  - `1024×1024` `PCFShadowMap` with throttled shadow refresh cadence (`autoUpdate = false`).
+  - Throttled `256×256` road reflector (every 3 frames) & `320×320` interior mirrors (off by default on Smooth preset).
+  - Lightweight polynomial sky/ocean shaders & CSS `blur(5–6px)`.
+  - **Live Auto-FPS Dynamic Resolution Scaler** + **⚡ 60 FPS Turbo** preset in Graphics Studio (`[G]`).
+  - Existing saves with slow defaults are automatically tuned once on first load.

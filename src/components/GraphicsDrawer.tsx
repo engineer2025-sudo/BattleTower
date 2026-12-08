@@ -10,10 +10,18 @@ interface Motion3DTelemetry {
   propHits: number;
 }
 
+interface PerfTelemetry {
+  renderScale: number;
+  drawCalls: number;
+  directRender: boolean;
+  lowBandwidthGpu: boolean;
+}
+
 interface GraphicsDrawerProps {
   settings: GraphicsSettings;
   timeOfDay: TimeOfDay;
   fps: number;
+  perf?: PerfTelemetry;
   motion3dStats?: Motion3DTelemetry;
   onChangeSettings: (next: GraphicsSettings) => void;
   onChangeTime: (tod: TimeOfDay) => void;
@@ -39,6 +47,7 @@ export const GraphicsDrawer: React.FC<GraphicsDrawerProps> = ({
   settings,
   timeOfDay,
   fps,
+  perf,
   motion3dStats,
   onChangeSettings,
   onChangeTime,
@@ -74,8 +83,13 @@ export const GraphicsDrawer: React.FC<GraphicsDrawerProps> = ({
                   GRAPHICS STUDIO
                 </h2>
                 <div className="text-[10px] font-mono-num text-emerald-300">
-                  WEBGL2 PBR · ACES FILMIC · {fps} FPS
+                  WEBGL2 · {perf?.directRender ? 'FAST DIRECT' : 'HDR BLOOM'} · {fps} FPS
                 </div>
+                {perf && (
+                  <div className="text-[9px] font-mono text-white/55">
+                    Scale {perf.renderScale}% · {perf.drawCalls} draw calls
+                  </div>
+                )}
               </div>
             </div>
             <button
@@ -83,6 +97,41 @@ export const GraphicsDrawer: React.FC<GraphicsDrawerProps> = ({
               className="rounded-xl border border-white/15 bg-white/5 p-1.5 text-white/70 hover:text-white cursor-pointer"
             >
               <X className="h-4 w-4" />
+            </button>
+          </div>
+
+          {/* Instant 60 FPS Turbo Boost & Auto-Scaler */}
+          <div className="mt-4 grid grid-cols-2 gap-2">
+            <button
+              onClick={() =>
+                onChangeSettings({
+                  ...settings,
+                  quality: 'balanced',
+                  reflections: false,
+                  lensFx: false,
+                  godRays: false,
+                  bloomStrength: 0,
+                  autoFps: true,
+                })
+              }
+              className="rounded-xl border border-emerald-400/55 bg-emerald-500/20 hover:bg-emerald-500/30 px-3 py-2 text-[11px] font-black uppercase tracking-wider text-emerald-200 cursor-pointer"
+            >
+              ⚡ 60 FPS Turbo
+            </button>
+            <button
+              onClick={() =>
+                onChangeSettings({
+                  ...settings,
+                  autoFps: settings.autoFps === false ? true : false,
+                })
+              }
+              className={`rounded-xl border px-3 py-2 text-[11px] font-bold uppercase tracking-wider cursor-pointer ${
+                settings.autoFps !== false
+                  ? 'border-cyan-400/55 bg-cyan-500/20 text-cyan-100'
+                  : 'border-white/15 bg-black/40 text-white/55'
+              }`}
+            >
+              Auto-FPS: {settings.autoFps !== false ? 'ON' : 'OFF'}
             </button>
           </div>
 

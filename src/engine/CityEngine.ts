@@ -4,7 +4,7 @@ import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
 import { ShaderPass } from 'three/examples/jsm/postprocessing/ShaderPass.js';
 import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
-import { buildGoldenHourEnvTexture } from './hdrHelpers';
+import { buildGoldenHourEnvTexture, detectLowBandwidthGpu } from './hdrHelpers';
 import { buildCityOfGold, type CityHandles } from './cityBuilder';
 import { buildBattleArena, type BattleArenaHandles } from './battleArenaBuilder';
 import { buildAllInteriors, type InteriorsHandle } from './interiorBuilder';
@@ -177,6 +177,18 @@ export class CityEngine {
   private atmosphere: AtmosphereExtrasHandle;
   private motion3d: Motion3DWorld;
   private contextLost = false;
+  private lowBandwidthGpu = false;
+  private useDirectRender = true;
+  private dynamicScale = 1.0;
+  private autoFpsAccum = 0;
+  private autoFpsFrames = 0;
+  private lowFpsStreak = 0;
+  private highFpsStreak = 0;
+  private frameCounter = 0;
+  private shadowEveryNFrames = 2;
+  private virtualMoveX = 0;
+  private virtualMoveY = 0;
+  private virtualBoost = false;
   private hdrTarget: THREE.WebGLRenderTarget;
   private envTex: THREE.Texture;
   private actorVx = 0;
@@ -298,22 +310,28 @@ export class CityEngine {
       antialias: true,
       powerPreference: 'high-performance',
       alpha: false,
+      stencil: false,
     });
-    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    this.lowBandwidthGpu = detectLowBandwidthGpu(this.renderer);
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, this.lowBandwidthGpu ? 1.2 : 1.5));
     this.renderer.setSize(container.clientWidth || window.innerWidth, container.clientHeight || window.innerHeight);
     this.renderer.shadowMap.enabled = true;
-    this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    // Hardware-accelerated 4-tap PCFShadowMap (far faster than 9-tap software PCFSoftShadowMap on Intel/mobile GPUs)
+    this.renderer.shadowMap.type = THREE.PCFShadowMap;
+    this.renderer.shadowMap.autoUpdate = false;
+    this.renderer.shadowMap.needsUpdate = true;
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
     this.renderer.toneMappingExposure = 0.86;
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
+    this.renderer.domElement.classList.add('touch-canvas');
     container.appendChild(this.renderer.domElement);
 
     this.scene = new THREE.Scene();
     this.camera = new THREE.PerspectiveCamera(
       52,
       (container.clientWidth || window.innerWidth) / (container.clientHeight || window.innerHeight),
-      0.2,
-      460
+      0.25,
+      360
     );
 
     // Calibrated Golden-Hour Twilight IBL (replaces blinding 900W white RoomEnvironment cube!)
@@ -368,8 +386,8 @@ export class CityEngine {
       this.renderer.capabilities.isWebGL2 ||
       this.renderer.extensions.has('EXT_color_buffer_half_float');
     const maxSamples =
-      this.renderer.capabilities.isWebGL2 && !isWebKitSafari
-        ? Math.min(4, this.renderer.capabilities.maxSamples || 0)
+      this.renderer.capabilities.isWebGL2 && !isWebKitSafari && !this.lowBandwidthGpu
+        ? Math.min(2, this.renderer.capabilities.maxSamples || 0)
         : 0;
     const hdrTarget = new THREE.WebGLRenderTarget(
       Math.max(1, Math.floor(cw * pr)),
@@ -384,7 +402,13 @@ export class CityEngine {
     this.composer.setPixelRatio(pr);
     this.composer.setSize(cw, ch);
     this.composer.addPass(new RenderPass(this.scene, this.camera));
-    this.bloomPass = new UnrealBloomPass(new THREE.Vector2(cw, ch), 0.14, 0.28, 1.55);
+    // Half-resolution bloom (4x-16x less GPU fillrate, smoother golden-hour glow!)
+    this.bloomPass = new UnrealBloomPass(
+      new THREE.Vector2(Math.max(1, cw >> 1), Math.max(1, ch >> 1)),
+      0.12,
+      0.28,
+      1.55
+    );
     this.composer.addPass(this.bloomPass);
     this.composer.addPass(new OutputPass());
     this.lensPass = new ShaderPass(CinematicLensShader);
@@ -808,18 +832,49 @@ export class CityEngine {
     this.city.setWeather(weather);
   }
 
-  public applyGraphicsSettings(settings: GraphicsSettings) {
-    this.graphics = { ...settings };
-    const maxPr =
-      settings.quality === 'ultra' ? 2 : settings.quality === 'high' ? 1.5 : 1;
-    const pr = Math.min(window.devicePixelRatio || 1, maxPr);
-    this.renderer.setPixelRatio(pr);
-    this.composer.setPixelRatio(pr);
+  private applyScaledPixelRatio() {
+    const baseCap =
+      this.graphics.quality === 'ultra'
+        ? this.lowBandwidthGpu
+          ? 1.35
+          : 1.75
+        : this.graphics.quality === 'high'
+          ? this.lowBandwidthGpu
+            ? 1.05
+            : 1.35
+          : 0.9;
+    const dpr = window.devicePixelRatio || 1;
+    const effectivePr = THREE.MathUtils.clamp(Math.min(dpr, baseCap) * this.dynamicScale, 0.55, 2);
     const cw = Math.max(1, this.container.clientWidth || window.innerWidth);
     const ch = Math.max(1, this.container.clientHeight || window.innerHeight);
-    this.composer.setSize(cw, ch);
-    this.bloomPass.setSize(cw, ch);
+    this.renderer.setPixelRatio(effectivePr);
+    this.renderer.setSize(cw, ch, false);
+    if (!this.useDirectRender) {
+      this.composer.setPixelRatio(effectivePr);
+      this.composer.setSize(cw, ch);
+      this.bloomPass.setSize(Math.max(1, Math.floor(cw * 0.5)), Math.max(1, Math.floor(ch * 0.5)));
+    }
+  }
+
+  public applyGraphicsSettings(settings: GraphicsSettings) {
+    this.graphics = { ...settings };
+    if (settings.autoFps === false) {
+      this.dynamicScale = 1.0;
+    }
+    const wantsBloom = settings.bloomStrength > 0.02;
+    const wantsLens = Boolean(settings.lensFx);
+    // Bypass EffectComposer (saves 64-bit HalfFloat FBO + 11 bloom blur passes!) in Balanced or when bloom & lens FX are off, or on low-bandwidth GPUs unless Ultra
+    this.useDirectRender =
+      settings.quality === 'balanced' ||
+      (!wantsBloom && !wantsLens) ||
+      (this.lowBandwidthGpu && settings.quality === 'high' && !wantsLens && settings.bloomStrength <= 0.14);
+
+    this.shadowEveryNFrames =
+      settings.quality === 'ultra' && !this.lowBandwidthGpu ? 1 : this.lowBandwidthGpu ? 3 : 2;
+    this.applyScaledPixelRatio();
+
     this.renderer.shadowMap.enabled = settings.quality !== 'balanced';
+    this.renderer.shadowMap.needsUpdate = true;
     this.bloomPass.strength = THREE.MathUtils.clamp(settings.bloomStrength, 0, 0.45);
     this.bloomPass.threshold = 1.55;
     this.bloomPass.radius = 0.28;
@@ -830,11 +885,41 @@ export class CityEngine {
       1.3
     );
     this.lensPass.uniforms.uEnabled.value = settings.lensFx ? 1.0 : 0.0;
+    this.lensPass.enabled = Boolean(settings.lensFx);
+    this.bloomPass.enabled = wantsBloom;
     this.city.setReflectionsEnabled(settings.reflections);
     this.interiors.setReflectionsEnabled(settings.reflections);
     this.city.setGodRaysEnabled(settings.godRays);
     this.city.setWeather(settings.weather);
     this.motion3d.setEnabled(settings.motion3d !== false);
+  }
+
+  /** Virtual touch thumbstick input for iPhone / iPad play (moveX: -1..1 right, moveY: -1..1 forward). */
+  public setVirtualInput(moveX: number, moveY: number, boost = false) {
+    this.virtualMoveX = THREE.MathUtils.clamp(moveX, -1, 1);
+    this.virtualMoveY = THREE.MathUtils.clamp(moveY, -1, 1);
+    this.virtualBoost = boost;
+  }
+
+  /** Smooth camera orbit delta for mobile touch drag. */
+  public rotateCameraBy(deltaYaw: number, deltaPitch: number) {
+    if ((this.mode !== 'explore' && this.mode !== 'interior') || this.inputBlocked) return;
+    this.camYaw -= deltaYaw;
+    this.camPitch = THREE.MathUtils.clamp(this.camPitch + deltaPitch, 0.14, 0.88);
+  }
+
+  /** Triggers contextual interact [E] from mobile touch button. */
+  public triggerTouchInteract() {
+    if ((this.mode === 'explore' || this.mode === 'interior') && !this.inputBlocked) {
+      this.triggerInteract();
+    }
+  }
+
+  /** Enters or exits nearest supercar [F] from mobile touch button. */
+  public triggerTouchVehicle() {
+    if (this.mode === 'explore' && !this.inputBlocked) {
+      this.toggleVehicle();
+    }
   }
 
   public resetPhysicsProps() {
@@ -1236,13 +1321,11 @@ export class CityEngine {
   };
 
   private onResize = () => {
-    const w = this.container.clientWidth || window.innerWidth;
-    const h = this.container.clientHeight || window.innerHeight;
+    const w = Math.max(1, this.container.clientWidth || window.innerWidth);
+    const h = Math.max(1, this.container.clientHeight || window.innerHeight);
     this.camera.aspect = w / h;
     this.camera.updateProjectionMatrix();
-    this.renderer.setSize(w, h);
-    this.composer.setSize(w, h);
-    this.bloomPass.setSize(w, h);
+    this.applyScaledPixelRatio();
   };
 
   private bindEvents() {
@@ -1258,6 +1341,18 @@ export class CityEngine {
     el.addEventListener('wheel', this.onWheel, { passive: true });
     el.addEventListener('webglcontextlost', this.onContextLost);
     el.addEventListener('webglcontextrestored', this.onContextRestored);
+  }
+
+  private renderFrame() {
+    this.frameCounter += 1;
+    if (this.renderer.shadowMap.enabled && this.frameCounter % this.shadowEveryNFrames === 0) {
+      this.renderer.shadowMap.needsUpdate = true;
+    }
+    if (this.useDirectRender) {
+      this.renderer.render(this.scene, this.camera);
+    } else {
+      this.composer.render();
+    }
   }
 
   private loop = () => {
@@ -1277,11 +1372,54 @@ export class CityEngine {
       this.fpsAccum = 0;
     }
 
-    this.lensPass.uniforms.uTime.value = this.elapsed;
+    // Live Auto-FPS Dynamic Resolution Scaler (keeps Intel Mac & iPhone locked smooth!)
+    if (this.graphics.autoFps !== false && !document.hidden) {
+      this.autoFpsFrames += 1;
+      this.autoFpsAccum += dt;
+      if (this.autoFpsAccum >= 1.35) {
+        const avg = this.autoFpsFrames / this.autoFpsAccum;
+        this.autoFpsFrames = 0;
+        this.autoFpsAccum = 0;
+        if (avg < 40) {
+          this.lowFpsStreak += 1;
+          this.highFpsStreak = 0;
+          if (this.lowFpsStreak >= 1) {
+            if (!this.useDirectRender && avg < 32) {
+              this.useDirectRender = true;
+            }
+            if (this.dynamicScale > 0.62) {
+              this.dynamicScale = Math.max(0.62, +(this.dynamicScale - 0.14).toFixed(2));
+              this.shadowEveryNFrames = 3;
+              this.applyScaledPixelRatio();
+            } else if (this.renderer.shadowMap.enabled && avg < 28) {
+              this.renderer.shadowMap.enabled = false;
+            }
+          }
+        } else if (avg >= 55 && this.dynamicScale < 1.0) {
+          this.highFpsStreak += 1;
+          this.lowFpsStreak = 0;
+          if (this.highFpsStreak >= 2) {
+            this.dynamicScale = Math.min(1.0, +(this.dynamicScale + 0.08).toFixed(2));
+            this.applyScaledPixelRatio();
+            this.highFpsStreak = 0;
+          }
+        } else {
+          this.lowFpsStreak = 0;
+          this.highFpsStreak = 0;
+        }
+      }
+    }
+
+    if (!this.useDirectRender && this.lensPass.enabled) {
+      this.lensPass.uniforms.uTime.value = this.elapsed;
+    }
 
     if (this.mode === 'interior') {
       this.interiors.update(this.elapsed, dt);
       this.updateInteriorExplore(dt);
+    } else if (this.mode === 'battle') {
+      // Skip updating hidden City of Gold during Battle Arena fights!
+      this.updateBattle(dt);
     } else {
       const focusPos =
         this.drivingCarIdx !== null
@@ -1295,12 +1433,10 @@ export class CityEngine {
         this.updateTitleCamera();
       } else if (this.mode === 'explore') {
         this.updateExplore(dt);
-      } else if (this.mode === 'battle') {
-        this.updateBattle(dt);
       }
     }
 
-    this.composer.render();
+    this.renderFrame();
   };
 
   private updateTitleCamera() {
@@ -1324,6 +1460,8 @@ export class CityEngine {
       if (this.keys.has('a') || this.keys.has('arrowleft')) moveR -= 1;
       if (this.keys.has('q')) this.camYaw += 1.6 * dt;
       if (this.keys.has('c')) this.camYaw -= 1.6 * dt;
+      moveF += this.virtualMoveY;
+      moveR += this.virtualMoveX;
     }
 
     const fwdX = Math.sin(this.camYaw);
@@ -1334,7 +1472,7 @@ export class CityEngine {
     let dx = fwdX * moveF + rightX * moveR;
     let dz = fwdZ * moveF + rightZ * moveR;
     const moving = Math.hypot(dx, dz) > 0.01;
-    const sprinting = this.keys.has('shift') && moving;
+    const sprinting = (this.keys.has('shift') || this.virtualBoost) && moving;
     const speed = sprinting ? 9.8 : 6.4;
 
     if (moving) {
@@ -1472,9 +1610,15 @@ export class CityEngine {
         if (this.keys.has('s') || this.keys.has('arrowdown')) throttle -= 1;
         if (this.keys.has('a') || this.keys.has('arrowleft')) steer += 1;
         if (this.keys.has('d') || this.keys.has('arrowright')) steer -= 1;
+        throttle = THREE.MathUtils.clamp(throttle + this.virtualMoveY, -1, 1);
+        steer = THREE.MathUtils.clamp(steer - this.virtualMoveX, -1, 1);
       }
 
-      const wantsBoost = !this.inputBlocked && !lockedByCountdown && this.keys.has('shift') && throttle > 0;
+      const wantsBoost =
+        !this.inputBlocked &&
+        !lockedByCountdown &&
+        (this.keys.has('shift') || this.virtualBoost) &&
+        throttle > 0;
       const canBoost = this.raceState === 'racing' ? this.raceNitro > 2 : true;
       const boosting = wantsBoost && canBoost;
       const handbrake = !this.inputBlocked && !lockedByCountdown && this.keys.has(' ');
@@ -1751,6 +1895,8 @@ export class CityEngine {
         if (this.keys.has('a') || this.keys.has('arrowleft')) moveR -= 1;
         if (this.keys.has('q')) this.camYaw += 1.6 * dt;
         if (this.keys.has('c')) this.camYaw -= 1.6 * dt;
+        moveF = THREE.MathUtils.clamp(moveF + this.virtualMoveY, -1, 1);
+        moveR = THREE.MathUtils.clamp(moveR + this.virtualMoveX, -1, 1);
       }
 
       const fwdX = Math.sin(this.camYaw);
@@ -1761,7 +1907,7 @@ export class CityEngine {
       let dx = fwdX * moveF + rightX * moveR;
       let dz = fwdZ * moveF + rightZ * moveR;
       const moving = Math.hypot(dx, dz) > 0.01;
-      const sprinting = this.keys.has('shift') && moving;
+      const sprinting = (this.keys.has('shift') || this.virtualBoost) && moving;
       const speed = sprinting ? 14.2 : 8.4;
 
       const prevYaw = this.playerYaw;
@@ -1987,6 +2133,12 @@ export class CityEngine {
             }
           : { active: false, distance: 99, line: '' },
         ownerPresent: this.ownerPresent && !this.ownerVanishing,
+        perf: {
+          renderScale: Math.round(this.dynamicScale * 100),
+          drawCalls: this.renderer.info.render.calls,
+          directRender: this.useDirectRender,
+          lowBandwidthGpu: this.lowBandwidthGpu,
+        },
       });
     }
   }

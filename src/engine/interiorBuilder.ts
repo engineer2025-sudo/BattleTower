@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { Reflector } from 'three/examples/jsm/objects/Reflector.js';
-import { createLinearReflectorShader } from './hdrHelpers';
+import { createLinearReflectorShader, throttleReflector } from './hdrHelpers';
 import { createMarbleTexture, createSignTexture } from './textures';
 import { buildCharacterModel } from './characterModels';
 import { animateVice, buildViceModel, type AnimatedViceHandle } from './viceModels';
@@ -127,15 +127,16 @@ export function buildAllInteriors(): InteriorsHandle {
   bSpot3.position.set(6, 5.2, -5);
   bGroup.add(bSpot3);
 
-  // Calibrated linear planar mirror reflection under subtle translucent marble overlay
+  // Calibrated linear planar mirror reflection (320x320 + 2-frame throttle = 5x faster!)
   const bFloorMirror = new Reflector(new THREE.PlaneGeometry(24, 22), {
     clipBias: 0.003,
-    textureWidth: 512,
-    textureHeight: 512,
+    textureWidth: 320,
+    textureHeight: 320,
     color: 0x453e34,
     multisample: 0,
     shader: createLinearReflectorShader(),
   });
+  throttleReflector(bFloorMirror, 2);
   bFloorMirror.rotation.x = -Math.PI / 2;
   bFloorMirror.position.y = 0.002;
   bGroup.add(bFloorMirror);
@@ -188,12 +189,13 @@ export function buildAllInteriors(): InteriorsHandle {
   // Floor-to-ceiling gilded wall dressing MIRROR reflecting the actual player & Vice!
   const wallMirror = new Reflector(new THREE.PlaneGeometry(7.2, 5.2), {
     clipBias: 0.003,
-    textureWidth: 512,
-    textureHeight: 512,
+    textureWidth: 320,
+    textureHeight: 320,
     color: 0x7c766e,
     multisample: 0,
     shader: createLinearReflectorShader(),
   });
+  throttleReflector(wallMirror, 2);
   wallMirror.position.set(0, 3.0, -10.65);
   bGroup.add(wallMirror);
   bReflectors.push(wallMirror);
@@ -593,12 +595,13 @@ export function buildAllInteriors(): InteriorsHandle {
 
   const tFloorMirror = new Reflector(new THREE.PlaneGeometry(26, 26), {
     clipBias: 0.003,
-    textureWidth: 512,
-    textureHeight: 512,
+    textureWidth: 320,
+    textureHeight: 320,
     color: 0x322b3d,
     multisample: 0,
     shader: createLinearReflectorShader(),
   });
+  throttleReflector(tFloorMirror, 2);
   tFloorMirror.rotation.x = -Math.PI / 2;
   tFloorMirror.position.y = 0.002;
   tGroup.add(tFloorMirror);

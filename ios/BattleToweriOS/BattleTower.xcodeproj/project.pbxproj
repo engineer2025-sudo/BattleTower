@@ -1,0 +1,453 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		7789A54677399F662576A995 /* BattleTowerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = EFAB74DDBCF734A6ED156E13 /* BattleTowerApp.swift */; };
+		321CAA982A71FEC14D289227 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94EBEED87021F99315C43901 /* Models.swift */; };
+		153235C705101E33340752B4 /* Currency.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5116335446AF61464F3F891 /* Currency.swift */; };
+		54032EE6F2973B25E6F93A6C /* TypeChart.swift in Sources */ = {isa = PBXBuildFile; fileRef = BAFCAD132904317F22F08217 /* TypeChart.swift */; };
+		23E8300BA10CD00DD5A7FAA7 /* CanonicalData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B7A2AEBA0E9B3EA49D290B2 /* CanonicalData.swift */; };
+		F447B04CAA2F78A66A9BF64F /* BattleEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD5FAAA2C91A0283F8353353 /* BattleEngine.swift */; };
+		2EC916D3FA0EC3F12B580DAA /* SoundManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAAC29BB656916AD1CFFF268 /* SoundManager.swift */; };
+		12076F708DD2CD13D7E44A2A /* GameStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8D18EF8FB206A07A9F552F3 /* GameStore.swift */; };
+		5DE55112BCFB0A95B686342A /* CitySceneController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1503454EDB5CA79D5A284BE /* CitySceneController.swift */; };
+		EAB44D776815EC7F51DD72A9 /* ThemeAndHelpers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F776250CC7C0930E8DF3B4F /* ThemeAndHelpers.swift */; };
+		BA9F69CF55B1AE65C1EB4FB2 /* TitleAndSetupViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1AD4BF1A19BFBA65932F2955 /* TitleAndSetupViews.swift */; };
+		25C2447EB3958F7B3A251CCF /* GameHUDView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06707268A02B59FB7A4CB05E /* GameHUDView.swift */; };
+		1C55FEE304F2BD9EC2603098 /* GameplayModals.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6A0BE48814498B0FCFFE20D /* GameplayModals.swift */; };
+		E6B2A2FC735021472BFB9D1A /* BattleAndOverlays.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70148365C27CC6399E056CD8 /* BattleAndOverlays.swift */; };
+		2EC8716669067915104458E2 /* BattleTowerCoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CDD330CCABBB912E89AE6CEE /* BattleTowerCoreTests.swift */; };
+		8FC5827D4CDBAE1600081F05 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 5D89434AB2E564596B9CAFB8 /* Assets.xcassets */; };
+		E2F0CE3027F396C9E1CEB4E2 /* hero-city-of-gold.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 94DD3B925E9EBDAAD65A22A6 /* hero-city-of-gold.jpg */; };
+		00532B0083899F91908CE1AD /* owner-recording.wav in Resources */ = {isa = PBXBuildFile; fileRef = 045561FE1DFC9A61B62364CF /* owner-recording.wav */; };
+		5D63DFA72697608F30B26949 /* portrait-anika.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 797A6C12C5145D807A26A96C /* portrait-anika.jpg */; };
+		D294A157618DA42EEFEAE049 /* portrait-carr.jpg in Resources */ = {isa = PBXBuildFile; fileRef = F8270A86247CF7B8BE929B3A /* portrait-carr.jpg */; };
+		FA7471426221A09027A28873 /* portrait-fabian.jpg in Resources */ = {isa = PBXBuildFile; fileRef = E0EA63BBACE9CBC4D09AE6CD /* portrait-fabian.jpg */; };
+		651306C600D6316AD27B6221 /* portrait-lord-context.jpg in Resources */ = {isa = PBXBuildFile; fileRef = A8AEC8F5EC35F9DE52257034 /* portrait-lord-context.jpg */; };
+		39C2DCED9D97B994517FDBE9 /* portrait-radiance.jpg in Resources */ = {isa = PBXBuildFile; fileRef = CD40346F3C0355F14B59AE5C /* portrait-radiance.jpg */; };
+		7AB3919CB68F5A4CE41F1832 /* portrait-senior.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 2D190C18A618A013F3A43C3C /* portrait-senior.jpg */; };
+		380835E0EED4DABCBF2D9D5C /* portrait-the-owner.jpg in Resources */ = {isa = PBXBuildFile; fileRef = CB2AB2D2FC9136B309C8CE5A /* portrait-the-owner.jpg */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		B7F67CD82FEE12381654C12D /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 1F35D34DA604D6BCA4674741 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = F579C66CB73709A95BA3E5DC;
+			remoteInfo = BattleTower;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		EFAB74DDBCF734A6ED156E13 /* BattleTowerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "BattleTowerApp.swift"; path = "Sources/App/BattleTowerApp.swift"; sourceTree = "<group>"; };
+		94EBEED87021F99315C43901 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "Models.swift"; path = "Sources/Core/Models.swift"; sourceTree = "<group>"; };
+		A5116335446AF61464F3F891 /* Currency.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "Currency.swift"; path = "Sources/Core/Currency.swift"; sourceTree = "<group>"; };
+		BAFCAD132904317F22F08217 /* TypeChart.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "TypeChart.swift"; path = "Sources/Core/TypeChart.swift"; sourceTree = "<group>"; };
+		0B7A2AEBA0E9B3EA49D290B2 /* CanonicalData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "CanonicalData.swift"; path = "Sources/Core/CanonicalData.swift"; sourceTree = "<group>"; };
+		DD5FAAA2C91A0283F8353353 /* BattleEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "BattleEngine.swift"; path = "Sources/Core/BattleEngine.swift"; sourceTree = "<group>"; };
+		FAAC29BB656916AD1CFFF268 /* SoundManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SoundManager.swift"; path = "Sources/Audio/SoundManager.swift"; sourceTree = "<group>"; };
+		C8D18EF8FB206A07A9F552F3 /* GameStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "GameStore.swift"; path = "Sources/State/GameStore.swift"; sourceTree = "<group>"; };
+		E1503454EDB5CA79D5A284BE /* CitySceneController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "CitySceneController.swift"; path = "Sources/Engine/CitySceneController.swift"; sourceTree = "<group>"; };
+		7F776250CC7C0930E8DF3B4F /* ThemeAndHelpers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ThemeAndHelpers.swift"; path = "Sources/Views/ThemeAndHelpers.swift"; sourceTree = "<group>"; };
+		1AD4BF1A19BFBA65932F2955 /* TitleAndSetupViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "TitleAndSetupViews.swift"; path = "Sources/Views/TitleAndSetupViews.swift"; sourceTree = "<group>"; };
+		06707268A02B59FB7A4CB05E /* GameHUDView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "GameHUDView.swift"; path = "Sources/Views/GameHUDView.swift"; sourceTree = "<group>"; };
+		A6A0BE48814498B0FCFFE20D /* GameplayModals.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "GameplayModals.swift"; path = "Sources/Views/GameplayModals.swift"; sourceTree = "<group>"; };
+		70148365C27CC6399E056CD8 /* BattleAndOverlays.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "BattleAndOverlays.swift"; path = "Sources/Views/BattleAndOverlays.swift"; sourceTree = "<group>"; };
+		CDD330CCABBB912E89AE6CEE /* BattleTowerCoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "BattleTowerCoreTests.swift"; path = "Tests/BattleTowerCoreTests.swift"; sourceTree = "<group>"; };
+		5D89434AB2E564596B9CAFB8 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = "Assets.xcassets"; path = "Resources/Assets.xcassets"; sourceTree = "<group>"; };
+		94DD3B925E9EBDAAD65A22A6 /* hero-city-of-gold.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; name = "hero-city-of-gold.jpg"; path = "Resources/hero-city-of-gold.jpg"; sourceTree = "<group>"; };
+		045561FE1DFC9A61B62364CF /* owner-recording.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; name = "owner-recording.wav"; path = "Resources/owner-recording.wav"; sourceTree = "<group>"; };
+		797A6C12C5145D807A26A96C /* portrait-anika.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; name = "portrait-anika.jpg"; path = "Resources/portrait-anika.jpg"; sourceTree = "<group>"; };
+		F8270A86247CF7B8BE929B3A /* portrait-carr.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; name = "portrait-carr.jpg"; path = "Resources/portrait-carr.jpg"; sourceTree = "<group>"; };
+		E0EA63BBACE9CBC4D09AE6CD /* portrait-fabian.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; name = "portrait-fabian.jpg"; path = "Resources/portrait-fabian.jpg"; sourceTree = "<group>"; };
+		A8AEC8F5EC35F9DE52257034 /* portrait-lord-context.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; name = "portrait-lord-context.jpg"; path = "Resources/portrait-lord-context.jpg"; sourceTree = "<group>"; };
+		CD40346F3C0355F14B59AE5C /* portrait-radiance.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; name = "portrait-radiance.jpg"; path = "Resources/portrait-radiance.jpg"; sourceTree = "<group>"; };
+		2D190C18A618A013F3A43C3C /* portrait-senior.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; name = "portrait-senior.jpg"; path = "Resources/portrait-senior.jpg"; sourceTree = "<group>"; };
+		CB2AB2D2FC9136B309C8CE5A /* portrait-the-owner.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; name = "portrait-the-owner.jpg"; path = "Resources/portrait-the-owner.jpg"; sourceTree = "<group>"; };
+		B2B4A2782B9353C2CEB825AA /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		68AFA5D44B1D3367664AD4F2 /* BattleTower.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = BattleTower.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A6CD41591D2039647A75E340 /* BattleTowerCoreTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = BattleTowerCoreTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		24E0DED395FDED04D8BF5DD9 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6780E743155CE974BA52709E /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		16B829ECA06B8549B078313E = {
+			isa = PBXGroup;
+			children = (
+				839467BBA4F61EAAA27696DD /* Sources */,
+				8EA9E4810E3F3D788CD8D792 /* Resources */,
+				C4F8DF3953AADC2AC40B11A7 /* Tests */,
+				B2B4A2782B9353C2CEB825AA /* Info.plist */,
+				EE4F6DF88CB6F758DEC91A6E /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		839467BBA4F61EAAA27696DD /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				EFAB74DDBCF734A6ED156E13 /* BattleTowerApp.swift */,
+				94EBEED87021F99315C43901 /* Models.swift */,
+				A5116335446AF61464F3F891 /* Currency.swift */,
+				BAFCAD132904317F22F08217 /* TypeChart.swift */,
+				0B7A2AEBA0E9B3EA49D290B2 /* CanonicalData.swift */,
+				DD5FAAA2C91A0283F8353353 /* BattleEngine.swift */,
+				FAAC29BB656916AD1CFFF268 /* SoundManager.swift */,
+				C8D18EF8FB206A07A9F552F3 /* GameStore.swift */,
+				E1503454EDB5CA79D5A284BE /* CitySceneController.swift */,
+				7F776250CC7C0930E8DF3B4F /* ThemeAndHelpers.swift */,
+				1AD4BF1A19BFBA65932F2955 /* TitleAndSetupViews.swift */,
+				06707268A02B59FB7A4CB05E /* GameHUDView.swift */,
+				A6A0BE48814498B0FCFFE20D /* GameplayModals.swift */,
+				70148365C27CC6399E056CD8 /* BattleAndOverlays.swift */,
+			);
+			name = Sources;
+			sourceTree = "<group>";
+		};
+		8EA9E4810E3F3D788CD8D792 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				5D89434AB2E564596B9CAFB8 /* Assets.xcassets */,
+				94DD3B925E9EBDAAD65A22A6 /* hero-city-of-gold.jpg */,
+				045561FE1DFC9A61B62364CF /* owner-recording.wav */,
+				797A6C12C5145D807A26A96C /* portrait-anika.jpg */,
+				F8270A86247CF7B8BE929B3A /* portrait-carr.jpg */,
+				E0EA63BBACE9CBC4D09AE6CD /* portrait-fabian.jpg */,
+				A8AEC8F5EC35F9DE52257034 /* portrait-lord-context.jpg */,
+				CD40346F3C0355F14B59AE5C /* portrait-radiance.jpg */,
+				2D190C18A618A013F3A43C3C /* portrait-senior.jpg */,
+				CB2AB2D2FC9136B309C8CE5A /* portrait-the-owner.jpg */,
+			);
+			name = Resources;
+			sourceTree = "<group>";
+		};
+		C4F8DF3953AADC2AC40B11A7 /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				CDD330CCABBB912E89AE6CEE /* BattleTowerCoreTests.swift */,
+			);
+			name = Tests;
+			sourceTree = "<group>";
+		};
+		EE4F6DF88CB6F758DEC91A6E /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				68AFA5D44B1D3367664AD4F2 /* BattleTower.app */,
+				A6CD41591D2039647A75E340 /* BattleTowerCoreTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		F579C66CB73709A95BA3E5DC /* BattleTower */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 81A0B1904CCFA5191C76543F /* Build configuration list for PBXNativeTarget "BattleTower" */;
+			buildPhases = (
+				B5BB83A61D9DC6BCC9A0D905 /* Sources */,
+				24E0DED395FDED04D8BF5DD9 /* Frameworks */,
+				85FA726BA60C4070F8B40AB8 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = BattleTower;
+			productName = BattleTower;
+			productReference = 68AFA5D44B1D3367664AD4F2 /* BattleTower.app */;
+			productType = "com.apple.product-type.application";
+		};
+		65023622FC9C090EECC85327 /* BattleTowerCoreTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = BE2398592A9882B2B1DFF5C5 /* Build configuration list for PBXNativeTarget "BattleTowerCoreTests" */;
+			buildPhases = (
+				B4CF6B98A20D30D41B895F73 /* Sources */,
+				6780E743155CE974BA52709E /* Frameworks */,
+				15F1765559C98C9927C08547 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				8FEE82926A2B1DA606E2B542 /* PBXTargetDependency */,
+			);
+			name = BattleTowerCoreTests;
+			productName = BattleTowerCoreTests;
+			productReference = A6CD41591D2039647A75E340 /* BattleTowerCoreTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		1F35D34DA604D6BCA4674741 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1500;
+				LastUpgradeCheck = 1500;
+				TargetAttributes = {
+					F579C66CB73709A95BA3E5DC = {
+						CreatedOnToolsVersion = 15.0;
+					};
+					65023622FC9C090EECC85327 = {
+						CreatedOnToolsVersion = 15.0;
+						TestTargetID = F579C66CB73709A95BA3E5DC;
+					};
+				};
+			};
+			buildConfigurationList = 81097C79F3C6B621F134DB50 /* Build configuration list for PBXProject "BattleTower" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 16B829ECA06B8549B078313E;
+			productRefGroup = EE4F6DF88CB6F758DEC91A6E /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				F579C66CB73709A95BA3E5DC /* BattleTower */,
+				65023622FC9C090EECC85327 /* BattleTowerCoreTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		85FA726BA60C4070F8B40AB8 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8FC5827D4CDBAE1600081F05 /* Assets.xcassets in Resources */,
+				E2F0CE3027F396C9E1CEB4E2 /* hero-city-of-gold.jpg in Resources */,
+				00532B0083899F91908CE1AD /* owner-recording.wav in Resources */,
+				5D63DFA72697608F30B26949 /* portrait-anika.jpg in Resources */,
+				D294A157618DA42EEFEAE049 /* portrait-carr.jpg in Resources */,
+				FA7471426221A09027A28873 /* portrait-fabian.jpg in Resources */,
+				651306C600D6316AD27B6221 /* portrait-lord-context.jpg in Resources */,
+				39C2DCED9D97B994517FDBE9 /* portrait-radiance.jpg in Resources */,
+				7AB3919CB68F5A4CE41F1832 /* portrait-senior.jpg in Resources */,
+				380835E0EED4DABCBF2D9D5C /* portrait-the-owner.jpg in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		15F1765559C98C9927C08547 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		B5BB83A61D9DC6BCC9A0D905 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7789A54677399F662576A995 /* BattleTowerApp.swift in Sources */,
+				321CAA982A71FEC14D289227 /* Models.swift in Sources */,
+				153235C705101E33340752B4 /* Currency.swift in Sources */,
+				54032EE6F2973B25E6F93A6C /* TypeChart.swift in Sources */,
+				23E8300BA10CD00DD5A7FAA7 /* CanonicalData.swift in Sources */,
+				F447B04CAA2F78A66A9BF64F /* BattleEngine.swift in Sources */,
+				2EC916D3FA0EC3F12B580DAA /* SoundManager.swift in Sources */,
+				12076F708DD2CD13D7E44A2A /* GameStore.swift in Sources */,
+				5DE55112BCFB0A95B686342A /* CitySceneController.swift in Sources */,
+				EAB44D776815EC7F51DD72A9 /* ThemeAndHelpers.swift in Sources */,
+				BA9F69CF55B1AE65C1EB4FB2 /* TitleAndSetupViews.swift in Sources */,
+				25C2447EB3958F7B3A251CCF /* GameHUDView.swift in Sources */,
+				1C55FEE304F2BD9EC2603098 /* GameplayModals.swift in Sources */,
+				E6B2A2FC735021472BFB9D1A /* BattleAndOverlays.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B4CF6B98A20D30D41B895F73 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2EC8716669067915104458E2 /* BattleTowerCoreTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		8FEE82926A2B1DA606E2B542 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = F579C66CB73709A95BA3E5DC /* BattleTower */;
+			targetProxy = B7F67CD82FEE12381654C12D /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		10A3AA81AF20F6C7688DE646 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		A6733FDA7D349FA022BD6DB6 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		8992F255E066835FCE38DA08 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 51;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 5.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.battletower.cityofgold;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		DCF366D6C3E9B13CABF81D90 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 51;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 5.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.battletower.cityofgold;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		17F45A9F05F9599A663E1B78 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.battletower.cityofgold.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/BattleTower.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/BattleTower";
+			};
+			name = Debug;
+		};
+		543CA766B88DB9EA75F0CBD2 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.battletower.cityofgold.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/BattleTower.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/BattleTower";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		81097C79F3C6B621F134DB50 /* Build configuration list for PBXProject "BattleTower" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				10A3AA81AF20F6C7688DE646 /* Debug */,
+				A6733FDA7D349FA022BD6DB6 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		81A0B1904CCFA5191C76543F /* Build configuration list for PBXNativeTarget "BattleTower" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8992F255E066835FCE38DA08 /* Debug */,
+				DCF366D6C3E9B13CABF81D90 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		BE2398592A9882B2B1DFF5C5 /* Build configuration list for PBXNativeTarget "BattleTowerCoreTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				17F45A9F05F9599A663E1B78 /* Debug */,
+				543CA766B88DB9EA75F0CBD2 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 1F35D34DA604D6BCA4674741 /* Project object */;
+}

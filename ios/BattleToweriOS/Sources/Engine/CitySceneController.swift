@@ -1,0 +1,1418 @@
+import Foundation
+import SceneKit
+import SwiftUI
+#if canImport(UIKit)
+import UIKit
+#endif
+
+#if os(iOS)
+
+// MARK: - UIColor Hex Helper
+
+extension UIColor {
+    convenience init(hex: UInt32, alpha: CGFloat = 1.0) {
+        let r = CGFloat((hex >> 16) & 0xFF) / 255.0
+        let g = CGFloat((hex >> 8) & 0xFF) / 255.0
+        let b = CGFloat(hex & 0xFF) / 255.0
+        self.init(red: r, green: g, blue: b, alpha: alpha)
+    }
+}
+
+// MARK: - Procedural 60 FPS Baked Sky / Water Textures (Zero heavy per-pixel FBM!)
+
+private enum ProceduralSkyFactory {
+    static func makeSkyGradient(for tod: TimeOfDayMode) -> UIImage {
+        let size = CGSize(width: 64, height: 256)
+        let renderer = UIGraphicsImageRenderer(size: size)
+        return renderer.image { ctx in
+            let cg = ctx.cgContext
+            let colors: [CGColor]
+            switch tod {
+            case .golden:
+                colors = [
+                    UIColor(hex: 0x130D2B).cgColor,
+                    UIColor(hex: 0x4E234E).cgColor,
+                    UIColor(hex: 0xB8563E).cgColor,
+                    UIColor(hex: 0xF5B96B).cgColor,
+                    UIColor(hex: 0x1A1829).cgColor
+                ]
+            case .sunset:
+                colors = [
+                    UIColor(hex: 0x1B0C2E).cgColor,
+                    UIColor(hex: 0x7A1E5A).cgColor,
+                    UIColor(hex: 0xE14F6A).cgColor,
+                    UIColor(hex: 0xFFAB6E).cgColor,
+                    UIColor(hex: 0x1C1024).cgColor
+                ]
+            case .midnight:
+                colors = [
+                    UIColor(hex: 0x050714).cgColor,
+                    UIColor(hex: 0x0C1433).cgColor,
+                    UIColor(hex: 0x1D2856).cgColor,
+                    UIColor(hex: 0x3A2E66).cgColor,
+                    UIColor(hex: 0x070A16).cgColor
+                ]
+            case .noon:
+                colors = [
+                    UIColor(hex: 0x1A5FB4).cgColor,
+                    UIColor(hex: 0x4EA1E0).cgColor,
+                    UIColor(hex: 0x9CD5F4).cgColor,
+                    UIColor(hex: 0xFDE9C4).cgColor,
+                    UIColor(hex: 0x1C4B6E).cgColor
+                ]
+            }
+            let locs: [CGFloat] = [0.0, 0.30, 0.48, 0.56, 1.0]
+            if let grad = CGGradient(colorsSpace: CGColorSpaceCreateDeviceRGB(), colors: colors as CFArray, locations: locs) {
+                cg.drawLinearGradient(grad, start: .zero, end: CGPoint(x: 0, y: size.height), options: [])
+            }
+        }
+    }
+
+    static func makeBadgeImage(title: String, subtitle: String, accentHex: UInt32) -> UIImage {
+        let size = CGSize(width: 280, height: 74)
+        let renderer = UIGraphicsImageRenderer(size: size)
+        return renderer.image { ctx in
+            let rect = CGRect(origin: .zero, size: size).insetBy(dx: 3, dy: 3)
+            let path = UIBezierPath(roundedRect: rect, cornerRadius: 16)
+            UIColor(red: 0.05, green: 0.04, blue: 0.09, alpha: 0.86).setFill()
+            path.fill()
+            UIColor(hex: accentHex, alpha: 0.9).setStroke()
+            path.lineWidth = 3
+            path.stroke()
+
+            let tAttr: [NSAttributedString.Key: Any] = [
+                .font: UIFont.systemFont(ofSize: 22, weight: .black),
+                .foregroundColor: UIColor.white
+            ]
+            let sAttr: [NSAttributedString.Key: Any] = [
+                .font: UIFont.systemFont(ofSize: 13, weight: .bold),
+                .foregroundColor: UIColor(hex: accentHex)
+            ]
+            let tSize = title.size(withAttributes: tAttr)
+            title.draw(at: CGPoint(x: (size.width - tSize.width) / 2, y: 12), withAttributes: tAttr)
+            let sSize = subtitle.size(withAttributes: sAttr)
+            subtitle.draw(at: CGPoint(x: (size.width - sSize.width) / 2, y: 42), withAttributes: sAttr)
+        }
+    }
+
+    static func makeSignImage(title: String, subtitle: String, bgHex: UInt32, borderHex: UInt32) -> UIImage {
+        let size = CGSize(width: 512, height: 128)
+        let renderer = UIGraphicsImageRenderer(size: size)
+        return renderer.image { _ in
+            let rect = CGRect(origin: .zero, size: size)
+            UIColor(hex: bgHex).setFill()
+            UIRectFill(rect)
+            let border = UIBezierPath(rect: rect.insetBy(dx: 6, dy: 6))
+            UIColor(hex: borderHex).setStroke()
+            border.lineWidth = 6
+            border.stroke()
+
+            let tAttr: [NSAttributedString.Key: Any] = [
+                .font: UIFont.systemFont(ofSize: 42, weight: .heavy),
+                .foregroundColor: UIColor(hex: borderHex)
+            ]
+            let sAttr: [NSAttributedString.Key: Any] = [
+                .font: UIFont.monospacedSystemFont(ofSize: 18, weight: .semibold),
+                .foregroundColor: UIColor.white.withAlphaComponent(0.9)
+            ]
+            let ts = title.size(withAttributes: tAttr)
+            title.draw(at: CGPoint(x: (size.width - ts.width) / 2, y: 24), withAttributes: tAttr)
+            let ss = subtitle.size(withAttributes: sAttr)
+            subtitle.draw(at: CGPoint(x: (size.width - ss.width) / 2, y: 80), withAttributes: sAttr)
+        }
+    }
+}
+
+// MARK: - Drivable Supercar Handle
+
+private final class CarEntity {
+    let name: String
+    let node: SCNNode
+    let flameLeft: SCNNode
+    let flameRight: SCNNode
+    var yaw: Float
+    var speed: Float = 0
+
+    init(name: String, node: SCNNode, flameLeft: SCNNode, flameRight: SCNNode, yaw: Float) {
+        self.name = name
+        self.node = node
+        self.flameLeft = flameLeft
+        self.flameRight = flameRight
+        self.yaw = yaw
+    }
+}
+
+// MARK: - Native Metal 60 FPS SceneKit World Controller
+
+public final class CitySceneController: NSObject, SCNSceneRendererDelegate {
+    public let scene = SCNScene()
+    public weak var scnView: SCNView?
+    private weak var store: GameStore?
+
+    // Input (written by main-thread touch controls, read inside Metal display-link update)
+    private let inputLock = NSLock()
+    private var stickX: Float = 0
+    private var stickY: Float = 0
+    private var boostHeld: Bool = false
+    private var camYaw: Float = Float.pi
+    private var camPitch: Float = 0.28
+    private var isTitleMode: Bool = true
+    private var inputBlocked: Bool = false
+
+    // World lights & dynamic nodes
+    private let sunLightNode = SCNNode()
+    private let ambientLightNode = SCNNode()
+    private let cameraNode = SCNNode()
+    private let playerNode = SCNNode()
+    private let playerBodyNode = SCNNode()
+    private let playerWeaponSlot = SCNNode()
+    private let companionNode = SCNNode()
+    private var ownerNode: SCNNode?
+    private var ownerBeamNode: SCNNode?
+    private var anikaNode: SCNNode?
+    private var anikaRingNode: SCNNode?
+    private var npcNodes: [NpcID: SCNNode] = [:]
+    private var cars: [CarEntity] = []
+    private var raceRingNodes: [SCNNode] = []
+    private var fountainParticles: SCNNode?
+    private var oceanMat: SCNMaterial?
+
+    // Simulation state
+    private var lastUpdateTime: TimeInterval = 0
+    private var elapsed: Double = 0
+    private var playerPos = SCNVector3(0, 0, 20)
+    private var playerYaw: Float = Float.pi
+    private var companionPos = SCNVector3(1.8, 0, 21.5)
+    private var camCurrent = SCNVector3(0, 8, 30)
+    private var drivingCarIndex: Int? = nil
+    private var nitro: Float = 100
+    private var isFakeDead: Bool = false
+
+    // THE OWNER state
+    private var ownerPresent: Bool = true
+    private var ownerVanishing: Bool = false
+    private var ownerVanishTimer: Float = 0
+
+    // Anika chase AI state
+    private var anikaHome = SCNVector3(-12.5, 0, 24.5)
+    private var anikaPos = SCNVector3(-12.5, 0, 24.5)
+    private var anikaChasing: Bool = false
+    private var anikaCooldown: Float = 14.0
+    private var anikaLineIdx: Int = 0
+    private var anikaLineTimer: Float = 0
+
+    // 12-Gate Street Race state
+    private var raceActive: Bool = false
+    private var raceNextGate: Int = 0
+    private var raceTimer: Double = 0
+
+    // Performance / FPS / Thermal auto-scaler
+    private var fpsFrames: Int = 0
+    private var fpsAccum: Double = 0
+    private var measuredFPS: Int = 60
+    private var telemetryAccum: Double = 0
+    private var scaleCheckAccum: Double = 0
+    private var currentScale: CGFloat = 1.0
+    private var graphics = GraphicsConfig()
+
+    // Simple AABB building colliders (minX, maxX, minZ, maxZ)
+    private let colliders: [(Float, Float, Float, Float)] = [
+        (-10, 10, -52, -35),   // Battle Tower
+        (-36, -21, -16, 4),    // La Boutique
+        (21, 37, -15, 6),      // El Dorado Casino
+        (-34, -20, -39, -27)   // Lord Context Vice Mart
+    ]
+
+    public init(store: GameStore) {
+        self.store = store
+        super.init()
+        buildWorld()
+        wireStoreHooks()
+    }
+
+    private func wireStoreHooks() {
+        Task { @MainActor [weak self] in
+            guard let self, let store = self.store else { return }
+            store.onSceneSyncOutfit = { [weak self] outfit, weapon in
+                self?.rebuildPlayerAvatar(outfit: outfit, weapon: weapon)
+            }
+            store.onSceneSyncCompanion = { [weak self] speciesID, stage in
+                self?.rebuildCompanion(speciesID: speciesID, stage: stage)
+            }
+            store.onSceneApplyGraphics = { [weak self] cfg in
+                self?.applyGraphics(cfg)
+            }
+            store.onSceneStartAnikaChase = { [weak self] teleportNear in
+                self?.startAnikaChase(teleportNear: teleportNear)
+            }
+            store.onSceneSetFakeDead = { [weak self] dead in
+                self?.isFakeDead = dead
+            }
+            store.onSceneSummonOwner = { [weak self] in
+                self?.summonOwner()
+            }
+            store.onSceneVanishOwner = { [weak self] in
+                self?.vanishOwner()
+            }
+            store.onSceneStartRace = { [weak self] in
+                self?.startRace()
+            }
+            store.onSceneSummonCar = { [weak self] in
+                self?.toggleOrSummonVehicle()
+            }
+        }
+    }
+
+    // MARK: - Public Controls (Touch UI)
+
+    public func setVirtualStick(x: Float, y: Float, boost: Bool) {
+        inputLock.lock()
+        stickX = max(-1, min(1, x))
+        stickY = max(-1, min(1, y))
+        boostHeld = boost
+        inputLock.unlock()
+    }
+
+    public func rotateCamera(deltaYaw: Float, deltaPitch: Float) {
+        inputLock.lock()
+        camYaw -= deltaYaw
+        camPitch = max(0.14, min(0.85, camPitch + deltaPitch))
+        inputLock.unlock()
+    }
+
+    public func setMode(isTitle: Bool, blocked: Bool) {
+        inputLock.lock()
+        isTitleMode = isTitle
+        inputBlocked = blocked
+        inputLock.unlock()
+        playerNode.isHidden = isTitle || drivingCarIndex != nil
+        companionNode.isHidden = isTitle || drivingCarIndex != nil
+    }
+
+    public func toggleOrSummonVehicle() {
+        if let idx = drivingCarIndex {
+            let car = cars[idx]
+            car.speed = 0
+            car.flameLeft.isHidden = true
+            car.flameRight.isHidden = true
+            let exitX = car.node.position.x + cos(car.yaw) * 2.8
+            let exitZ = car.node.position.z - sin(car.yaw) * 2.8
+            playerPos = clampedPosition(x: exitX, z: exitZ)
+            playerYaw = car.yaw
+            drivingCarIndex = nil
+            playerNode.isHidden = false
+            companionNode.isHidden = false
+            return
+        }
+        // Enter closest car within 8m, or teleport car #0 curbside!
+        var bestIdx = 0
+        var bestDist: Float = 999
+        for (i, c) in cars.enumerated() {
+            let d = hypot(c.node.position.x - playerPos.x, c.node.position.z - playerPos.z)
+            if d < bestDist {
+                bestDist = d
+                bestIdx = i
+            }
+        }
+        if bestDist > 10 {
+            let sp = clampedPosition(x: playerPos.x + 2.8, z: playerPos.z)
+            cars[0].node.position = SCNVector3(sp.x, 0, sp.z)
+            cars[0].yaw = playerYaw
+            bestIdx = 0
+        }
+        drivingCarIndex = bestIdx
+        playerNode.isHidden = true
+        companionNode.isHidden = true
+    }
+
+    public func startRace() {
+        if drivingCarIndex == nil { toggleOrSummonVehicle() }
+        if let idx = drivingCarIndex {
+            cars[idx].node.position = SCNVector3(0, 0, 20)
+            cars[idx].yaw = 0
+            cars[idx].speed = 0
+        }
+        raceActive = true
+        raceNextGate = 0
+        raceTimer = 0
+        updateRaceRingVisibility()
+    }
+
+    public func startAnikaChase(teleportNear: Bool) {
+        if teleportNear {
+            anikaPos = SCNVector3(playerPos.x - 10.5, 0, playerPos.z + 6.5)
+            anikaNode?.position = anikaPos
+        }
+        anikaChasing = true
+        anikaCooldown = 0
+        anikaLineIdx = 0
+        anikaLineTimer = 2.4
+        let line = CanonicalData.anikaChaseLines[0]
+        Task { @MainActor [weak self] in
+            self?.store?.handleAnikaChaseStarted(line: line)
+        }
+    }
+
+    public func summonOwner() {
+        ownerPresent = true
+        ownerVanishing = false
+        ownerVanishTimer = 0
+        ownerNode?.isHidden = false
+        ownerNode?.opacity = 1.0
+        ownerNode?.scale = SCNVector3(1, 1, 1)
+        ownerBeamNode?.isHidden = false
+        ownerBeamNode?.opacity = 1.0
+    }
+
+    public func vanishOwner() {
+        guard ownerPresent && !ownerVanishing else { return }
+        ownerVanishing = true
+        ownerVanishTimer = 0
+        // Spawn 24K golden spark dissolve burst!
+        if let owner = ownerNode {
+            let ps = SCNParticleSystem()
+            ps.birthRate = 240
+            ps.emissionDuration = 0.75
+            ps.loops = false
+            ps.particleLifeSpan = 1.15
+            ps.particleSize = 0.14
+            ps.particleColor = UIColor(hex: 0xFFD86B)
+            ps.particleVelocity = 4.2
+            ps.emittingDirection = SCNVector3(0, 1, 0)
+            ps.spreadingAngle = 48
+            ps.blendMode = .additive
+            owner.addParticleSystem(ps)
+        }
+    }
+
+    public func applyGraphics(_ cfg: GraphicsConfig) {
+        graphics = cfg
+        let sky = ProceduralSkyFactory.makeSkyGradient(for: cfg.timeOfDay)
+        scene.background.contents = sky
+        scene.lightingEnvironment.contents = sky
+        scene.lightingEnvironment.intensity = cfg.timeOfDay == .midnight ? 0.55 : 0.90
+
+        switch cfg.timeOfDay {
+        case .golden:
+            sunLightNode.light?.color = UIColor(hex: 0xFFC27A)
+            sunLightNode.light?.intensity = 1250
+            ambientLightNode.light?.color = UIColor(hex: 0x4A3052)
+            ambientLightNode.light?.intensity = 420
+            scene.fogColor = UIColor(hex: 0x331D38)
+        case .sunset:
+            sunLightNode.light?.color = UIColor(hex: 0xFF8A7A)
+            sunLightNode.light?.intensity = 1150
+            ambientLightNode.light?.color = UIColor(hex: 0x4D1E42)
+            ambientLightNode.light?.intensity = 400
+            scene.fogColor = UIColor(hex: 0x3A1732)
+        case .midnight:
+            sunLightNode.light?.color = UIColor(hex: 0x7BA4FF)
+            sunLightNode.light?.intensity = 720
+            ambientLightNode.light?.color = UIColor(hex: 0x151B38)
+            ambientLightNode.light?.intensity = 340
+            scene.fogColor = UIColor(hex: 0x0B1024)
+        case .noon:
+            sunLightNode.light?.color = UIColor(hex: 0xFFF2D6)
+            sunLightNode.light?.intensity = 1400
+            ambientLightNode.light?.color = UIColor(hex: 0x6E95BA)
+            ambientLightNode.light?.intensity = 480
+            scene.fogColor = UIColor(hex: 0x5A8AB0)
+        }
+
+        let wantShadow = cfg.shadowsEnabled && cfg.preset != .turbo60
+        sunLightNode.light?.castsShadow = wantShadow
+        sunLightNode.light?.shadowMapSize = cfg.preset == .ultraMetal
+            ? CGSize(width: 1536, height: 1536)
+            : CGSize(width: 1024, height: 1024)
+        sunLightNode.light?.shadowSampleCount = cfg.preset == .ultraMetal ? 4 : 2
+        fountainParticles?.isHidden = !cfg.particlesEnabled
+
+        DispatchQueue.main.async { [weak self] in
+            guard let self, let view = self.scnView else { return }
+            view.preferredFramesPerSecond = cfg.targetFPS
+            view.antialiasingMode = cfg.preset == .turbo60 ? .none : (cfg.preset == .ultraMetal ? .multisampling4X : .multisampling2X)
+            let native = UIScreen.main.scale
+            let presetCap: CGFloat = cfg.preset == .turbo60 ? 1.25 : (cfg.preset == .balanced ? 1.75 : min(native, 2.5))
+            view.contentScaleFactor = max(1.0, min(native, presetCap) * self.currentScale)
+        }
+    }
+
+    // MARK: - Build Flattened Low-Draw-Call City of Gold (Locked 60 FPS on Metal!)
+
+    private func pbrMat(hex: UInt32, metalness: CGFloat = 0.08, roughness: CGFloat = 0.65, emission: UInt32? = nil) -> SCNMaterial {
+        let m = SCNMaterial()
+        m.lightingModel = .physicallyBased
+        m.diffuse.contents = UIColor(hex: hex)
+        m.metalness.contents = metalness
+        m.roughness.contents = roughness
+        if let em = emission {
+            m.emission.contents = UIColor(hex: em)
+        }
+        return m
+    }
+
+    private func buildWorld() {
+        scene.fogStartDistance = 95
+        scene.fogEndDistance = 260
+        scene.fogDensityExponent = 1.2
+
+        // Camera
+        let cam = SCNCamera()
+        cam.fieldOfView = 54
+        cam.zNear = 0.3
+        cam.zFar = 320
+        cam.wantsHDR = true
+        cam.exposureOffset = -0.15
+        cam.bloomIntensity = 0.18
+        cam.bloomThreshold = 1.4
+        cam.bloomBlurRadius = 6.0
+        cameraNode.camera = cam
+        cameraNode.position = camCurrent
+        scene.rootNode.addChildNode(cameraNode)
+
+        // Single directional golden-hour key light + hemisphere ambient (optimal mobile GPU budget!)
+        let sun = SCNLight()
+        sun.type = .directional
+        sun.castsShadow = true
+        sun.shadowMode = .forward
+        sun.shadowRadius = 2.0
+        sun.shadowBias = 0.002
+        sun.orthographicScale = 52
+        sun.zNear = 10
+        sun.zFar = 190
+        sun.shadowColor = UIColor(red: 0.06, green: 0.04, blue: 0.12, alpha: 0.48)
+        sunLightNode.light = sun
+        sunLightNode.position = SCNVector3(-45, 58, -65)
+        sunLightNode.look(at: SCNVector3(0, 0, -5))
+        scene.rootNode.addChildNode(sunLightNode)
+
+        let amb = SCNLight()
+        amb.type = .ambient
+        ambientLightNode.light = amb
+        scene.rootNode.addChildNode(ambientLightNode)
+
+        // Glowing Sunset Sun Disc
+        let sunDisc = SCNNode(geometry: SCNSphere(radius: 14))
+        let sunMat = SCNMaterial()
+        sunMat.lightingModel = .constant
+        sunMat.diffuse.contents = UIColor(hex: 0xFFDF96)
+        sunDisc.geometry?.materials = [sunMat]
+        sunDisc.position = SCNVector3(-75, 42, -185)
+        scene.rootNode.addChildNode(sunDisc)
+
+        // Animated Coastal Ocean (lightweight 2-term Metal surface shader modifier — almost 0 GPU cost!)
+        let oceanGeo = SCNPlane(width: 600, height: 600)
+        oceanGeo.firstMaterial = pbrMat(hex: 0x0C354A, metalness: 0.28, roughness: 0.18)
+        oceanGeo.firstMaterial?.shaderModifiers = [
+            .surface: """
+            vec2 wp = _surface.position.xz * 0.15;
+            float w = sin(wp.x * 2.2 + u_time * 1.4) * cos(wp.y * 1.9 - u_time * 1.1) * 0.06;
+            _surface.normal = normalize(_surface.normal + vec3(w, 0.0, -w * 0.8));
+            """
+        ]
+        oceanMat = oceanGeo.firstMaterial
+        let oceanNode = SCNNode(geometry: oceanGeo)
+        oceanNode.eulerAngles.x = -.pi / 2
+        oceanNode.position = SCNVector3(0, -1.1, 0)
+        scene.rootNode.addChildNode(oceanNode)
+
+        // Shared luxury PBR materials
+        let asphaltMat = pbrMat(hex: 0x1E1C28, metalness: 0.12, roughness: 0.28)
+        let marbleMat = pbrMat(hex: 0x8F816B, metalness: 0.06, roughness: 0.42)
+        let darkMarbleMat = pbrMat(hex: 0x1A1624, metalness: 0.14, roughness: 0.36)
+        let goldMat = pbrMat(hex: 0xC9982E, metalness: 0.88, roughness: 0.24)
+        let glowGoldMat = pbrMat(hex: 0xFFD86B, metalness: 0.2, roughness: 0.2, emission: 0xC78814)
+        let trunkMat = pbrMat(hex: 0x523B2A, metalness: 0.0, roughness: 0.92)
+        let frondMat = pbrMat(hex: 0x1D5436, metalness: 0.04, roughness: 0.65)
+        let glassBlueMat = pbrMat(hex: 0x1D3557, metalness: 0.72, roughness: 0.14, emission: 0x10203A)
+
+        // Batch ALL static geometry into one flattened group (huge draw-call win for 60 FPS!)
+        let staticCity = SCNNode()
+
+        // Island deck + glossy boulevard asphalt + South Marina Boardwalk
+        let island = SCNNode(geometry: SCNBox(width: 112, height: 2.2, length: 112, chamferRadius: 0))
+        island.geometry?.materials = [darkMarbleMat]
+        island.position = SCNVector3(0, -1.1, -4)
+        staticCity.addChildNode(island)
+
+        let road = SCNNode(geometry: SCNBox(width: 108, height: 0.08, length: 108, chamferRadius: 0))
+        road.geometry?.materials = [asphaltMat]
+        road.position = SCNVector3(0, 0.0, -4)
+        staticCity.addChildNode(road)
+
+        let boardwalk = SCNNode(geometry: SCNBox(width: 108, height: 0.2, length: 14, chamferRadius: 0))
+        boardwalk.geometry?.materials = [marbleMat]
+        boardwalk.position = SCNVector3(0, 0.08, 42)
+        staticCity.addChildNode(boardwalk)
+
+        // Brass seawall rail + posts
+        let rail = SCNNode(geometry: SCNBox(width: 108, height: 0.14, length: 0.3, chamferRadius: 0))
+        rail.geometry?.materials = [goldMat]
+        rail.position = SCNVector3(0, 1.1, 48.5)
+        staticCity.addChildNode(rail)
+        for x in stride(from: -50, through: 50, by: 10) {
+            let post = SCNNode(geometry: SCNBox(width: 0.35, height: 1.0, length: 0.35, chamferRadius: 0))
+            post.geometry?.materials = [marbleMat]
+            post.position = SCNVector3(Float(x), 0.6, 48.5)
+            staticCity.addChildNode(post)
+        }
+
+        // Golden boulevard center dashes
+        for z in stride(from: -28, through: 32, by: 6) where abs(z) > 10 {
+            let dash = SCNNode(geometry: SCNBox(width: 0.32, height: 0.02, length: 2.8, chamferRadius: 0))
+            dash.geometry?.materials = [glowGoldMat]
+            dash.position = SCNVector3(0, 0.05, Float(z))
+            staticCity.addChildNode(dash)
+        }
+        for x in stride(from: -44, through: 44, by: 6) where abs(x) > 8 {
+            let dash = SCNNode(geometry: SCNBox(width: 2.8, height: 0.02, length: 0.32, chamferRadius: 0))
+            dash.geometry?.materials = [glowGoldMat]
+            dash.position = SCNVector3(Float(x), 0.05, 19)
+            staticCity.addChildNode(dash)
+        }
+
+        // Central Golden Sun Fountain Plaza
+        let plaza = SCNNode(geometry: SCNCylinder(radius: 9.5, height: 0.16))
+        plaza.geometry?.materials = [marbleMat]
+        plaza.position = SCNVector3(0, 0.08, 0)
+        staticCity.addChildNode(plaza)
+
+        let basin = SCNNode(geometry: SCNCylinder(radius: 3.8, height: 0.9))
+        basin.geometry?.materials = [goldMat]
+        basin.position = SCNVector3(0, 0.45, 0)
+        staticCity.addChildNode(basin)
+
+        let fWater = SCNNode(geometry: SCNCylinder(radius: 3.3, height: 0.96))
+        fWater.geometry?.materials = [pbrMat(hex: 0x38E8FF, metalness: 0.2, roughness: 0.1, emission: 0x0C4A6E)]
+        fWater.position = SCNVector3(0, 0.46, 0)
+        staticCity.addChildNode(fWater)
+
+        let fSpire = SCNNode(geometry: SCNCylinder(radius: 0.55, height: 3.2))
+        fSpire.geometry?.materials = [goldMat]
+        fSpire.position = SCNVector3(0, 1.8, 0)
+        staticCity.addChildNode(fSpire)
+
+        // THE BATTLE TOWER (iconic stepped golden skyscraper with glowing brass crown rings!)
+        let tBase = SCNNode(geometry: SCNBox(width: 18, height: 20, length: 16, chamferRadius: 0.4))
+        tBase.geometry?.materials = [darkMarbleMat]
+        tBase.position = SCNVector3(0, 10, -43)
+        staticCity.addChildNode(tBase)
+
+        let tMid = SCNNode(geometry: SCNBox(width: 13.5, height: 34, length: 12.5, chamferRadius: 0.4))
+        tMid.geometry?.materials = [glassBlueMat]
+        tMid.position = SCNVector3(0, 36, -43)
+        staticCity.addChildNode(tMid)
+
+        let tTop = SCNNode(geometry: SCNBox(width: 9, height: 22, length: 9, chamferRadius: 0.3))
+        tTop.geometry?.materials = [goldMat]
+        tTop.position = SCNVector3(0, 63, -43)
+        staticCity.addChildNode(tTop)
+
+        let tSpire = SCNNode(geometry: SCNCone(topRadius: 0.1, bottomRadius: 1.4, height: 18))
+        tSpire.geometry?.materials = [glowGoldMat]
+        tSpire.position = SCNVector3(0, 82, -43)
+        staticCity.addChildNode(tSpire)
+
+        for hy in [20, 32, 44, 56, 70] {
+            let ring = SCNNode(geometry: SCNTorus(ringRadius: CGFloat(10.5 - Double(hy) * 0.08), pipeRadius: 0.42))
+            ring.geometry?.materials = [glowGoldMat]
+            ring.position = SCNVector3(0, Float(hy), -43)
+            staticCity.addChildNode(ring)
+        }
+
+        // LA BOUTIQUE (West Couture Salon — Radiance)
+        let bout = SCNNode(geometry: SCNBox(width: 14, height: 11, length: 18, chamferRadius: 0.3))
+        bout.geometry?.materials = [pbrMat(hex: 0x3B1D36, metalness: 0.15, roughness: 0.45)]
+        bout.position = SCNVector3(-28.5, 5.5, -6)
+        staticCity.addChildNode(bout)
+        let boutTrim = SCNNode(geometry: SCNBox(width: 14.6, height: 0.7, length: 18.6, chamferRadius: 0))
+        boutTrim.geometry?.materials = [pbrMat(hex: 0xF472B6, emission: 0x9D174D)]
+        boutTrim.position = SCNVector3(-28.5, 11.2, -6)
+        staticCity.addChildNode(boutTrim)
+
+        // EL DORADO GRAND CASINO (East VIP Floor — Gentleman Fabian)
+        let cas = SCNNode(geometry: SCNBox(width: 15, height: 13, length: 19, chamferRadius: 0.3))
+        cas.geometry?.materials = [pbrMat(hex: 0x2B0F1A, metalness: 0.25, roughness: 0.38)]
+        cas.position = SCNVector3(29, 6.5, -4.5)
+        staticCity.addChildNode(cas)
+        let casTrim = SCNNode(geometry: SCNBox(width: 15.6, height: 0.8, length: 19.6, chamferRadius: 0))
+        casTrim.geometry?.materials = [glowGoldMat]
+        casTrim.position = SCNVector3(29, 13.2, -4.5)
+        staticCity.addChildNode(casTrim)
+
+        // LORD CONTEXT (L)'S VICE MART & ANCIENT ARMORY (NW Bio-Dome)
+        let mart = SCNNode(geometry: SCNBox(width: 13, height: 9, length: 12, chamferRadius: 0.3))
+        mart.geometry?.materials = [pbrMat(hex: 0x0B2921, metalness: 0.2, roughness: 0.4)]
+        mart.position = SCNVector3(-27, 4.5, -33)
+        staticCity.addChildNode(mart)
+        let dome = SCNNode(geometry: SCNSphere(radius: 5.5))
+        dome.geometry?.materials = [pbrMat(hex: 0x34D399, metalness: 0.3, roughness: 0.15, emission: 0x065F46)]
+        dome.position = SCNVector3(-27, 9.0, -33)
+        staticCity.addChildNode(dome)
+
+        // Background Golden-Hour Skyline Towers
+        let skyline: [(Float, Float, Float, Float)] = [
+            (-42, -45, 36, 10), (42, -45, 42, 10), (30, -38, 30, 11),
+            (-46, 14, 24, 9), (46, 16, 28, 9)
+        ]
+        for (sx, sz, sh, sw) in skyline {
+            let b = SCNNode(geometry: SCNBox(width: CGFloat(sw), height: CGFloat(sh), length: CGFloat(sw), chamferRadius: 0.2))
+            b.geometry?.materials = [glassBlueMat]
+            b.position = SCNVector3(sx, sh / 2, sz)
+            staticCity.addChildNode(b)
+            let cap = SCNNode(geometry: SCNBox(width: CGFloat(sw + 0.5), height: 0.7, length: CGFloat(sw + 0.5), chamferRadius: 0))
+            cap.geometry?.materials = [glowGoldMat]
+            cap.position = SCNVector3(sx, sh + 0.3, sz)
+            staticCity.addChildNode(cap)
+        }
+
+        // 14 Coastal Palm Trees (merged into flattened staticCity!)
+        let palmCoords: [(Float, Float)] = [
+            (-18, 37), (-7, 37), (7, 37), (18, 37), (-34, 37), (34, 37),
+            (-16, 11), (16, 11), (-16, -2), (16, -2), (-16, -18), (16, -18),
+            (-13, -30), (13, -30)
+        ]
+        for (px, pz) in palmCoords {
+            let trunk = SCNNode(geometry: SCNCylinder(radius: 0.24, height: 8.6))
+            trunk.geometry?.materials = [trunkMat]
+            trunk.position = SCNVector3(px, 4.3, pz)
+            staticCity.addChildNode(trunk)
+            for f in 0..<6 {
+                let ang = Float(f) * (.pi / 3.0)
+                let blade = SCNNode(geometry: SCNBox(width: 0.65, height: 0.1, length: 3.4, chamferRadius: 0.05))
+                blade.geometry?.materials = [frondMat]
+                blade.position = SCNVector3(px + sin(ang) * 1.4, 8.6, pz + cos(ang) * 1.4)
+                blade.eulerAngles = SCNVector3(0.32, ang, 0)
+                staticCity.addChildNode(blade)
+            }
+        }
+
+        // Streetlamps
+        for (lx, lz) in [(-14, 24), (14, 24), (-14, 4), (14, 4), (-14, -14), (14, -14)] as [(Float, Float)] {
+            let pole = SCNNode(geometry: SCNCylinder(radius: 0.1, height: 5.0))
+            pole.geometry?.materials = [goldMat]
+            pole.position = SCNVector3(lx, 2.5, lz)
+            staticCity.addChildNode(pole)
+            let bulb = SCNNode(geometry: SCNSphere(radius: 0.34))
+            bulb.geometry?.materials = [glowGoldMat]
+            bulb.position = SCNVector3(lx, 5.15, lz)
+            staticCity.addChildNode(bulb)
+        }
+
+        // Flatten entire static skyline into minimal Metal draw calls!
+        let flattened = staticCity.flattenedClone()
+        scene.rootNode.addChildNode(flattened)
+
+        // Crisp illuminated building signage
+        addSign("BATTLE TOWER", "10 FLOORS · SENIOR (L) & THE OWNER", bg: 0x160F24, border: 0xFFD86B, pos: SCNVector3(0, 14, -34.7), rotY: 0, w: 12, h: 3)
+        addSign("LA BOUTIQUE", "RADIANCE · 5 CANON T-SHIRTS", bg: 0x2E0F24, border: 0xF472B6, pos: SCNVector3(-21.2, 8.6, -6), rotY: .pi / 2, w: 10, h: 2.5)
+        addSign("EL DORADO CASINO", "GENTLEMAN FABIAN · VIP FLOOR", bg: 0x2B0C14, border: 0xFFD86B, pos: SCNVector3(21.2, 9.6, -4.5), rotY: -.pi / 2, w: 11, h: 2.7)
+        addSign("VICE MART & ARMORY", "LORD CONTEXT (L) · 1TB RAM SWORD", bg: 0x06211A, border: 0x34D399, pos: SCNVector3(-27, 7.2, -26.7), rotY: 0, w: 9.5, h: 2.4)
+
+        // Fountain Spray Particles (low birth rate = buttery smooth 60 FPS)
+        let fNode = SCNNode()
+        fNode.position = SCNVector3(0, 3.3, 0)
+        let fpsys = SCNParticleSystem()
+        fpsys.birthRate = 28
+        fpsys.particleLifeSpan = 1.2
+        fpsys.particleSize = 0.14
+        fpsys.particleColor = UIColor(hex: 0x7DD3FC, alpha: 0.7)
+        fpsys.particleVelocity = 2.6
+        fpsys.emittingDirection = SCNVector3(0, 1, 0)
+        fpsys.spreadingAngle = 35
+        fpsys.acceleration = SCNVector3(0, -4.8, 0)
+        fNode.addParticleSystem(fpsys)
+        scene.rootNode.addChildNode(fNode)
+        fountainParticles = fNode
+
+        // 3 Drivable Luxury Supercars
+        spawnSupercar(name: "Carr's 24K V12", bodyHex: 0xD4AF37, trimHex: 0x111827, x: 7.5, z: 22, yaw: -.pi / 2)
+        spawnSupercar(name: "El Dorado Crimson GT", bodyHex: 0xBE123C, trimHex: 0xFFD86B, x: 16, z: 12, yaw: 0)
+        spawnSupercar(name: "Marina Emerald Spyder", bodyHex: 0x059669, trimHex: 0xE2E8F0, x: -16, z: 14, yaw: .pi)
+
+        // 12 Glowing Race Checkpoint Rings (hidden until race starts)
+        for cp in CanonicalData.raceCheckpoints {
+            let torus = SCNTorus(ringRadius: 4.2, pipeRadius: 0.24)
+            torus.materials = [pbrMat(hex: 0xFFD86B, emission: 0xF59E0B)]
+            let rn = SCNNode(geometry: torus)
+            rn.eulerAngles.x = .pi / 2
+            rn.position = SCNVector3(cp.x, 3.6, cp.z)
+            rn.isHidden = true
+            scene.rootNode.addChildNode(rn)
+            raceRingNodes.append(rn)
+        }
+
+        // All 7 User-Given 3D NPCs (ZERO invented characters!)
+        for npc in CanonicalData.npcs {
+            let node = makeCharacterNode(primaryHex: npc.outfitPrimaryHex, trimHex: npc.outfitTrimHex, isOwner: npc.id == .theOwner)
+            node.position = SCNVector3(npc.worldX, 0, npc.worldZ)
+            node.eulerAngles.y = npc.rotationY
+
+            let badgePlane = SCNPlane(width: 2.5, height: 0.66)
+            badgePlane.firstMaterial?.diffuse.contents = ProceduralSkyFactory.makeBadgeImage(
+                title: npc.name,
+                subtitle: npc.id == .anika ? "YELLS AKSHAJ!!" : (npc.id == .theOwner ? "VOICE RECORDING" : npc.role.components(separatedBy: " · ").first ?? npc.role),
+                accentHex: npc.accentHex
+            )
+            badgePlane.firstMaterial?.lightingModel = .constant
+            let badge = SCNNode(geometry: badgePlane)
+            badge.position = SCNVector3(0, 2.65, 0)
+            badge.constraints = [SCNBillboardConstraint()]
+            node.addChildNode(badge)
+
+            if npc.id == .theOwner {
+                // Volumetric 24K golden sky beam around THE OWNER!
+                let beamGeo = SCNCylinder(radius: 1.15, height: 22)
+                let bm = SCNMaterial()
+                bm.lightingModel = .constant
+                bm.diffuse.contents = UIColor(hex: 0xFFD86B, alpha: 0.16)
+                bm.isDoubleSided = true
+                bm.writesToDepthBuffer = false
+                bm.blendMode = .add
+                beamGeo.materials = [bm]
+                let beam = SCNNode(geometry: beamGeo)
+                beam.position = SCNVector3(npc.worldX, 11, npc.worldZ)
+                scene.rootNode.addChildNode(beam)
+                ownerBeamNode = beam
+                ownerNode = node
+            } else if npc.id == .anika {
+                // Pulsing magenta alert ring around Anika!
+                let ringGeo = SCNTorus(ringRadius: 1.5, pipeRadius: 0.08)
+                ringGeo.materials = [pbrMat(hex: 0xEC4899, emission: 0xDB2777)]
+                let rNode = SCNNode(geometry: ringGeo)
+                rNode.position = SCNVector3(0, 0.1, 0)
+                node.addChildNode(rNode)
+                anikaRingNode = rNode
+                anikaNode = node
+                anikaHome = SCNVector3(npc.worldX, 0, npc.worldZ)
+                anikaPos = anikaHome
+            }
+
+            scene.rootNode.addChildNode(node)
+            npcNodes[npc.id] = node
+        }
+
+        // Player & Companion nodes
+        playerNode.addChildNode(playerBodyNode)
+        playerBodyNode.addChildNode(playerWeaponSlot)
+        playerNode.position = playerPos
+        scene.rootNode.addChildNode(playerNode)
+        rebuildPlayerAvatar(outfit: .starter, weapon: nil)
+
+        companionNode.position = companionPos
+        scene.rootNode.addChildNode(companionNode)
+        rebuildCompanion(speciesID: .taybel, stage: 1)
+
+        applyGraphics(graphics)
+    }
+
+    private func addSign(_ title: String, _ sub: String, bg: UInt32, border: UInt32, pos: SCNVector3, rotY: Float, w: CGFloat, h: CGFloat) {
+        let p = SCNPlane(width: w, height: h)
+        p.firstMaterial?.diffuse.contents = ProceduralSkyFactory.makeSignImage(title: title, subtitle: sub, bgHex: bg, borderHex: border)
+        p.firstMaterial?.lightingModel = .constant
+        let n = SCNNode(geometry: p)
+        n.position = pos
+        n.eulerAngles.y = rotY
+        scene.rootNode.addChildNode(n)
+    }
+
+    private func spawnSupercar(name: String, bodyHex: UInt32, trimHex: UInt32, x: Float, z: Float, yaw: Float) {
+        let g = SCNNode()
+        g.position = SCNVector3(x, 0, z)
+        g.eulerAngles.y = yaw
+
+        let chassis = SCNNode(geometry: SCNBox(width: 2.05, height: 0.62, length: 4.4, chamferRadius: 0.16))
+        chassis.geometry?.materials = [pbrMat(hex: bodyHex, metalness: 0.85, roughness: 0.18)]
+        chassis.position = SCNVector3(0, 0.56, 0)
+        g.addChildNode(chassis)
+
+        let cabin = SCNNode(geometry: SCNBox(width: 1.65, height: 0.48, length: 2.0, chamferRadius: 0.18))
+        cabin.geometry?.materials = [pbrMat(hex: 0x0F172A, metalness: 0.6, roughness: 0.12)]
+        cabin.position = SCNVector3(0, 1.02, -0.15)
+        g.addChildNode(cabin)
+
+        let spoiler = SCNNode(geometry: SCNBox(width: 2.0, height: 0.08, length: 0.35, chamferRadius: 0.02))
+        spoiler.geometry?.materials = [pbrMat(hex: trimHex, metalness: 0.7, roughness: 0.25)]
+        spoiler.position = SCNVector3(0, 1.08, -1.95)
+        g.addChildNode(spoiler)
+
+        let wheelGeo = SCNCylinder(radius: 0.34, height: 0.26)
+        wheelGeo.materials = [pbrMat(hex: 0x111116, metalness: 0.2, roughness: 0.85)]
+        for (wx, wz) in [(-1.0, 1.3), (1.0, 1.3), (-1.0, -1.3), (1.0, -1.3)] as [(Float, Float)] {
+            let w = SCNNode(geometry: wheelGeo)
+            w.eulerAngles.z = .pi / 2
+            w.position = SCNVector3(wx, 0.34, wz)
+            g.addChildNode(w)
+        }
+
+        // Nitro flame cones
+        let flameMat = pbrMat(hex: 0x38E8FF, emission: 0xFB923C)
+        let fl = SCNNode(geometry: SCNCone(topRadius: 0.02, bottomRadius: 0.16, height: 0.95))
+        fl.geometry?.materials = [flameMat]
+        fl.eulerAngles.x = -.pi / 2
+        fl.position = SCNVector3(-0.48, 0.44, -2.55)
+        fl.isHidden = true
+        let fr = fl.clone()
+        fr.position.x = 0.48
+        g.addChildNode(fl)
+        g.addChildNode(fr)
+
+        scene.rootNode.addChildNode(g)
+        cars.append(CarEntity(name: name, node: g, flameLeft: fl, flameRight: fr, yaw: yaw))
+    }
+
+    private func makeCharacterNode(primaryHex: UInt32, trimHex: UInt32, isOwner: Bool) -> SCNNode {
+        let g = SCNNode()
+        // Grounded AO contact shadow disc
+        let ao = SCNNode(geometry: SCNCylinder(radius: 0.56, height: 0.015))
+        let aoMat = SCNMaterial()
+        aoMat.lightingModel = .constant
+        aoMat.diffuse.contents = UIColor(white: 0, alpha: 0.38)
+        ao.geometry?.materials = [aoMat]
+        ao.position = SCNVector3(0, 0.05, 0)
+        g.addChildNode(ao)
+
+        let legs = SCNNode(geometry: SCNBox(width: 0.52, height: 0.78, length: 0.28, chamferRadius: 0.08))
+        legs.geometry?.materials = [pbrMat(hex: 0x1E293B, roughness: 0.78)]
+        legs.position = SCNVector3(0, 0.42, 0)
+        g.addChildNode(legs)
+
+        let torso = SCNNode(geometry: SCNBox(width: 0.66, height: 0.82, length: 0.34, chamferRadius: 0.1))
+        torso.geometry?.materials = [pbrMat(hex: primaryHex, metalness: isOwner ? 0.55 : 0.18, roughness: 0.45)]
+        torso.position = SCNVector3(0, 1.18, 0)
+        g.addChildNode(torso)
+
+        let head = SCNNode(geometry: SCNSphere(radius: 0.28))
+        head.geometry?.materials = [pbrMat(hex: isOwner ? 0xFFE5A3 : 0xE6B89C, roughness: 0.52, emission: isOwner ? 0x6B4A08 : nil)]
+        head.position = SCNVector3(0, 1.86, 0)
+        g.addChildNode(head)
+
+        if isOwner {
+            let crown = SCNNode(geometry: SCNTorus(ringRadius: 0.32, pipeRadius: 0.06))
+            crown.geometry?.materials = [pbrMat(hex: 0xFFD86B, metalness: 0.9, roughness: 0.18, emission: 0xD97706)]
+            crown.position = SCNVector3(0, 2.24, 0)
+            g.addChildNode(crown)
+        } else {
+            let trim = SCNNode(geometry: SCNBox(width: 0.70, height: 0.12, length: 0.38, chamferRadius: 0.03))
+            trim.geometry?.materials = [pbrMat(hex: trimHex, metalness: 0.6, roughness: 0.3)]
+            trim.position = SCNVector3(0, 0.84, 0)
+            g.addChildNode(trim)
+        }
+        return g
+    }
+
+    public func rebuildPlayerAvatar(outfit: PlayerOutfit, weapon: WeaponID?) {
+        playerBodyNode.childNodes.forEach { if $0 !== playerWeaponSlot { $0.removeFromParentNode() } }
+        playerWeaponSlot.childNodes.forEach { $0.removeFromParentNode() }
+
+        let topHex = CanonicalData.wardrobeItems.first { $0.id == outfit.topID }?.colorHex ?? 0x1E293B
+        let accHex = CanonicalData.wardrobeItems.first { $0.id == outfit.accessoryID }?.colorHex ?? 0xEAB308
+        let body = makeCharacterNode(primaryHex: topHex, trimHex: accHex, isOwner: false)
+        playerBodyNode.addChildNode(body)
+
+        if outfit.headwearID == "head-crown" {
+            let crown = SCNNode(geometry: SCNTorus(ringRadius: 0.28, pipeRadius: 0.055))
+            crown.geometry?.materials = [pbrMat(hex: 0xFFD86B, metalness: 0.9, roughness: 0.18, emission: 0xB45309)]
+            crown.position = SCNVector3(0, 2.2, 0)
+            playerBodyNode.addChildNode(crown)
+        } else if outfit.headwearID == "head-visor" {
+            let visor = SCNNode(geometry: SCNBox(width: 0.52, height: 0.14, length: 0.18, chamferRadius: 0.04))
+            visor.geometry?.materials = [pbrMat(hex: 0x38BDF8, metalness: 0.8, roughness: 0.1, emission: 0x0284C7)]
+            visor.position = SCNVector3(0, 1.88, 0.22)
+            playerBodyNode.addChildNode(visor)
+        }
+        if outfit.accessoryID == "acc-halo" {
+            let halo = SCNNode(geometry: SCNTorus(ringRadius: 0.58, pipeRadius: 0.04))
+            halo.geometry?.materials = [pbrMat(hex: 0xFDE047, emission: 0xCA8A04)]
+            halo.eulerAngles.x = .pi / 2
+            halo.position = SCNVector3(0, 1.45, -0.34)
+            playerBodyNode.addChildNode(halo)
+        }
+
+        // Attach 3D equipped weapon mesh (Ancient Sword / Greatsword / Shards stand out!)
+        if let wid = weapon {
+            let goldGlow = pbrMat(hex: 0xFFD86B, metalness: 0.92, roughness: 0.16, emission: 0xD97706)
+            switch wid {
+            case .ancientSword:
+                let blade = SCNNode(geometry: SCNBox(width: 0.12, height: 1.45, length: 0.06, chamferRadius: 0.02))
+                blade.geometry?.materials = [goldGlow]
+                blade.position = SCNVector3(0.48, 1.4, 0.25)
+                blade.eulerAngles.x = 0.55
+                playerWeaponSlot.addChildNode(blade)
+            case .ancientGreatsword:
+                let blade = SCNNode(geometry: SCNBox(width: 0.24, height: 2.05, length: 0.09, chamferRadius: 0.03))
+                blade.geometry?.materials = [goldGlow]
+                blade.position = SCNVector3(0.55, 1.55, 0.22)
+                blade.eulerAngles.x = 0.42
+                playerWeaponSlot.addChildNode(blade)
+            case .ancientShards:
+                for i in 0..<4 {
+                    let a = Float(i) * (.pi / 2)
+                    let sh = SCNNode(geometry: SCNPyramid(width: 0.18, height: 0.42, length: 0.18))
+                    sh.geometry?.materials = [goldGlow]
+                    sh.position = SCNVector3(cos(a) * 0.72, 1.5 + Float(i % 2) * 0.22, sin(a) * 0.72)
+                    playerWeaponSlot.addChildNode(sh)
+                }
+            default:
+                let w = SCNNode(geometry: SCNBox(width: 0.09, height: 0.9, length: 0.06, chamferRadius: 0.02))
+                w.geometry?.materials = [pbrMat(hex: 0xCBD5E1, metalness: 0.85, roughness: 0.25)]
+                w.position = SCNVector3(0.45, 1.15, 0.22)
+                w.eulerAngles.x = 0.6
+                playerWeaponSlot.addChildNode(w)
+            }
+        }
+    }
+
+    public func rebuildCompanion(speciesID: FakemonID, stage: Int) {
+        companionNode.childNodes.forEach { $0.removeFromParentNode() }
+        let sp = CanonicalData.species(speciesID)
+        let pMat = pbrMat(hex: sp.primaryHex, metalness: 0.22, roughness: 0.38)
+        let aMat = pbrMat(hex: sp.accentHex, metalness: 0.45, roughness: 0.25, emission: stage >= 2 ? sp.accentHex : nil)
+        let root = SCNNode()
+        let scale: Float = stage == 3 ? 1.32 : (stage == 2 ? 1.15 : 1.0)
+        root.scale = SCNVector3(scale, scale, scale)
+
+        switch sp.silhouette {
+        case .table:
+            let top = SCNNode(geometry: SCNBox(width: 1.1, height: 0.14, length: 0.78, chamferRadius: 0.04))
+            top.geometry?.materials = [pMat]
+            top.position = SCNVector3(0, 0.65, 0)
+            root.addChildNode(top)
+            for (lx, lz) in [(-0.45, -0.3), (0.45, -0.3), (-0.45, 0.3), (0.45, 0.3)] as [(Float, Float)] {
+                let leg = SCNNode(geometry: SCNBox(width: 0.1, height: 0.6, length: 0.1, chamferRadius: 0.02))
+                leg.geometry?.materials = [pMat]
+                leg.position = SCNVector3(lx, 0.3, lz)
+                root.addChildNode(leg)
+            }
+        case .bean: // Among Us
+            let bean = SCNNode(geometry: SCNCapsule(capRadius: 0.36, height: 1.0))
+            bean.geometry?.materials = [pMat]
+            bean.position = SCNVector3(0, 0.56, 0)
+            root.addChildNode(bean)
+            let visor = SCNNode(geometry: SCNBox(width: 0.46, height: 0.22, length: 0.2, chamferRadius: 0.08))
+            visor.geometry?.materials = [aMat]
+            visor.position = SCNVector3(0, 0.72, 0.28)
+            root.addChildNode(visor)
+        case .dragon, .rider:
+            let body = SCNNode(geometry: SCNCapsule(capRadius: 0.32, height: 1.15))
+            body.geometry?.materials = [pMat]
+            body.position = SCNVector3(0, 0.78, 0)
+            root.addChildNode(body)
+            for side: Float in [-1, 1] {
+                let wing = SCNNode(geometry: SCNBox(width: 0.85, height: 0.06, length: 0.52, chamferRadius: 0.02))
+                wing.geometry?.materials = [aMat]
+                wing.position = SCNVector3(side * 0.58, 0.92, -0.05)
+                wing.eulerAngles.z = side * 0.35
+                root.addChildNode(wing)
+            }
+        case .chair: // Videochairaquazaex
+            let seat = SCNNode(geometry: SCNBox(width: 0.78, height: 0.14, length: 0.72, chamferRadius: 0.05))
+            seat.geometry?.materials = [pMat]
+            seat.position = SCNVector3(0, 0.55, 0)
+            let back = SCNNode(geometry: SCNBox(width: 0.74, height: 1.1, length: 0.14, chamferRadius: 0.06))
+            back.geometry?.materials = [aMat]
+            back.position = SCNVector3(0, 1.05, -0.3)
+            root.addChildNode(seat)
+            root.addChildNode(back)
+        default:
+            let core = SCNNode(geometry: SCNSphere(radius: 0.44))
+            core.geometry?.materials = [pMat]
+            core.position = SCNVector3(0, 0.62, 0)
+            let crest = SCNNode(geometry: SCNCone(topRadius: 0.02, bottomRadius: 0.24, height: 0.45))
+            crest.geometry?.materials = [aMat]
+            crest.position = SCNVector3(0, 1.14, 0)
+            root.addChildNode(core)
+            root.addChildNode(crest)
+        }
+
+        if stage >= 2 {
+            let aura = SCNNode(geometry: SCNTorus(ringRadius: 0.62, pipeRadius: 0.035))
+            aura.geometry?.materials = [aMat]
+            aura.position = SCNVector3(0, 0.14, 0)
+            root.addChildNode(aura)
+        }
+        companionNode.addChildNode(root)
+    }
+
+    private func clampedPosition(x: Float, z: Float) -> SCNVector3 {
+        var nx = max(-50, min(50, x))
+        var nz = max(-54, min(46, z))
+        for (minX, maxX, minZ, maxZ) in colliders {
+            if nx > minX && nx < maxX && nz > minZ && nz < maxZ {
+                let dLeft = abs(nx - minX)
+                let dRight = abs(maxX - nx)
+                let dTop = abs(nz - minZ)
+                let dBot = abs(maxZ - nz)
+                let m = min(min(dLeft, dRight), min(dTop, dBot))
+                if m == dLeft { nx = minX }
+                else if m == dRight { nx = maxX }
+                else if m == dTop { nz = minZ }
+                else { nz = maxZ }
+            }
+        }
+        return SCNVector3(nx, 0, nz)
+    }
+
+    private func updateRaceRingVisibility() {
+        for (i, n) in raceRingNodes.enumerated() {
+            n.isHidden = !(raceActive && (i == raceNextGate || i == raceNextGate + 1))
+            n.scale = (i == raceNextGate) ? SCNVector3(1.12, 1.12, 1.12) : SCNVector3(0.75, 0.75, 0.75)
+        }
+    }
+
+    // MARK: - Metal Frame Loop (SCNSceneRendererDelegate)
+
+    public func renderer(_ renderer: SCNSceneRenderer, updateAtTime time: TimeInterval) {
+        if lastUpdateTime == 0 { lastUpdateTime = time; return }
+        let dt = min(0.05, max(0.001, time - lastUpdateTime))
+        lastUpdateTime = time
+        elapsed += dt
+        let fdt = Float(dt)
+
+        // FPS measurement
+        fpsFrames += 1
+        fpsAccum += dt
+        if fpsAccum >= 0.5 {
+            measuredFPS = max(1, Int((Double(fpsFrames) / fpsAccum).rounded()))
+            fpsFrames = 0
+            fpsAccum = 0
+        }
+
+        // Thermal & rolling FPS auto-scaler (guarantees smooth 60 FPS even on hot/older iPhones!)
+        scaleCheckAccum += dt
+        if graphics.autoThermalScale && scaleCheckAccum >= 2.0 {
+            scaleCheckAccum = 0
+            let thermal = ProcessInfo.processInfo.thermalState
+            var target = currentScale
+            if thermal == .serious || thermal == .critical || measuredFPS < 46 {
+                target = max(0.65, currentScale - 0.12)
+            } else if thermal == .nominal && measuredFPS >= 57 && currentScale < 1.0 {
+                target = min(1.0, currentScale + 0.08)
+            }
+            if abs(target - currentScale) > 0.02 {
+                currentScale = target
+                applyGraphics(graphics)
+            }
+        }
+
+        // Snapshot touch inputs
+        inputLock.lock()
+        let sx = stickX
+        let sy = stickY
+        let boost = boostHeld
+        let cYaw = camYaw
+        let cPitch = camPitch
+        let titleMode = isTitleMode
+        let blocked = inputBlocked
+        inputLock.unlock()
+
+        // Animate THE OWNER hovering + vanish dissolve
+        if let owner = ownerNode, ownerPresent {
+            owner.position.y = Float(0.32 + sin(elapsed * 2.2) * 0.16)
+            if ownerVanishing {
+                ownerVanishTimer += fdt
+                let p = min(1.0, ownerVanishTimer / 1.1)
+                owner.opacity = CGFloat(1.0 - p)
+                owner.position.y += p * 2.8
+                ownerBeamNode?.opacity = CGFloat(1.0 - p)
+                if p >= 1.0 {
+                    ownerPresent = false
+                    ownerVanishing = false
+                    owner.isHidden = true
+                    ownerBeamNode?.isHidden = true
+                }
+            }
+        }
+
+        // Pulse Anika alert ring
+        if let ring = anikaRingNode {
+            let sc = Float(1.0 + sin(elapsed * 5.0) * 0.14)
+            ring.scale = SCNVector3(sc, 1, sc)
+        }
+
+        if titleMode {
+            let a = Float(elapsed * 0.16)
+            cameraNode.position = SCNVector3(sin(a) * 42, 18 + Float(sin(elapsed * 0.4)) * 2.5, cos(a) * 42 - 8)
+            cameraNode.look(at: SCNVector3(0, 12, -22))
+            return
+        }
+
+        var speedMPH = 0
+        var activePrompt: WorldPrompt? = nil
+
+        if let cIdx = drivingCarIndex {
+            let car = cars[cIdx]
+            let throttle = blocked ? Float(0) : sy
+            let steer = blocked ? Float(0) : -sx
+            let isBoosting = boost && throttle > 0.1 && nitro > 2
+            let topSpeed: Float = isBoosting ? 36 : 24
+            let accel: Float = isBoosting ? 28 : 17
+            if abs(throttle) > 0.05 {
+                car.speed += throttle * accel * fdt
+                car.speed = max(-10, min(topSpeed, car.speed))
+            } else {
+                car.speed *= max(0, 1 - fdt * 2.6)
+            }
+            if isBoosting {
+                nitro = max(0, nitro - fdt * 26)
+            } else {
+                nitro = min(100, nitro + fdt * 12)
+            }
+            car.flameLeft.isHidden = !isBoosting
+            car.flameRight.isHidden = !isBoosting
+
+            if abs(car.speed) > 0.3 {
+                let dir: Float = car.speed >= 0 ? 1 : -1
+                car.yaw += steer * 2.25 * dir * fdt
+            }
+            let nx = car.node.position.x + sin(car.yaw) * car.speed * fdt
+            let nz = car.node.position.z + cos(car.yaw) * car.speed * fdt
+            let clamped = clampedPosition(x: nx, z: nz)
+            car.node.position = SCNVector3(clamped.x, 0, clamped.z)
+            car.node.eulerAngles.y = car.yaw
+            playerPos = clamped
+            playerYaw = car.yaw
+            speedMPH = Int(abs(car.speed) * 6.2)
+
+            // Smooth chase cam behind car
+            let ideal = SCNVector3(clamped.x - sin(car.yaw) * 10.5, 4.4, clamped.z - cos(car.yaw) * 10.5)
+            camCurrent = lerpVec(camCurrent, ideal, min(1, fdt * 6.5))
+            cameraNode.position = camCurrent
+            cameraNode.look(at: SCNVector3(clamped.x + sin(car.yaw) * 4, 1.3, clamped.z + cos(car.yaw) * 4))
+        } else {
+            // Comedic ragdoll flop during Anika Virus dead phase!
+            if isFakeDead {
+                playerBodyNode.eulerAngles.x = .pi / 2
+                playerBodyNode.position.y = 0.26
+            } else {
+                playerBodyNode.eulerAngles.x = 0
+                playerBodyNode.position.y = 0
+            }
+
+            let moveF = (blocked || isFakeDead) ? Float(0) : sy
+            let moveR = (blocked || isFakeDead) ? Float(0) : sx
+            let mag = hypot(moveF, moveR)
+            if mag > 0.06 {
+                let fwdX = sin(cYaw)
+                let fwdZ = cos(cYaw)
+                let rightX = -cos(cYaw)
+                let rightZ = sin(cYaw)
+                let vx = (fwdX * moveF + rightX * moveR) / max(1, mag)
+                let vz = (fwdZ * moveF + rightZ * moveR) / max(1, mag)
+                let spd: Float = boost ? 11.2 : 6.8
+                let next = clampedPosition(x: playerPos.x + vx * spd * fdt, z: playerPos.z + vz * spd * fdt)
+                playerPos = next
+                playerYaw = atan2(vx, vz)
+                speedMPH = Int(spd * 2.1)
+                if !isFakeDead {
+                    playerBodyNode.position.y = abs(Float(sin(elapsed * (boost ? 14 : 9)))) * 0.12
+                }
+            }
+            playerNode.position = playerPos
+            playerNode.eulerAngles.y = playerYaw
+
+            // Companion follows smoothly
+            let targetComp = SCNVector3(playerPos.x - sin(playerYaw) * 2.1 + cos(playerYaw) * 1.1, 0, playerPos.z - cos(playerYaw) * 2.1 - sin(playerYaw) * 1.1)
+            companionPos = lerpVec(companionPos, targetComp, min(1, fdt * 4.5))
+            companionNode.position = SCNVector3(companionPos.x, Float(sin(elapsed * 3.2)) * 0.14, companionPos.z)
+            companionNode.eulerAngles.y = playerYaw
+
+            // Orbit third-person camera
+            let dist: Float = 9.0
+            let ideal = SCNVector3(
+                playerPos.x - sin(cYaw) * dist * cos(cPitch),
+                1.8 + dist * sin(cPitch),
+                playerPos.z - cos(cYaw) * dist * cos(cPitch)
+            )
+            camCurrent = lerpVec(camCurrent, ideal, min(1, fdt * 9.0))
+            cameraNode.position = camCurrent
+            cameraNode.look(at: SCNVector3(playerPos.x, 1.5, playerPos.z))
+
+            // Find closest world prompt
+            activePrompt = findNearestPrompt()
+        }
+
+        // 12-Gate Street Race checkpoint detection
+        if raceActive {
+            raceTimer += dt
+            if raceNextGate < CanonicalData.raceCheckpoints.count {
+                let cp = CanonicalData.raceCheckpoints[raceNextGate]
+                raceRingNodes[raceNextGate].eulerAngles.y += fdt * 1.8
+                if hypot(playerPos.x - cp.x, playerPos.z - cp.z) < 6.0 {
+                    raceNextGate += 1
+                    updateRaceRingVisibility()
+                    if raceNextGate >= CanonicalData.raceCheckpoints.count {
+                        let finishSec = raceTimer
+                        raceActive = false
+                        updateRaceRingVisibility()
+                        Task { @MainActor [weak self] in
+                            self?.store?.handleRaceCompleted(seconds: finishSec)
+                        }
+                    } else {
+                        Task { @MainActor in SoundManager.shared.playClick() }
+                    }
+                }
+            }
+        }
+
+        // Anika live "AKSHAJ!!" chase AI
+        updateAnikaChase(dt: fdt, blocked: blocked)
+
+        // Throttled telemetry to SwiftUI (~10 Hz to keep main thread completely idle!)
+        telemetryAccum += dt
+        if telemetryAccum >= 0.10 {
+            telemetryAccum = 0
+            let tState = ProcessInfo.processInfo.thermalState
+            let tLabel = tState == .nominal ? "Cool" : (tState == .fair ? "Warm" : "Auto-Scaled")
+            let snap = SceneTelemetry(
+                fps: measuredFPS,
+                renderScalePct: Int((currentScale * 100).rounded()),
+                thermalLabel: tLabel,
+                speedMPH: speedMPH,
+                isDriving: drivingCarIndex != nil,
+                nitroPct: Int(nitro.rounded()),
+                district: districtName(x: playerPos.x, z: playerPos.z),
+                prompt: activePrompt,
+                anikaChasing: anikaChasing,
+                anikaDistance: Int(hypot(playerPos.x - anikaPos.x, playerPos.z - anikaPos.z).rounded()),
+                anikaLine: CanonicalData.anikaChaseLines[anikaLineIdx % CanonicalData.anikaChaseLines.count],
+                ownerPresent: ownerPresent && !ownerVanishing,
+                raceActive: raceActive,
+                raceGate: raceNextGate,
+                raceTotalGates: CanonicalData.raceCheckpoints.count,
+                raceElapsed: raceTimer
+            )
+            Task { @MainActor [weak self] in
+                self?.store?.telemetry = snap
+            }
+        }
+    }
+
+    private func updateAnikaChase(dt: Float, blocked: Bool) {
+        guard let aNode = anikaNode else { return }
+        if anikaCooldown > 0 { anikaCooldown -= dt }
+        let dist = hypot(playerPos.x - anikaPos.x, playerPos.z - anikaPos.z)
+
+        if !anikaChasing {
+            // Smoothly return home
+            let hd = hypot(anikaHome.x - anikaPos.x, anikaHome.z - anikaPos.z)
+            if hd > 0.5 {
+                anikaPos.x += ((anikaHome.x - anikaPos.x) / hd) * 5.0 * dt
+                anikaPos.z += ((anikaHome.z - anikaPos.z) / hd) * 5.0 * dt
+                aNode.position = anikaPos
+            }
+            if !blocked && !isFakeDead && anikaCooldown <= 0 && dist < 8.0 {
+                startAnikaChase(teleportNear: false)
+            }
+            return
+        }
+
+        if blocked { return }
+
+        anikaLineTimer -= dt
+        if anikaLineTimer <= 0 {
+            anikaLineTimer = 2.6
+            anikaLineIdx = (anikaLineIdx + 1) % CanonicalData.anikaChaseLines.count
+        }
+
+        // Escape if player pulls 46m away!
+        if dist > 46.0 {
+            anikaChasing = false
+            anikaCooldown = 22.0
+            Task { @MainActor [weak self] in
+                self?.store?.handleAnikaEscaped()
+            }
+            return
+        }
+
+        // Sprint after player!
+        let chaseSpd: Float = drivingCarIndex != nil ? 13.5 : 8.8
+        if dist > 0.1 {
+            anikaPos.x += ((playerPos.x - anikaPos.x) / dist) * chaseSpd * dt
+            anikaPos.z += ((playerPos.z - anikaPos.z) / dist) * chaseSpd * dt
+            aNode.position = SCNVector3(anikaPos.x, abs(Float(sin(elapsed * 15))) * 0.18, anikaPos.z)
+            aNode.eulerAngles.y = atan2(playerPos.x - anikaPos.x, playerPos.z - anikaPos.z)
+        }
+
+        // Tag threshold -> Anika Virus!
+        let tagDist: Float = drivingCarIndex != nil ? 2.6 : 1.9
+        if dist <= tagDist {
+            anikaChasing = false
+            anikaCooldown = 24.0
+            Task { @MainActor [weak self] in
+                self?.store?.handleAnikaTagged()
+            }
+        }
+    }
+
+    private func findNearestPrompt() -> WorldPrompt? {
+        var best: (Float, WorldPrompt)? = nil
+        func consider(_ dist: Float, _ maxR: Float, _ p: WorldPrompt) {
+            if dist <= maxR && (best == nil || dist < best!.0) {
+                best = (dist, p)
+            }
+        }
+        // NPCs
+        for npc in CanonicalData.npcs {
+            if npc.id == .theOwner && (!ownerPresent || ownerVanishing) { continue }
+            let pos = npc.id == .anika ? anikaPos : SCNVector3(npc.worldX, 0, npc.worldZ)
+            let d = hypot(pos.x - playerPos.x, pos.z - playerPos.z)
+            consider(d, 4.4, WorldPrompt(
+                kind: .npc(npc.id),
+                title: npc.id == .theOwner ? "Meet THE OWNER" : "Talk to \(npc.name)",
+                subtitle: npc.id == .theOwner ? "Play Voice Recording" : npc.role
+            ))
+        }
+        // Landmarks
+        consider(hypot(playerPos.x, playerPos.z), 6.2, WorldPrompt(kind: .fountain, title: "Golden Sun Fountain", subtitle: "Free Heal & Virus Cure"))
+        consider(hypot(playerPos.x - (-20.5), playerPos.z - (-6)), 5.0, WorldPrompt(kind: .boutique, title: "Enter La Boutique", subtitle: "Radiance · 5 T-Shirts"))
+        consider(hypot(playerPos.x - 20.5, playerPos.z - (-4.5)), 5.2, WorldPrompt(kind: .casino, title: "El Dorado Casino", subtitle: "Slots · Blackjack · Roulette"))
+        consider(hypot(playerPos.x - (-27), playerPos.z - (-25)), 5.0, WorldPrompt(kind: .mart, title: "Vice Mart & Armory", subtitle: "Ancient Sword (1TB RAM)"))
+        consider(hypot(playerPos.x, playerPos.z - (-33)), 5.6, WorldPrompt(kind: .tower, title: "Battle Tower (10F)", subtitle: "Challenge Floors 1–10"))
+        consider(hypot(playerPos.x - 5.0, playerPos.z - 22.0), 4.2, WorldPrompt(kind: .raceStart, title: "Carr's Grand Prix", subtitle: "12-Gate Supercar Race"))
+        return best?.1
+    }
+
+    private func districtName(x: Float, z: Float) -> String {
+        if z < -28 { return "BATTLE TOWER PLAZA" }
+        if z > 32 { return "MARINA BOARDWALK" }
+        if x < -17 { return "LA BOUTIQUE AVENUE" }
+        if x > 17 { return "EL DORADO CASINO STRIP" }
+        return "AURELIA BOULEVARD"
+    }
+
+    private func lerpVec(_ a: SCNVector3, _ b: SCNVector3, _ t: Float) -> SCNVector3 {
+        SCNVector3(a.x + (b.x - a.x) * t, a.y + (b.y - a.y) * t, a.z + (b.z - a.z) * t)
+    }
+}
+
+// MARK: - SwiftUI Bridge (`SCNView` backed by Apple Metal)
+
+public struct CitySceneView: UIViewRepresentable {
+    public let controller: CitySceneController
+
+    public init(controller: CitySceneController) {
+        self.controller = controller
+    }
+
+    public func makeUIView(context: Context) -> SCNView {
+        let view = SCNView(frame: .zero, options: [
+            SCNView.Option.preferredRenderingAPI.rawValue: SCNRenderingAPI.metal.rawValue
+        ])
+        view.scene = controller.scene
+        view.delegate = controller
+        view.isPlaying = true
+        view.loops = true
+        view.preferredFramesPerSecond = 60
+        view.antialiasingMode = .multisampling2X
+        view.autoenablesDefaultLighting = false
+        view.backgroundColor = UIColor(hex: 0x09080C)
+        view.contentScaleFactor = min(UIScreen.main.scale, 1.75)
+        controller.scnView = view
+        return view
+    }
+
+    public func updateUIView(_ uiView: SCNView, context: Context) {}
+}
+
+#endif

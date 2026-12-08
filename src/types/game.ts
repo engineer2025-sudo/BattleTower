@@ -315,6 +315,7 @@ export interface GraphicsSettings {
   lensFx: boolean; // chromatic aberration + vignette + subtle film grain
   godRays: boolean;
   motion3d?: boolean; // compact cannon-es 3D rigid-body physics & spring kinematics
+  autoFps?: boolean; // live adaptive dynamic resolution scaler targeting 60 FPS
   weather: WeatherMode;
 }
 
@@ -534,6 +535,12 @@ export interface PlayerTelemetry {
     line: string;
   };
   ownerPresent?: boolean;
+  perf?: {
+    renderScale: number;
+    drawCalls: number;
+    directRender: boolean;
+    lowBandwidthGpu: boolean;
+  };
 }
 
 export interface FloatingDamage {

@@ -38,22 +38,29 @@ html, body, #root {
   font-variant-numeric: tabular-nums;
 }
 
-/* Luxury Art-Deco Glass Panel */
+/* Luxury Art-Deco Glass Panel (lightweight blur avoids macOS/iOS Metal compositor FPS drops) */
 .glass-gold {
-  background: linear-gradient(155deg, rgba(22, 18, 30, 0.86) 0%, rgba(11, 9, 16, 0.92) 100%);
-  backdrop-filter: blur(18px) saturate(135%);
-  -webkit-backdrop-filter: blur(18px) saturate(135%);
-  border: 1px solid rgba(229, 178, 66, 0.28);
+  background: linear-gradient(155deg, rgba(20, 16, 28, 0.90) 0%, rgba(10, 8, 15, 0.95) 100%);
+  backdrop-filter: blur(6px) saturate(120%);
+  -webkit-backdrop-filter: blur(6px) saturate(120%);
+  border: 1px solid rgba(229, 178, 66, 0.30);
   box-shadow:
-    0 20px 60px rgba(0, 0, 0, 0.55),
+    0 14px 36px rgba(0, 0, 0, 0.52),
     inset 0 1px 0 rgba(255, 246, 214, 0.14);
 }
 
 .glass-dark {
-  background: rgba(10, 9, 15, 0.72);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(10, 9, 15, 0.80);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* iPhone notch / Home Indicator safe-area helpers */
+.touch-canvas {
+  touch-action: none;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
 }
 
 /* Metallic Gold Text Gradient */

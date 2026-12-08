@@ -1,0 +1,40 @@
+name: BattleTower
+options:
+  bundleIdPrefix: com.battletower
+  deploymentTarget:
+    iOS: "16.0"
+  xcodeVersion: "15.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    TARGETED_DEVICE_FAMILY: "1,2"
+    ENABLE_USER_SCRIPT_SANDBOXING: false
+    ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+targets:
+  BattleTower:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources
+      - path: Resources
+        buildPhase: resources
+    info:
+      path: Info.plist
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.battletower.cityofgold
+        PRODUCT_NAME: BattleTower
+        DISPLAY_NAME: Battle Tower
+        MARKETING_VERSION: "5.1"
+        CURRENT_PROJECT_VERSION: "51"
+        SUPPORTS_MACCATALYST: true
+        CODE_SIGN_STYLE: Automatic
+  BattleTowerCoreTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: Tests
+    dependencies:
+      - target: BattleTower
