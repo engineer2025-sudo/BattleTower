@@ -79,8 +79,8 @@ try {
     'PortraitAsset',
   ];
 
-  // 1. Core Vices (6)
-  const coreViceRows = vicesMod.CORE_VICE_LIST.map(mapViceRow);
+  // 1. Canonical Playable Vices (all 23 Real-Time Fakémon — ZERO invented species)
+  const coreViceRows = vicesMod.ALL_VICE_LIST.map(mapViceRow);
   writeJson('DT_Vices.json', coreViceRows);
   writeCsv('DT_Vices.csv', coreViceRows, viceCols);
 

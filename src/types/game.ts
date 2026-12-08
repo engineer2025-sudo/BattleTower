@@ -1,13 +1,5 @@
 export type ViceElement = 'solar' | 'cyber' | 'abyss' | 'flora' | 'shadow' | 'steel';
 
-export type CoreViceId =
-  | 'solflare'
-  | 'voltgeist'
-  | 'mirelux'
-  | 'verdantix'
-  | 'umbravex'
-  | 'ferrumax';
-
 export type FakemonId =
   | 'taybel'
   | 'noob'
@@ -33,7 +25,8 @@ export type FakemonId =
   | 'isor'
   | 'calyrexhollow';
 
-export type ViceId = CoreViceId | FakemonId;
+/** Strictly the 23 user-given canonical Real-Time Battle T.O.W.E.R. Fakémon (zero invented species). */
+export type ViceId = FakemonId;
 
 export type PokemonType =
   | 'Normal'
@@ -69,6 +62,9 @@ export type WeaponId =
   | 'knife'
   | 'switchblade'
   | 'ancient-switchblade'
+  | 'ancient-shards'
+  | 'ancient-sword'
+  | 'ancient-greatsword'
   | 'lava-sword'
   | 'ancient-shield'
   | 'ak-47'
@@ -102,7 +98,10 @@ export interface WeaponDefinition {
   id: WeaponId;
   name: string;
   category: 'melee' | 'firearm' | 'thrown' | 'shield' | 'relic';
-  price: number;
+  price: number; // Weak Pokédollars (₽) — $1 USD = ₽10,000
+  usdPrice?: number; // Real-world USD value (e.g. Ancient Sword = $8,500 = 1 TB DDR5 RAM)
+  priceNote?: string;
+  isAncientSeries?: boolean;
   atkBonus: number;
   defBonus: number;
   spdBonus: number;
@@ -252,7 +251,15 @@ export interface Inventory {
   [itemId: string]: number;
 }
 
-export type NpcId = 'carr' | 'fabian' | 'camille' | 'viktor' | 'elena' | 'djsol' | 'maris';
+/** Strictly the 7 user-given City of Gold characters (zero AI-invented NPCs). */
+export type NpcId =
+  | 'carr'
+  | 'fabian'
+  | 'radiance'
+  | 'lord_context'
+  | 'senior'
+  | 'anika'
+  | 'the_owner';
 
 export interface NpcDefinition {
   id: NpcId;
@@ -263,17 +270,18 @@ export interface NpcDefinition {
   accentColor: string;
   position: [number, number, number];
   rotationY: number;
-  outfit: PlayerOutfit & { monocle?: boolean; cane?: boolean; sunglasses?: boolean };
+  outfit: PlayerOutfit & { monocle?: boolean; cane?: boolean; sunglasses?: boolean; crown?: boolean; halo?: boolean; visor?: boolean };
   greeting: string;
+  funnyQuips?: string[];
   battleIntro: string;
   victoryLine: string;
   defeatLine: string;
   tips: string[];
   canBattle: boolean;
-  rewardAurels: number;
+  rewardAurels: number; // Paid in weak Pokédollars (₽)
   recommendedLevel: number;
   team: { speciesId: ViceId; levelOffset: number }[];
-  actionShortcut?: 'boutique' | 'casino' | 'mart' | 'tower' | 'heal' | 'radio' | 'race';
+  actionShortcut?: 'boutique' | 'casino' | 'mart' | 'tower' | 'heal' | 'radio' | 'race' | 'anika_chase' | 'anika_series' | 'owner_greet';
 }
 
 export interface TowerFloor {
@@ -324,6 +332,7 @@ export type ActiveModal =
   | 'phone'
   | 'trophies'
   | 'matchup'
+  | 'anika_series'
   | 'help';
 
 export type InteractionType =
@@ -479,6 +488,14 @@ export interface GameSaveState {
   garage: GarageConfig;
   claimedContracts: string[];
   claimedAchievements?: string[];
+  // v5.0 Anika Series, Anika Virus, THE OWNER & Weak Pokédollar Economy
+  claimedAnikaEpisodes?: string[];
+  anikaVirusDeaths?: number;
+  anikaChasesTriggered?: number;
+  anikaChasesEscaped?: number;
+  anikaCuresUsed?: number;
+  ownerGreetingSeen?: boolean;
+  currencyMigratedToPokedollars?: boolean;
   secretStats: SecretStats;
   photoFilter: PhotoFilter;
   timeOfDay: TimeOfDay;
@@ -511,6 +528,12 @@ export interface PlayerTelemetry {
     awakeBodies: number;
     propHits: number;
   };
+  anikaChase?: {
+    active: boolean;
+    distance: number;
+    line: string;
+  };
+  ownerPresent?: boolean;
 }
 
 export interface FloatingDamage {

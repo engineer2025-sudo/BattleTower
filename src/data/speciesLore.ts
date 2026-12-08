@@ -13,80 +13,10 @@ export interface SpeciesFieldNote {
 }
 
 /**
- * Complete canonical archival field notes for all 29 active species:
- *  - 6 Core Vices
- *  - 23 Real-Time Battle T.O.W.E.R. Fakémon
- * Strictly ZERO unrequested or invented creatures.
+ * Complete canonical archival field notes for all 23 active Real-Time Battle T.O.W.E.R. Fakémon.
+ * Strictly ZERO unrequested or AI-invented creatures.
  */
 export const SPECIES_FIELD_NOTES: Record<ViceId, SpeciesFieldNote> = {
-  // === 6 CORE VICES ===
-  solflare: {
-    speciesId: 'solflare',
-    classification: 'Core Vice',
-    habitat: 'Northern Crown Plaza & Solar Sanctum',
-    combatRole: 'Solar Burst Sweeper',
-    recommendedClass: 'ace',
-    recommendedWeapon: 'lava-sword',
-    optimalDistance: 'close',
-    signatureTip: 'Designate Solflare as your sole Ace to stack 2.25× S.T.A.B. inside Solar Sanctum or Crimson Rift.',
-    archiveEntry: 'Forged in golden-hour sunlight atop the penthouse spire, Solflare’s mane flares brighter as its bond rises.',
-  },
-  voltgeist: {
-    speciesId: 'voltgeist',
-    classification: 'Core Vice',
-    habitat: 'Carr’s V12 Speed Strip & Neon Rifts',
-    combatRole: 'High-Speed Crit Striker',
-    recommendedClass: 'sharpshooter',
-    recommendedWeapon: 'pistol',
-    optimalDistance: 'far',
-    signatureTip: 'Keep fights at Far spacing with Sharpshooter to ignore 15% DEF and maximize lightning crits.',
-    archiveEntry: 'Frequently spotted racing V12 exhaust arcs down Aurelia Boulevard during midnight rainstorms.',
-  },
-  mirelux: {
-    speciesId: 'mirelux',
-    classification: 'Core Vice',
-    habitat: 'South Marina Boardwalk & Abyssal Mirror',
-    combatRole: 'Tactical Sustain Controller',
-    recommendedClass: 'doctor',
-    recommendedWeapon: 'cursed-anchor',
-    optimalDistance: 'mid',
-    signatureTip: 'Pair Doctor’s 6% end-of-turn regen with Abyssal Mirror’s +12 energy gain to loop ultimates.',
-    archiveEntry: 'Glides silently beneath the yacht marina, refracting golden lantern glow through iridescent fins.',
-  },
-  verdantix: {
-    speciesId: 'verdantix',
-    classification: 'Core Vice',
-    habitat: 'Northwest Botanical Court & Ancient Sanctuary',
-    combatRole: 'Regenerative Bruiser',
-    recommendedClass: 'ancient_artist',
-    recommendedWeapon: 'ancient-shield',
-    optimalDistance: 'mid',
-    signatureTip: 'Excels in Ancient Sanctuary (+16% DEF), shrugging off neutral hits while charging specials.',
-    archiveEntry: 'Dr. Maris studies Verdantix’s gilded pollen, which accelerates recovery inside Aurum Vice Mart.',
-  },
-  umbravex: {
-    speciesId: 'umbravex',
-    classification: 'Core Vice',
-    habitat: 'El Dorado Velvet Mile & Midnight Alleys',
-    combatRole: 'Lifesteal Shadow Assassin',
-    recommendedClass: 'necromancer',
-    recommendedWeapon: 'scythe',
-    optimalDistance: 'close',
-    signatureTip: 'Necromancer’s 18% lifesteal offsets Umbravex’s daring Close-range exchanges against heavy walls.',
-    archiveEntry: 'Known among El Dorado high-rollers as a silent shadow that guards velvet VIP tables after dark.',
-  },
-  ferrumax: {
-    speciesId: 'ferrumax',
-    classification: 'Core Vice',
-    habitat: 'Battle Tower Atrium & Sky-Deck',
-    combatRole: 'Armored Juggernaut',
-    recommendedClass: 'martial_artist',
-    recommendedWeapon: 'greatsword',
-    optimalDistance: 'close',
-    signatureTip: 'Steel typing resists over half the 18-type chart; step Close to land +18% weapon-boosted strikes.',
-    archiveEntry: 'Plated in brushed tungsten and 24k trim, Ferrumax anchors Gentleman Fabian’s elite defensive drills.',
-  },
-
   // === 23 REAL-TIME BATTLE T.O.W.E.R. FAKÉMON ===
   taybel: {
     speciesId: 'taybel',

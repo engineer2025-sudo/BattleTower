@@ -15,6 +15,8 @@ interface Props {
   onClaimFabianGift: () => void;
   onCycleRadio: () => void;
   onHealSquad: () => void;
+  onStartAnikaChase?: () => void;
+  onTriggerOwnerEncounter?: () => void;
 }
 
 export function DialogueModal({
@@ -27,27 +29,32 @@ export function DialogueModal({
   onClaimFabianGift,
   onCycleRadio,
   onHealSquad,
+  onStartAnikaChase,
+  onTriggerOwnerEncounter,
 }: Props) {
   const npc = NPCS[npcId];
   const [tipIndex, setTipIndex] = useState<number | null>(null);
+  const [quipIndex, setQuipIndex] = useState<number | null>(null);
   const elegance = computeEleganceScore(save.outfit);
 
   const fabianCanReward = npcId === 'fabian' && elegance >= 55 && !save.quests.impressedFabian;
   const fabianAlreadyRewarded = npcId === 'fabian' && save.quests.impressedFabian;
 
   let speechText = npc.greeting;
-  if (tipIndex !== null && npc.tips[tipIndex]) {
+  if (quipIndex !== null && npc.funnyQuips?.[quipIndex]) {
+    speechText = npc.funnyQuips[quipIndex];
+  } else if (tipIndex !== null && npc.tips[tipIndex]) {
     speechText = npc.tips[tipIndex];
   } else if (npcId === 'fabian') {
     if (fabianCanReward) {
-      speechText = `By Jove, ${save.username}! An Elegance Rating of ${elegance}%! That ensemble from La Boutique radiates absolute distinction. Please accept this ₵750 Aurel patronage gift with my warmest compliments!`;
+      speechText = `By Jove, ${save.username}! An Elegance Rating of ${elegance}%! Radiance truly outdid herself at La Boutique. Please accept this absurd duffel bag of ₽3,500,000 Pokédollars ($350 USD)!`;
     } else if (fabianAlreadyRewarded) {
-      speechText = `Always a pleasure, ${save.username}. Your style remains the talk of the promenade (${elegance}% Elegance). Care for another refined duel between our Vices?`;
+      speechText = `Always a pleasure, ${save.username}. Your style remains the talk of the promenade (${elegance}% Elegance). Care for another refined duel between our Fakémon?`;
     } else {
-      speechText = `Good evening, ${save.username}. Your current Elegance Rating sits at ${elegance}%. Visit Madame Camille inside La Boutique just behind me — reach 55% Elegance or above and I shall personally award you ₵750 Aurels!`;
+      speechText = `Good evening, ${save.username}! ${npc.greeting} (Reach 55% Elegance at Radiance's La Boutique for a ₽3,500,000 Pokédollar gift — currently ${elegance}%!)`;
     }
   } else if (npcId === 'carr' && save.quests.beatCarr) {
-    speechText = `Yo ${save.username}! Still thinking about that rematch. Grab a matte-gold V12 anytime, or face me again right here — or up on Floors 3 & 9 of the Battle Tower!`;
+    speechText = `Yo ${save.username}! Still recovering from you gap-camming my V12. Grab a matte-gold coupe anytime, hit my 12-gate race strip, or outrun Anika at 220 MPH!`;
   }
 
   return (
@@ -156,7 +163,7 @@ export function DialogueModal({
                 className="btn-gold py-3 px-4 rounded-xl flex items-center justify-center gap-2 text-xs sm:text-sm cursor-pointer"
               >
                 <Award className="w-4 h-4" />
-                Accept Fabian&apos;s Patronage (+₵750 Aurels)
+                Accept Fabian&apos;s Patronage (+₽750 Pokédollars)
               </button>
             )}
 
@@ -173,7 +180,7 @@ export function DialogueModal({
                   Challenge {npc.name} to a Vice Battle
                 </span>
                 <span className="font-mono-num text-[11px] bg-black/25 px-2 py-0.5 rounded-md">
-                  +₵{npc.rewardAurels}
+                  +₽{npc.rewardAurels}
                 </span>
               </button>
             )}
@@ -187,7 +194,7 @@ export function DialogueModal({
                 className="px-4 py-3 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/32 border border-cyan-400/55 text-cyan-100 font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition cursor-pointer"
               >
                 <Flag className="w-4 h-4 text-cyan-300" />
-                Enter Carr&apos;s 12-Checkpoint Street Race (Up to ₵2,688)
+                Enter Carr&apos;s 12-Checkpoint Street Race (Up to ₽2,688)
               </button>
             )}
 
@@ -252,6 +259,56 @@ export function DialogueModal({
               >
                 <Sparkles className="w-4 h-4 text-gold-300" />
                 Open Battle Tower Elevator (10 Floors)
+              </button>
+            )}
+
+            {npc.actionShortcut === 'anika_chase' && (
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <button
+                  onClick={() => {
+                    onClose();
+                    onStartAnikaChase?.();
+                  }}
+                  className="px-4 py-3 rounded-xl bg-pink-500/30 hover:bg-pink-500/45 border border-pink-300/70 text-pink-50 font-black text-xs flex items-center justify-center gap-2 transition cursor-pointer"
+                >
+                  🏃 Say &ldquo;I&apos;m NOT Akshaj!&rdquo; (Start Chase!)
+                </button>
+                <button
+                  onClick={() => {
+                    soundEngine.playClick();
+                    onOpenShortcut('anika_series');
+                  }}
+                  className="px-4 py-3 rounded-xl bg-amber-400/20 hover:bg-amber-400/30 border border-amber-300/50 text-amber-100 font-bold text-xs flex items-center justify-center gap-2 transition cursor-pointer"
+                >
+                  🎬 Open The Anika Series [K]
+                </button>
+              </div>
+            )}
+
+            {npc.actionShortcut === 'owner_greet' && (
+              <button
+                onClick={() => {
+                  onClose();
+                  onTriggerOwnerEncounter?.();
+                }}
+                className="btn-gold py-3.5 px-4 rounded-xl flex items-center justify-center gap-2 text-xs sm:text-sm cursor-pointer"
+              >
+                👑 Play THE OWNER&apos;s Recording (Then Vanish)
+              </button>
+            )}
+
+            {npc.funnyQuips && npc.funnyQuips.length > 0 && (
+              <button
+                onClick={() => {
+                  soundEngine.playClick();
+                  setTipIndex(null);
+                  setQuipIndex((cur) =>
+                    cur === null ? 0 : (cur + 1) % npc.funnyQuips!.length
+                  );
+                }}
+                className="px-4 py-2 rounded-xl bg-white/8 hover:bg-white/14 border border-white/15 text-amber-100 text-xs font-semibold cursor-pointer"
+              >
+                😂 Hear Funny Dialogue Line ({quipIndex === null ? 1 : ((quipIndex + 1) % npc.funnyQuips.length) + 1}/{npc.funnyQuips.length})
               </button>
             )}
 

@@ -45,24 +45,24 @@ export function SquadModal({
 
   const questList = [
     { label: 'Walk inside a 3D building interior (Boutique, Casino, Mart, or Tower)', done: Boolean(save.quests.enteredInterior), reward: 'Explorable Rooms' },
-    { label: 'Challenge rival Carr on Aurelia Boulevard', done: save.quests.beatCarr, reward: '₵550 + Respect' },
-    { label: "Finish Carr's 12-Checkpoint Supercar Street Race", done: Boolean(save.quests.completedRace), reward: 'Up to ₵2,688' },
+    { label: 'Challenge rival Carr on Aurelia Boulevard', done: save.quests.beatCarr, reward: '₽550 + Respect' },
+    { label: "Finish Carr's 12-Checkpoint Supercar Street Race", done: Boolean(save.quests.completedRace), reward: 'Up to ₽2,688' },
     { label: "Beat Carr's Grand Prix Record Time", done: Boolean(save.quests.beatCarrRaceRecord), reward: 'Apex Driver' },
     { label: 'Evolve a Vice to Ascended (Stage II) or Sovereign (Stage III)', done: Boolean(save.quests.evolvedVice), reward: '3D Aura & +48% Stats' },
     { label: 'Browse bespoke drip inside La Boutique', done: save.quests.visitedBoutique, reward: 'Live 3D Outfits' },
-    { label: 'Reach 55% Elegance & impress Gentleman Fabian', done: save.quests.impressedFabian, reward: '₵750 Gift' },
-    { label: 'Win a refined duel against Gentleman Fabian', done: save.quests.beatFabian, reward: '₵820 + Title' },
+    { label: 'Reach 55% Elegance & impress Gentleman Fabian', done: save.quests.impressedFabian, reward: '₽750 Gift' },
+    { label: 'Win a refined duel against Gentleman Fabian', done: save.quests.beatFabian, reward: '₽820 + Title' },
     { label: 'Visit El Dorado Grand Casino', done: save.quests.visitedCasino, reward: '3 Table Games' },
     { label: 'Hit a VIP Jackpot or Blackjack 21', done: save.quests.wonCasinoJackpot, reward: 'High-Roller Cred' },
     { label: 'Drive a matte-gold supercar (Press F)', done: save.quests.droveSupercar, reward: 'Boulevard King' },
-    { label: 'Pass Battle T.O.W.E.R. Assessment I Study Guide [B]', done: Boolean(save.quests.passedAssessment1), reward: '+₵500 & 2× Shards' },
-    { label: 'Pass Battle T.O.W.E.R. Final Exam [B]', done: Boolean(save.quests.passedFinalExam), reward: '+₵900 & Scroll' },
+    { label: 'Pass Battle T.O.W.E.R. Assessment I Study Guide [B]', done: Boolean(save.quests.passedAssessment1), reward: '+₽500 & 2× Shards' },
+    { label: 'Pass Battle T.O.W.E.R. Final Exam [B]', done: Boolean(save.quests.passedFinalExam), reward: '+₽900 & Scroll' },
     { label: 'Equip one of the 17 T.O.W.E.R. Weapons [B]', done: Boolean(save.quests.equippedWeapon), reward: 'Bonus Battle Stats' },
     { label: 'Adopt a Real-Time Fakémon from the 23-entry Dex [B]', done: Boolean(save.quests.adoptedFakemon), reward: 'Live 3D Companion' },
     { label: 'Capture a wild Vice or Fakémon inside a Dimensional Rift', done: Boolean(save.quests.caughtWildRift), reward: 'PC Box / Dex' },
-    { label: 'Launch a supercar off a Neon Stunt Jump Ramp', done: Boolean(save.quests.completedStuntJump), reward: '+₵180–₵450' },
-    { label: 'Collect all 12 Golden Aurel Vault Stashes', done: Boolean(save.quests.collectedAllStashes), reward: '+₵2,500 Contract' },
-    { label: 'Defeat Champion Elena Sol (Tower Floor 10)', done: save.highestTowerFloor >= 10, reward: '₵5,000 Sovereign' },
+    { label: 'Launch a supercar off a Neon Stunt Jump Ramp', done: Boolean(save.quests.completedStuntJump), reward: '+₽180–₽450' },
+    { label: 'Collect all 12 Golden Pokédollar Vault Stashes', done: Boolean(save.quests.collectedAllStashes), reward: '+₽2,500 Contract' },
+    { label: 'Defeat THE OWNER Echo (Tower Floor 10)', done: save.highestTowerFloor >= 10, reward: '₽25,000,000' },
   ];
 
   const careItems = SHOP_ITEMS.filter((i) => i.category === 'heal' || i.category === 'xp');
@@ -401,7 +401,7 @@ export function SquadModal({
                     <span className="font-mono-num text-gold-200 font-bold">
                       {save.dexCaught.length} / {FULL_ROSTER_LIST.length}
                     </span>{' '}
-                    (6 Core Vices + 23 Real-Time Fakémon). Capture extras in the 6 Wild Dimensional Rifts!
+                    (23 Canonical Real-Time Fakémon). Capture extras in the 6 Wild Dimensional Rifts!
                   </p>
                 </div>
                 <span className="font-mono-num text-xs px-3 py-1 rounded-full bg-black/50 border border-white/15 text-violet-200">

@@ -54,6 +54,8 @@ interface Props {
   onEnterCleanPhotoMode: () => void;
   onUseAuraTonic: () => void;
   onOpenModal: (modal: ActiveModal) => void;
+  onSummonOwner?: () => void;
+  onTriggerAnikaChase?: () => void;
 }
 
 type PhoneApp = 'home' | 'garage' | 'contracts' | 'radio' | 'camera' | 'stats';
@@ -86,6 +88,8 @@ export function PhoneOverlay({
   onEnterCleanPhotoMode,
   onUseAuraTonic,
   onOpenModal,
+  onSummonOwner,
+  onTriggerAnikaChase,
 }: Props) {
   const [app, setApp] = useState<PhoneApp>('home');
 
@@ -146,7 +150,7 @@ export function PhoneOverlay({
             <span className="text-[7px] tracking-[0.22em] text-gold-300 font-bold">AURUM</span>
           </div>
           <div className="flex items-center gap-2">
-            <span className="text-gold-200 font-bold">₵{save.aurels.toLocaleString()}</span>
+            <span className="text-gold-200 font-bold">₽{save.aurels.toLocaleString()}</span>
             <button
               onClick={() => {
                 soundEngine.playClick();
@@ -344,6 +348,29 @@ export function PhoneOverlay({
                   >
                     <Swords className="w-3.5 h-3.5 text-purple-300" /> Lab [L]
                   </button>
+                  <button
+                    onClick={() => onOpenModal('anika_series')}
+                    className="col-span-2 px-3 py-2 rounded-xl bg-pink-500/20 hover:bg-pink-500/35 border border-pink-400/45 text-xs font-bold text-pink-100 flex items-center justify-between gap-2 cursor-pointer"
+                  >
+                    <span>🎬 The Anika Series [K]</span>
+                    <span className="text-[10px] font-mono text-amber-200">₽54M</span>
+                  </button>
+                  {onSummonOwner && (
+                    <button
+                      onClick={onSummonOwner}
+                      className="px-3 py-2 rounded-xl bg-amber-400/18 hover:bg-amber-400/30 border border-amber-300/45 text-[11px] font-bold text-amber-100 cursor-pointer"
+                    >
+                      👑 THE OWNER
+                    </button>
+                  )}
+                  {onTriggerAnikaChase && (
+                    <button
+                      onClick={onTriggerAnikaChase}
+                      className="px-3 py-2 rounded-xl bg-rose-500/18 hover:bg-rose-500/30 border border-rose-300/45 text-[11px] font-bold text-rose-100 cursor-pointer"
+                    >
+                      🚨 Call Anika
+                    </button>
+                  )}
                 </div>
               </div>
 
@@ -420,7 +447,7 @@ export function PhoneOverlay({
                             onClick={() => upgradeTier(key, label)}
                             className="btn-gold px-2.5 py-1 rounded-lg text-[10px] font-mono-num shrink-0 cursor-pointer"
                           >
-                            ₵{cost}
+                            ₽{cost}
                           </button>
                         )}
                       </div>
@@ -445,7 +472,7 @@ export function PhoneOverlay({
                           soundEngine.playCash();
                           onUpdateGarage({ ...save.garage, paintHex: p.hex }, p.price, p.name);
                         }}
-                        title={`${p.name} (${p.price === 0 ? 'Free' : `₵${p.price}`})`}
+                        title={`${p.name} (${p.price === 0 ? 'Free' : `₽${p.price}`})`}
                         className={`rounded-xl p-1.5 border flex flex-col items-center gap-1 cursor-pointer ${
                           active ? 'border-gold-300 bg-gold-400/15' : 'border-white/10 bg-white/[0.03]'
                         }`}
@@ -455,7 +482,7 @@ export function PhoneOverlay({
                           style={{ backgroundColor: p.hex }}
                         />
                         <span className="text-[9px] font-mono-num text-white/75">
-                          {active ? 'ON' : p.price === 0 ? 'FREE' : `₵${p.price}`}
+                          {active ? 'ON' : p.price === 0 ? 'FREE' : `₽${p.price}`}
                         </span>
                       </button>
                     );
@@ -492,7 +519,7 @@ export function PhoneOverlay({
                           }}
                         />
                         <span className="text-[9px] font-mono-num text-white/75">
-                          {active ? 'ON' : u.price === 0 ? 'FREE' : `₵${u.price}`}
+                          {active ? 'ON' : u.price === 0 ? 'FREE' : `₽${u.price}`}
                         </span>
                       </button>
                     );
@@ -528,7 +555,7 @@ export function PhoneOverlay({
                         <h4 className="text-xs font-bold text-white">{c.title}</h4>
                       </div>
                       <span className="font-mono-num text-[11px] font-bold text-gold-200 shrink-0">
-                        +₵{c.rewardAurels}
+                        +₽{c.rewardAurels}
                       </span>
                     </div>
                     <p className="text-[11px] text-white/65 mt-1 leading-snug">{c.description}</p>
@@ -684,7 +711,7 @@ export function PhoneOverlay({
                   ['Longest Jump', `${save.longestJumpMeters} m`],
                   ['Best Drift', `${save.bestDriftSeconds.toFixed(1)} s`],
                   ['Races Finished', String(save.racesCompleted)],
-                  ['Casino Profit', `₵${save.casinoChipsWon.toLocaleString()}`],
+                  ['Casino Profit', `₽${save.casinoChipsWon.toLocaleString()}`],
                 ].map(([k, v]) => (
                   <div
                     key={k}

@@ -90,6 +90,60 @@ export function buildWeaponMesh(weaponId: WeaponId): THREE.Group {
     head.position.z = 0.76;
     if (isAnchor) head.rotation.x = Math.PI / 2;
     g.add(head);
+  } else if (weaponId === 'ancient-sword' || weaponId === 'ancient-greatsword') {
+    const isGreat = weaponId === 'ancient-greatsword';
+    const goldRelic = new THREE.MeshStandardMaterial({
+      color: '#ffe07d',
+      emissive: '#d99616',
+      emissiveIntensity: 0.9,
+      metalness: 0.96,
+      roughness: 0.12,
+    });
+    const obsBlade = new THREE.MeshStandardMaterial({
+      color: '#1b1a24',
+      emissive: '#f59e0b',
+      emissiveIntensity: 0.42,
+      metalness: 0.92,
+      roughness: 0.18,
+    });
+    const hilt = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.022, isGreat ? 0.34 : 0.24, 10), darkMat);
+    hilt.rotation.x = Math.PI / 2;
+    g.add(hilt);
+    const guard = new THREE.Mesh(new THREE.BoxGeometry(isGreat ? 0.38 : 0.26, 0.05, 0.07), goldRelic);
+    guard.position.z = isGreat ? 0.15 : 0.11;
+    g.add(guard);
+    const bladeLen = isGreat ? 1.08 : 0.78;
+    const blade = new THREE.Mesh(
+      new THREE.BoxGeometry(isGreat ? 0.15 : 0.095, 0.028, bladeLen),
+      obsBlade
+    );
+    blade.position.z = (isGreat ? 0.15 : 0.11) + bladeLen * 0.5;
+    g.add(blade);
+    const spine = new THREE.Mesh(
+      new THREE.BoxGeometry(isGreat ? 0.032 : 0.022, 0.036, bladeLen * 0.88),
+      goldRelic
+    );
+    spine.position.z = blade.position.z;
+    g.add(spine);
+    const tip = new THREE.Mesh(new THREE.ConeGeometry(isGreat ? 0.095 : 0.06, isGreat ? 0.24 : 0.18, 4), goldRelic);
+    tip.rotation.x = Math.PI / 2;
+    tip.position.z = blade.position.z + bladeLen * 0.5 + (isGreat ? 0.1 : 0.08);
+    g.add(tip);
+  } else if (weaponId === 'ancient-shards') {
+    const shardMat = new THREE.MeshStandardMaterial({
+      color: '#ffd86b',
+      emissive: '#f59e0b',
+      emissiveIntensity: 1.05,
+      metalness: 0.9,
+      roughness: 0.12,
+    });
+    for (let i = 0; i < 4; i++) {
+      const a = (i / 4) * Math.PI * 2;
+      const sh = new THREE.Mesh(new THREE.OctahedronGeometry(0.075, 0), shardMat);
+      sh.scale.set(0.65, 0.65, 2.0);
+      sh.position.set(Math.cos(a) * 0.11, Math.sin(a) * 0.11, 0.22 + (i % 2) * 0.08);
+      g.add(sh);
+    }
   } else if (weaponId === 'shuriken') {
     const star = new THREE.Mesh(new THREE.OctahedronGeometry(0.14, 0), steelMat);
     star.scale.set(1.2, 0.18, 1.2);
@@ -120,7 +174,15 @@ export function buildWeaponMesh(weaponId: WeaponId): THREE.Group {
 }
 
 export function buildCharacterModel(
-  outfit: PlayerOutfit & { monocle?: boolean; cane?: boolean; sunglasses?: boolean; weaponId?: WeaponId | null }
+  outfit: PlayerOutfit & {
+    monocle?: boolean;
+    cane?: boolean;
+    sunglasses?: boolean;
+    crown?: boolean;
+    halo?: boolean;
+    visor?: boolean;
+    weaponId?: WeaponId | null;
+  }
 ): CharacterHandle {
   const group = new THREE.Group();
 
@@ -547,6 +609,75 @@ export function buildCharacterModel(
   if (outfit.weaponId) {
     weaponMount.add(buildWeaponMesh(outfit.weaponId));
   }
+
+  // THE OWNER — Sleek amber reflective celestial visor + levitating geometric 24K crown + aura beam
+  if (outfit.visor) {
+    const amberVisor = new THREE.Mesh(
+      new THREE.SphereGeometry(0.188, 18, 12, -1.05, 2.1, 0.9, 1.05),
+      new THREE.MeshPhysicalMaterial({
+        color: '#ffb020',
+        emissive: '#d97706',
+        emissiveIntensity: 0.95,
+        metalness: 0.92,
+        roughness: 0.06,
+        clearcoat: 1.0,
+      })
+    );
+    amberVisor.position.set(0, 0.015, 0.028);
+    head.add(amberVisor);
+  }
+  if (outfit.crown) {
+    const ownerCrownMat = new THREE.MeshStandardMaterial({
+      color: '#ffe588',
+      emissive: '#e5a419',
+      emissiveIntensity: 1.35,
+      metalness: 0.98,
+      roughness: 0.08,
+    });
+    const floatCrown = new THREE.Group();
+    floatCrown.position.set(0, 0.34, 0);
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.21, 0.022, 10, 28), ownerCrownMat);
+    ring.rotation.x = Math.PI / 2;
+    floatCrown.add(ring);
+    for (let i = 0; i < 6; i++) {
+      const a = (i / 6) * Math.PI * 2;
+      const spire = new THREE.Mesh(
+        new THREE.ConeGeometry(0.032, i % 2 === 0 ? 0.16 : 0.11, 4),
+        ownerCrownMat
+      );
+      spire.position.set(Math.cos(a) * 0.205, 0.08, Math.sin(a) * 0.205);
+      floatCrown.add(spire);
+    }
+    head.add(floatCrown);
+  }
+  if (outfit.halo) {
+    const haloRing = new THREE.Mesh(
+      new THREE.TorusGeometry(0.42, 0.019, 12, 42),
+      new THREE.MeshStandardMaterial({
+        color: '#ffe690',
+        emissive: '#f5b024',
+        emissiveIntensity: 1.4,
+        metalness: 0.95,
+        roughness: 0.1,
+      })
+    );
+    haloRing.position.set(0, 0.08, -0.18);
+    head.add(haloRing);
+  }
+
+  // Grounded radial AO contact shadow disc (eliminates floating "Roblox toy" look!)
+  const aoDisc = new THREE.Mesh(
+    new THREE.CircleGeometry(0.52, 24),
+    new THREE.MeshBasicMaterial({
+      color: '#07050c',
+      transparent: true,
+      opacity: 0.36,
+      depthWrite: false,
+    })
+  );
+  aoDisc.rotation.x = -Math.PI / 2;
+  aoDisc.position.y = 0.015;
+  group.add(aoDisc);
 
   return { group, leftLeg, rightLeg, leftArm, rightArm, torsoGroup, halo, weaponMount };
 }

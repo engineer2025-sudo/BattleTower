@@ -142,7 +142,7 @@ export function CityMapModal({ telemetry, collectedStashes = [], onClose, onFast
               );
             })}
 
-            {/* Remaining Golden Aurel Vault Stashes */}
+            {/* Remaining Golden Pokédollar Vault Stashes */}
             {WORLD_STASHES.filter((s) => !collectedStashes.includes(s.id)).map((s) => {
               const p = toPct(s.x, s.z);
               return (
@@ -150,7 +150,7 @@ export function CityMapModal({ telemetry, collectedStashes = [], onClose, onFast
                   key={s.id}
                   style={{ left: p.left, top: p.top }}
                   className="absolute -translate-x-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-amber-300 shadow-[0_0_8px_#ffd86b] pointer-events-none z-10"
-                  title={`Golden Vault Stash: ${s.name} (+₵${s.rewardAurels})`}
+                  title={`Golden Vault Stash: ${s.name} (+₽${s.rewardAurels})`}
                 />
               );
             })}

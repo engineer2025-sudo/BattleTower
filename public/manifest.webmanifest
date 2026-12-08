@@ -1,0 +1,18 @@
+{
+  "name": "Battle Tower: City of Gold",
+  "short_name": "Battle Tower",
+  "description": "3D open-world Battle T.O.W.E.R. companion RPG set in the City of Gold.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#09080f",
+  "theme_color": "#f4cf6a",
+  "orientation": "landscape",
+  "icons": [
+    {
+      "src": "/assets/app-icon.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

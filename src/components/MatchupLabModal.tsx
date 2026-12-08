@@ -36,7 +36,7 @@ const ALL_SPECIES_IDS = Object.keys(VICE_SPECIES) as ViceId[];
 const DIMENSION_LIST = Object.values(BATTLE_DIMENSIONS);
 
 export function MatchupLabModal({
-  initialAttacker = 'solflare',
+  initialAttacker = 'taybel',
   initialLevel = 50,
   onClose,
 }: Props) {

@@ -47,8 +47,8 @@ export function BoutiqueModal({ save, onClose, onBuyAndEquip, onUpdateAppearance
         <header className="px-6 py-4 border-b border-gold-300/25 flex flex-wrap items-center justify-between gap-3 bg-gradient-to-r from-[#171326] via-[#211924] to-[#171326]">
           <div className="flex items-center gap-3.5">
             <img
-              src="/assets/portrait-camille.jpg"
-              alt="Madame Camille"
+              src="/assets/portrait-radiance.jpg"
+              alt="Radiance"
               className="w-11 h-11 rounded-full object-cover object-top border-2 border-gold-300/75"
             />
             <div>
@@ -63,7 +63,7 @@ export function BoutiqueModal({ save, onClose, onBuyAndEquip, onUpdateAppearance
 
           <div className="flex items-center gap-3">
             <div className="px-3.5 py-1.5 rounded-xl bg-black/55 border border-gold-300/40 font-mono-num text-sm font-bold text-gold-100">
-              ₵ {save.aurels.toLocaleString()}
+              ₽ {save.aurels.toLocaleString()}
             </div>
             <button
               onClick={() => {
@@ -121,7 +121,7 @@ export function BoutiqueModal({ save, onClose, onBuyAndEquip, onUpdateAppearance
               <p className="mt-1.5 text-[11px] text-white/55">
                 {elegance >= 55
                   ? 'Gentleman Fabian approves! Speak with him outside for your patronage reward.'
-                  : 'Reach 55% Elegance to impress Gentleman Fabian (+₵750 bonus).'}
+                  : 'Reach 55% Elegance to impress Gentleman Fabian (+₽750 bonus).'}
               </p>
             </div>
           </div>
@@ -269,7 +269,7 @@ export function BoutiqueModal({ save, onClose, onBuyAndEquip, onUpdateAppearance
 
                         <div className="mt-4 flex items-center justify-between">
                           <span className="font-mono-num text-xs font-bold text-gold-200">
-                            {owned ? 'OWNED' : `₵ ${item.price.toLocaleString()}`}
+                            {owned ? 'OWNED' : `₽ ${item.price.toLocaleString()}`}
                           </span>
                           <button
                             disabled={equipped || (!owned && !canAfford)}
@@ -298,7 +298,7 @@ export function BoutiqueModal({ save, onClose, onBuyAndEquip, onUpdateAppearance
                               'Buy & Wear'
                             ) : (
                               <>
-                                <Lock className="w-3 h-3" /> Need ₵
+                                <Lock className="w-3 h-3" /> Need ₽
                               </>
                             )}
                           </button>

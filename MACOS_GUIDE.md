@@ -4,20 +4,39 @@ Works on **Apple Silicon (M1 / M2 / M3 / M4)** and **Intel Macs** running macOS 
 
 ---
 
-## Option 1 — Instant Play in Browser (Zero Install)
-If you are viewing this project in Arena, just click the **Live Preview** tab (`5173`).
-- **Best Mac browsers**: **Google Chrome**, **Arc**, **Brave**, or **Safari 17+** (Chrome/Arc typically deliver the highest WebGL2 frame rates with MSAA enabled; Safari automatically switches to a safe WebKit/Metal pipeline to avoid half-float multisample glitches).
+## Option 1 — Install as a Clickable Mac App (`Battle Tower.app` — like Spotify or Arduino!)
+You can put **Battle Tower** right into **`/Applications`**, **Launchpad**, **Spotlight (`Cmd + Space`)**, and your **Dock** with a custom 24K golden app icon and a standalone desktop window (zero browser tabs or address bar!).
+
+### Fast 3-Step Install (Intel Mac & Apple Silicon — lightweight, no 300 MB Electron bloat!)
+1. **Install Node.js LTS (`.pkg`)** once from [nodejs.org](https://nodejs.org) *(downloads ~45 MB — **do NOT use `brew install node` on Intel Macs**, because Homebrew builds from source on Intel and eats gigabytes of disk space!)*.
+2. **Pull or clone the repo** on branch `arena/f01d6ab1-battletower`:
+   ```bash
+   cd ~/Desktop/BattleTower
+   git pull origin arena/f01d6ab1-battletower
+   ```
+3. **Run the installer ONCE** (Right-click **`Install-BattleTower-App-Mac.command`** → **Open**, or run in Terminal):
+   ```bash
+   ./Install-BattleTower-App-Mac.command
+   ```
+   - It builds the optimized static bundle (`~6 MB`), generates a native multi-resolution **`AppIcon.icns`** using Apple's built-in `sips` + `iconutil`, and creates **`/Applications/Battle Tower.app`**.
+   - After installing, you can even delete `node_modules` (`rm -rf ~/Desktop/BattleTower/node_modules`) to **reclaim ~320 MB of SSD space** — `Battle Tower.app` runs completely standalone using macOS's built-in `python3` micro-server!
+   - Double-click **Battle Tower** in **Applications** (or drag it to your Dock) anytime!
+
+### Zero-Terminal Dock App (Safari PWA)
+If you open the live URL in **Safari 17+**, choose **File → Add to Dock…** to pin **Battle Tower** straight to your Dock as a standalone app with its golden icon (`manifest.webmanifest` included!).
 
 ---
 
-## Option 2 — Run Locally on Your Mac (Full Offline WebGL2 Speed)
+## Option 2 — Instant Play in Browser (Zero Install)
+If you are viewing this project in Arena, just click the **Live Preview** tab (`5173`).
+- **Best Mac browsers**: **Google Chrome**, **Arc**, **Brave**, or **Safari 17+** (Chrome/Arc typically deliver the highest WebGL2 frame rates with MSAA enabled; Safari automatically switches to a safe WebKit/Metal pipeline to avoid half-float multisample glitches, and plays the included `.wav` fallback for THE OWNER's voice recording).
+
+---
+
+## Option 3 — Run Locally from Dev Server
 
 ### Step 1: Install Node.js (one time)
-- **With Homebrew** (recommended):
-  ```bash
-  brew install node
-  ```
-- **Without Homebrew**: download the **macOS LTS `.pkg`** from [nodejs.org](https://nodejs.org) and run it.
+- Download the official **macOS LTS `.pkg`** from [nodejs.org](https://nodejs.org) (works on both Intel `x86_64` and Apple Silicon `arm64`). *(Avoid `brew install node` on Intel Macs.)*
 
 ### Step 2: Get the Project
 Clone the repository (or unzip the downloaded folder):

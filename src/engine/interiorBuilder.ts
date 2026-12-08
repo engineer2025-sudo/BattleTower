@@ -285,14 +285,14 @@ export function buildAllInteriors(): InteriorsHandle {
     });
   });
 
-  // Madame Camille inside behind velvet counter
+  // Radiance inside behind velvet counter
   const desk = new THREE.Mesh(new THREE.BoxGeometry(3.8, 1.05, 1.1), darkMarble);
   desk.position.set(5.4, 0.52, -1.6);
   bGroup.add(desk);
-  const camilleIn = buildCharacterModel(NPCS.camille.outfit);
+  const camilleIn = buildCharacterModel(NPCS.radiance.outfit);
   camilleIn.group.position.set(5.4, 0.02, -2.55);
   bGroup.add(camilleIn.group);
-  const camBadge = makeRoomBadge('Madame Camille', 'La Boutique Director [E]', '#f4cf6a');
+  const camBadge = makeRoomBadge('Radiance', 'La Boutique Director [E]', '#f4cf6a');
   camBadge.position.set(5.4, 2.55, -2.55);
   bGroup.add(camBadge);
 
@@ -449,14 +449,14 @@ export function buildAllInteriors(): InteriorsHandle {
   rBadge.position.set(6.8, 2.5, -5.2);
   cGroup.add(rBadge);
 
-  // Viktor Vance VIP Stage
+  // Gentleman Fabian VIP Stage
   const vikStage = new THREE.Mesh(new THREE.CylinderGeometry(2.6, 2.9, 0.35, 24), goldMat);
   vikStage.position.set(0, 0.18, -7.8);
   cGroup.add(vikStage);
-  const vikIn = buildCharacterModel(NPCS.viktor.outfit);
+  const vikIn = buildCharacterModel(NPCS.fabian.outfit);
   vikIn.group.position.set(0, 0.36, -7.8);
   cGroup.add(vikIn.group);
-  const vikBadge = makeRoomBadge('Viktor Vance', 'Speak / High-Roller Duel [E]', '#fb7185');
+  const vikBadge = makeRoomBadge('Gentleman Fabian', 'Speak / High-Roller Duel [E]', '#fb7185');
   vikBadge.position.set(0, 2.95, -7.8);
   cGroup.add(vikBadge);
 
@@ -473,7 +473,7 @@ export function buildAllInteriors(): InteriorsHandle {
   cGroup.add(cExitBadge);
 
   // =========================================================================
-  // 3. AURUM VICE MART — BIO-DOME WALK-IN PAVILION
+  // 3. LORD CONTEXT MART — BIO-DOME WALK-IN PAVILION
   // =========================================================================
   const mGroup = new THREE.Group();
   mGroup.visible = false;
@@ -510,11 +510,11 @@ export function buildAllInteriors(): InteriorsHandle {
   mSign.position.set(0, 6.2, -9.8);
   mGroup.add(mSign);
 
-  // Live Evolved 3D Vice Holographic Showcase Tubes (Umbravex & Ferrumax!)
+  // Live Evolved 3D Fakémon Holographic Showcase Tubes (Draghastor & Discaled!)
   (
     [
-      { x: -6.2, z: -4.2, id: 'umbravex' as const, label: 'UMBRAVEX · MYTHIC' },
-      { x: 6.2, z: -4.2, id: 'ferrumax' as const, label: 'FERRUMAX · MYTHIC' },
+      { x: -6.2, z: -4.2, id: 'draghastor' as const, label: 'DRAGHASTOR · APEX' },
+      { x: 6.2, z: -4.2, id: 'discaled' as const, label: 'DISCALED · APEX' },
     ] as const
   ).forEach((sc) => {
     const base = new THREE.Mesh(new THREE.CylinderGeometry(1.75, 1.95, 0.45, 24), goldMat);
@@ -555,11 +555,11 @@ export function buildAllInteriors(): InteriorsHandle {
   healBadge.position.set(-5.2, 3.1, 2.8);
   mGroup.add(healBadge);
 
-  // Supply & Adoption Counter + Dr. Maris
+  // Supply & Adoption Counter + Lord Context (L)
   const mCounter = new THREE.Mesh(new THREE.BoxGeometry(5.4, 1.05, 1.2), goldMat);
   mCounter.position.set(0, 0.52, -4.8);
   mGroup.add(mCounter);
-  const marisIn = buildCharacterModel(NPCS.maris.outfit);
+  const marisIn = buildCharacterModel(NPCS.lord_context.outfit);
   marisIn.group.position.set(0, 0.02, -6.1);
   mGroup.add(marisIn.group);
   const marisBadge = makeRoomBadge('SUPPLY COUNTER', 'BUY STONES & ADOPT VICES [E]', '#52e594');
@@ -630,12 +630,12 @@ export function buildAllInteriors(): InteriorsHandle {
     rotators.push({ obj: r, speed: (i % 2 === 0 ? 1 : -1) * 0.25, axis: 'z' });
   });
 
-  // 4 Giant Backlit Vice Artwork Banners flanking the atrium
+  // 4 Giant Backlit Key-Art Banners flanking the atrium
   [
-    { x: -10.5, z: -4, ry: Math.PI / 2.6, img: '/assets/vice-solflare.jpg' },
-    { x: 10.5, z: -4, ry: -Math.PI / 2.6, img: '/assets/vice-voltgeist.jpg' },
-    { x: -10.5, z: 4, ry: Math.PI / 1.8, img: '/assets/vice-umbravex.jpg' },
-    { x: 10.5, z: 4, ry: -Math.PI / 1.8, img: '/assets/vice-ferrumax.jpg' },
+    { x: -10.5, z: -4, ry: Math.PI / 2.6, img: '/assets/portrait-the-owner.jpg' },
+    { x: 10.5, z: -4, ry: -Math.PI / 2.6, img: '/assets/portrait-senior.jpg' },
+    { x: -10.5, z: 4, ry: Math.PI / 1.8, img: '/assets/portrait-radiance.jpg' },
+    { x: 10.5, z: 4, ry: -Math.PI / 1.8, img: '/assets/portrait-lord-context.jpg' },
   ].forEach((bn) => {
     const tex = texLoader.load(bn.img);
     tex.colorSpace = THREE.SRGBColorSpace;
@@ -679,12 +679,12 @@ export function buildAllInteriors(): InteriorsHandle {
   elevBadge.position.set(0, 3.8, -9.2);
   tGroup.add(elevBadge);
 
-  // Elena Sol welcoming challengers beside elevator
-  const elenaIn = buildCharacterModel(NPCS.elena.outfit);
+  // Senior (L) welcoming challengers beside elevator
+  const elenaIn = buildCharacterModel(NPCS.senior.outfit);
   elenaIn.group.position.set(4.8, 0.02, -7.8);
   elenaIn.group.rotation.y = -0.5;
   tGroup.add(elenaIn.group);
-  const elenaBadge = makeRoomBadge('Elena Sol', 'Grand Champion [E]', '#ffd86b');
+  const elenaBadge = makeRoomBadge('Senior (L)', 'Grand Champion [E]', '#ffd86b');
   elenaBadge.position.set(4.8, 2.65, -7.8);
   tGroup.add(elenaBadge);
 
@@ -724,14 +724,14 @@ export function buildAllInteriors(): InteriorsHandle {
           radius: 4.0,
         },
         {
-          id: 'in-boutique-camille',
+          id: 'in-boutique-radiance',
           type: 'npc',
-          label: 'Speak with Madame Camille',
+          label: 'Speak with Radiance',
           sublabel: 'Creative Director · La Boutique',
           keyHint: 'E',
           position: [5.4, 0, -2.0],
           radius: 3.4,
-          npcId: 'camille',
+          npcId: 'radiance',
         },
         {
           id: 'in-boutique-exit',
@@ -785,14 +785,14 @@ export function buildAllInteriors(): InteriorsHandle {
           casinoTab: 'roulette',
         },
         {
-          id: 'in-casino-viktor',
+          id: 'in-casino-fabian',
           type: 'npc',
-          label: 'Speak with Viktor Vance',
+          label: 'Speak with Gentleman Fabian',
           sublabel: 'Casino Director · Duel Available',
           keyHint: 'E',
           position: [0, 0, -7.8],
           radius: 4.0,
-          npcId: 'viktor',
+          npcId: 'fabian',
         },
         {
           id: 'in-casino-exit',
@@ -864,14 +864,14 @@ export function buildAllInteriors(): InteriorsHandle {
           radius: 3.8,
         },
         {
-          id: 'in-tower-elena',
+          id: 'in-tower-senior',
           type: 'npc',
-          label: 'Speak with Elena Sol',
+          label: 'Speak with Senior (L)',
           sublabel: 'Battle Tower Grand Champion',
           keyHint: 'E',
           position: [4.8, 0, -7.8],
           radius: 3.6,
-          npcId: 'elena',
+          npcId: 'senior',
         },
         {
           id: 'in-tower-exit',

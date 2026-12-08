@@ -221,7 +221,7 @@ export function TrophiesModal({ save, onClaim, onClose }: Props) {
                 </div>
                 <div className="flex items-center justify-between text-[10px] text-white/60">
                   <span className="font-mono-num text-gold-200">
-                    Reward: ₵{def.rewardAurels.toLocaleString()}
+                    Reward: ₽{def.rewardAurels.toLocaleString()}
                     {def.secretStatBoost
                       ? ' · ' +
                         Object.entries(def.secretStatBoost)

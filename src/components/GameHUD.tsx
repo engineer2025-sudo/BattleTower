@@ -29,6 +29,7 @@ import { NPC_LIST } from '../data/npcs';
 import { ELEMENT_META, VICE_SPECIES, getEvolutionTier, xpForNextLevel } from '../data/vices';
 import { TOWER_CLASSES, TOWER_WEAPONS } from '../data/towerCanon';
 import { VicePortrait } from './VicePortrait';
+import { formatPokeCompact, formatUsdEquiv } from '../data/currency';
 import { soundEngine } from '../audio/soundEngine';
 import type {
   ActiveModal,
@@ -201,13 +202,21 @@ export function GameHUD({
 
           {/* Currency, Tower Floor, 3 Lives & Active Class Chips */}
           <div className="flex flex-wrap items-center gap-1.5">
-            <div className="glass-gold rounded-xl px-3 py-1.5 flex items-center gap-2">
-              <span className="w-5 h-5 rounded-full bg-gradient-to-br from-gold-200 to-gold-500 text-black font-bold text-[11px] flex items-center justify-center shadow">
-                ₵
+            <div
+              className="glass-gold rounded-xl px-3 py-1 flex items-center gap-2"
+              title={`Pokédollars are super weak: $1 USD = ₽10,000 Pokédollars! Exact: ₽${save.aurels.toLocaleString()} (${formatUsdEquiv(save.aurels)})`}
+            >
+              <span className="w-5 h-5 rounded-full bg-gradient-to-br from-gold-200 to-gold-500 text-black font-black text-[11px] flex items-center justify-center shadow">
+                ₽
               </span>
-              <span className="font-mono-num font-bold text-sm text-gold-100">
-                {save.aurels.toLocaleString()}
-              </span>
+              <div className="leading-tight">
+                <div className="font-mono-num font-bold text-xs sm:text-sm text-gold-100">
+                  {formatPokeCompact(save.aurels)}
+                </div>
+                <div className="text-[9px] font-mono text-amber-200/70">
+                  ≈ {formatUsdEquiv(save.aurels)}
+                </div>
+              </div>
             </div>
 
             <button

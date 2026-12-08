@@ -35,7 +35,8 @@ export function HelpModal({ onClose, onResetGame }: Props) {
             ['F', 'Enter / Exit any parked luxury supercar'],
             ['B', 'Open Battle T.O.W.E.R. Codex (Classes, 17 Weapons, 23 Fakémon, 18×18 Types, Exams)'],
             ['V', 'Open Vice Squad & Storage Box'],
-            ['T', 'Open Prestige & Trophies (36 Canonical Achievements)'],
+            ['K', 'Open THE ANIKA SERIES (6 Episodes · ₽54M Pokédollars!)'],
+            ['T', 'Open Prestige & Trophies (36 Achievements)'],
             ['L', 'Open Tactical Matchup Lab (18×18 Counter Calculator & 1v1 Sim)'],
             ['M', 'Toggle City of Gold GPS Map (Rifts, Ramps, Stashes & Fast Travel)'],
             ['G', 'Open Graphics Studio (Exposure, Look Presets, Motion3D Mini Physics, Rain, Bloom)'],
@@ -52,7 +53,7 @@ export function HelpModal({ onClose, onResetGame }: Props) {
         </div>
 
         <p className="mt-4 text-[11px] text-white/55 leading-relaxed">
-          Progress auto-saves locally (v1 → v4 compatible). Walk inside <strong>La Boutique</strong> (with 3D T-shirts!), <strong>El Dorado Casino</strong>, <strong>Aurum Vice Mart</strong>, and the <strong>Battle Tower Atrium</strong> — enter <strong>6 Wild Dimensional Rifts</strong> to catch Vices &amp; Real-Time Fakémon with Aurel Orbs, launch off <strong>4 Neon Stunt Ramps</strong>, hunt <strong>12 Golden Vault Stashes</strong>, and customize your V12 supercar on your <strong>AurumOS Phone [Tab]</strong>!
+          Progress auto-saves locally (v1 → v4 compatible). Walk inside <strong>La Boutique</strong> (with 3D T-shirts!), <strong>El Dorado Casino</strong>, <strong>Aurum Vice Mart</strong>, and the <strong>Battle Tower Atrium</strong> — enter <strong>6 Wild Dimensional Rifts</strong> to catch Vices &amp; Real-Time Fakémon with Pokédollar Orbs, launch off <strong>4 Neon Stunt Ramps</strong>, hunt <strong>12 Golden Vault Stashes</strong>, and customize your V12 supercar on your <strong>AurumOS Phone [Tab]</strong>!
         </p>
 
         <div className="mt-5 flex items-center justify-between gap-3">

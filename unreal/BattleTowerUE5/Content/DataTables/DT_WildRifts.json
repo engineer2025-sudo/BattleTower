@@ -10,7 +10,7 @@
     "MinLevel": 4,
     "MaxLevel": 18,
     "AccentColorHex": "#38e8ff",
-    "SpeciesPool": "taybel|noob|amongus|beginner|frugue|voltgeist"
+    "SpeciesPool": "taybel|noob|amongus|beginner|frugue"
   },
   {
     "Name": "rift-boutique-garden",
@@ -23,7 +23,7 @@
     "MinLevel": 12,
     "MaxLevel": 32,
     "AccentColorHex": "#4ade80",
-    "SpeciesPool": "verdantix|chillmantis|ritrockol|valididdly|wingz07"
+    "SpeciesPool": "chillmantis|ritrockol|valididdly|wingz07"
   },
   {
     "Name": "rift-casino-alley",
@@ -36,33 +36,33 @@
     "MinLevel": 22,
     "MaxLevel": 48,
     "AccentColorHex": "#fb7185",
-    "SpeciesPool": "solflare|fangborn|discaled|virex|raikitsu"
+    "SpeciesPool": "fangborn|discaled|virex|raikitsu"
   },
   {
     "Name": "rift-mart-biosphere",
     "Id": "rift-mart-biosphere",
     "DisplayName": "Abyssal Mirror Rift",
-    "District": "Aurum Quarter",
+    "District": "Golden Mart Quarter",
     "DimensionId": "abyssal_mirror",
     "WorldX_cm": -2100,
     "WorldY_cm": -3500,
     "MinLevel": 30,
     "MaxLevel": 60,
     "AccentColorHex": "#60a5fa",
-    "SpeciesPool": "mirelux|magistreel|viscosythe|sed|egnever"
+    "SpeciesPool": "magistreel|viscosythe|sed|egnever|frugue"
   },
   {
     "Name": "rift-caffe-terrace",
     "Id": "rift-caffe-terrace",
     "DisplayName": "Chromatic Spire Rift",
-    "District": "Caffè Aurelia Terrace",
+    "District": "Sunset Terrace",
     "DimensionId": "solar_sanctum",
     "WorldX_cm": 2200,
     "WorldY_cm": -3600,
     "MinLevel": 48,
     "MaxLevel": 78,
     "AccentColorHex": "#fbbf24",
-    "SpeciesPool": "ferrumax|umbravex|draghastor|chromatic|isor"
+    "SpeciesPool": "draghastor|chromatic|isor|discaled"
   },
   {
     "Name": "rift-apex-pier",

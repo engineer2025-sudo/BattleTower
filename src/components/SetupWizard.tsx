@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, Check, Crown, Dices, Shield, SlidersHorizontal, Sparkles, Swords, User, Zap } from 'lucide-react';
 import {
-  ALL_VICE_LIST,
   ELEMENT_META,
+  FEATURED_STARTER_IDS,
   VICE_SPECIES,
   computeViceStats,
   getLevelTierLabel,
@@ -25,12 +25,12 @@ interface Props {
   }) => void;
 }
 
-const SUGGESTED_NAMES = ['Aurelius', 'Vega', 'Lux', 'Maverick', 'Dante', 'Valentina'];
+const SUGGESTED_NAMES = ['Akshaj', 'Carr', 'Fabian', 'Radiance', 'Senior', 'Noob'];
 
 export function SetupWizard({ onBack, onComplete }: Props) {
   const [step, setStep] = useState<1 | 2 | 3>(1);
   const [username, setUsername] = useState('');
-  const [viceId, setViceId] = useState<ViceId>('solflare');
+  const [viceId, setViceId] = useState<ViceId>('taybel');
   const [rosterTab, setRosterTab] = useState<'core' | 'fakemon'>('core');
 
   // Level selection state — supports BOTH Random (1-100) AND Choose from (1-10, 10 highest)
@@ -94,7 +94,7 @@ export function SetupWizard({ onBack, onComplete }: Props) {
         : levelMode === 'rank10' || (rolledLevel !== null && !isRolling);
 
   const handleLaunch = () => {
-    const cleanName = username.trim() || 'Aurelius';
+    const cleanName = username.trim() || 'Akshaj';
     soundEngine.playLevelUp();
     onComplete({
       username: cleanName,
@@ -266,7 +266,7 @@ export function SetupWizard({ onBack, onComplete }: Props) {
                         : 'bg-white/5 border-white/12 text-white/60 hover:text-white'
                     }`}
                   >
-                    Core Vices (6)
+                    Featured Picks (6)
                   </button>
                   <button
                     onClick={() => {
@@ -279,14 +279,14 @@ export function SetupWizard({ onBack, onComplete }: Props) {
                         : 'bg-white/5 border-white/12 text-white/60 hover:text-white'
                     }`}
                   >
-                    Fakémon (23)
+                    All Fakémon (23)
                   </button>
                 </div>
               </div>
 
               {rosterTab === 'core' ? (
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                  {ALL_VICE_LIST.map((sp) => {
+                  {FEATURED_STARTER_IDS.map((fid) => VICE_SPECIES[fid]).map((sp) => {
                     const active = sp.id === viceId;
                     const el = ELEMENT_META[sp.element];
                     return (
@@ -607,7 +607,7 @@ export function SetupWizard({ onBack, onComplete }: Props) {
                 </div>
                 <div>
                   <p className="text-xs text-white/60">
-                    Challenger <span className="text-white font-semibold">{username.trim() || 'Aurelius'}</span>
+                    Challenger <span className="text-white font-semibold">{username.trim() || 'Akshaj'}</span>
                   </p>
                   <p className="font-display font-bold text-lg text-gold-100">
                     {selectedSpecies.name}{' '}

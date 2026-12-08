@@ -34,21 +34,26 @@ import { CITY_LANDMARKS, SNAPMATIC_CHALLENGES } from '../../src/data/cityLandmar
 import type { ViceId } from '../../src/types/game';
 
 describe('Battle T.O.W.E.R. Canonical Integrity', () => {
-  it('contains strictly the 7 approved NPCs including Carr & Gentleman Fabian', () => {
+  it('contains strictly the 7 user-given NPCs (ZERO invented characters)', () => {
     expect(NPC_LIST).toHaveLength(7);
     const names = NPC_LIST.map((n) => n.name);
     expect(names).toContain('Carr');
     expect(names).toContain('Gentleman Fabian');
-    expect(names).toContain('Madame Camille');
-    expect(names).toContain('Viktor "Ace" Vance');
-    expect(names).toContain('Elena Sol');
-    expect(names).toContain('DJ Sol');
-    expect(names).toContain('Dr. Maris');
+    expect(names).toContain('Radiance');
+    expect(names).toContain('Lord Context (L)');
+    expect(names).toContain('Senior (L)');
+    expect(names).toContain('Anika');
+    expect(names).toContain('THE OWNER');
+    expect(names).not.toContain('Madame Camille');
+    expect(names).not.toContain('Viktor "Ace" Vance');
+    expect(names).not.toContain('Elena Sol');
+    expect(names).not.toContain('DJ Sol');
+    expect(names).not.toContain('Dr. Maris');
   });
 
-  it('contains strictly 6 Core Vices + all 23 canonical Real-Time Fakémon verbatim', () => {
+  it('contains strictly the 23 canonical Real-Time Fakémon verbatim (ZERO invented Vices)', () => {
     const allSpecies = Object.values(VICE_SPECIES);
-    expect(allSpecies).toHaveLength(29);
+    expect(allSpecies).toHaveLength(23);
     expect(TOWER_FAKEMON_LIST).toHaveLength(23);
 
     const expectedFakemons = [
@@ -99,8 +104,8 @@ describe('Battle T.O.W.E.R. Canonical Integrity', () => {
     expect(TOWER_CLASSES.sharpshooter.requiredItemLabel).toContain('Infused Dark Arrow');
   });
 
-  it('includes all 17 canonical player-accessible weapons', () => {
-    expect(TOWER_WEAPON_LIST).toHaveLength(17);
+  it('includes all 17 original weapons + Ancient Series (Ancient Shards, 1 TB RAM Sword, Greatsword)', () => {
+    expect(TOWER_WEAPON_LIST).toHaveLength(20);
     const names = new Set(TOWER_WEAPON_LIST.map((w) => w.name));
     for (const req of [
       'Chanook',
@@ -108,6 +113,9 @@ describe('Battle T.O.W.E.R. Canonical Integrity', () => {
       'Knife',
       'Switchblade',
       'Ancient-Switchblade',
+      'Ancient Shards',
+      'Ancient Sword',
+      'Ancient Greatsword',
       'Lava-Sword',
       'Ancient-Shield',
       'AK-47',
@@ -123,6 +131,9 @@ describe('Battle T.O.W.E.R. Canonical Integrity', () => {
     ]) {
       expect(names.has(req), `Missing weapon ${req}`).toBe(true);
     }
+    const ancientSword = TOWER_WEAPON_LIST.find((w) => w.id === 'ancient-sword')!;
+    expect(ancientSword.usdPrice).toBe(8_500); // 1 TB DDR5 ECC server RAM in USD
+    expect(ancientSword.price).toBe(85_000_000); // $8,500 * ₽10,000 weak Pokédollars
   });
 
   it('verifies Pokédex lore numbers, 3-lives/Lv.0 ban, and Ace stacked S.T.A.B.', () => {

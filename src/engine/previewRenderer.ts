@@ -7,7 +7,7 @@ import type { ViceId } from '../types/game';
 const portraitCache = new Map<ViceId, string>();
 
 /**
- * Generates a crisp PBR studio portrait dataURL for Vices without a static jpg (e.g. Umbravex & Ferrumax).
+ * Generates a crisp PBR studio portrait dataURL for any canonical Fakémon (e.g. Draghastor & Discaled).
  */
 export function getOrRenderVicePortrait(speciesId: ViceId): string | null {
   const staticPath = VICE_SPECIES[speciesId].portrait;
@@ -26,7 +26,7 @@ export function getOrRenderVicePortrait(speciesId: ViceId): string | null {
     scene.environment = buildGoldenHourEnvTexture(pmrem);
     scene.environmentIntensity = 0.65;
 
-    const bgHex = speciesId === 'umbravex' ? '#12081f' : '#18120a';
+    const bgHex = speciesId === 'draghastor' || speciesId === 'calyrexhollow' ? '#12081f' : '#18120a';
     scene.background = new THREE.Color(bgHex);
 
     const sp = VICE_SPECIES[speciesId];

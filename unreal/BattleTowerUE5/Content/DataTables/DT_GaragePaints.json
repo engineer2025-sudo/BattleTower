@@ -1,76 +1,76 @@
 {
   "paints": [
     {
-      "name": "Matte Aurum Gold",
+      "name": "Matte 24K Gold",
       "hex": "#c49d45",
       "price": 0
     },
     {
       "name": "Stealth Carbon Black",
       "hex": "#17171f",
-      "price": 240
+      "price": 240000
     },
     {
       "name": "Riviera Pearl White",
       "hex": "#eae4d5",
-      "price": 240
+      "price": 240000
     },
     {
       "name": "El Dorado Crimson",
       "hex": "#b91c3a",
-      "price": 320
+      "price": 320000
     },
     {
       "name": "Solaris Sunset Orange",
       "hex": "#ea580c",
-      "price": 340
+      "price": 340000
     },
     {
       "name": "Vice Neon Cyan",
       "hex": "#0891b2",
-      "price": 380
+      "price": 380000
     },
     {
-      "name": "Sovereign Amethyst",
-      "hex": "#6d28d9",
-      "price": 420
+      "name": "Anika Chaos Magenta",
+      "hex": "#db2777",
+      "price": 420000
     },
     {
-      "name": "Emerald Monaco",
+      "name": "Lord Context Emerald",
       "hex": "#047857",
-      "price": 420
+      "price": 420000
     }
   ],
   "underglows": [
     {
-      "name": "Aurel Gold",
+      "name": "Sovereign Gold",
       "hex": "#ffd86b",
       "price": 0
     },
     {
       "name": "Electric Cyan",
       "hex": "#38e8ff",
-      "price": 180
+      "price": 180000
     },
     {
-      "name": "Miami Rose",
-      "hex": "#fb7185",
-      "price": 180
+      "name": "Anika Neon Rose",
+      "hex": "#ec4899",
+      "price": 180000
     },
     {
-      "name": "Venom Emerald",
+      "name": "Context Emerald",
       "hex": "#34d399",
-      "price": 200
+      "price": 200000
     },
     {
       "name": "Astral Violet",
       "hex": "#c084fc",
-      "price": 220
+      "price": 220000
     },
     {
       "name": "Pure Xenon",
       "hex": "#ffffff",
-      "price": 240
+      "price": 240000
     },
     {
       "name": "Stealth Off",
@@ -79,7 +79,7 @@
     }
   ],
   "upgradeCosts": {
-    "2": 650,
-    "3": 1450
+    "2": 650000,
+    "3": 1450000
   }
 }

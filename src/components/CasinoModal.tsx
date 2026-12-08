@@ -12,16 +12,16 @@ interface Props {
 
 type CasinoGame = CasinoGameTab;
 
-const CHIPS = [50, 100, 250, 500, 1000];
+const CHIPS = [50_000, 250_000, 1_000_000, 2_500_000, 5_000_000];
 
 // === SLOTS CONFIG ===
 const SLOT_SYMBOLS = [
-  { icon: '👑', label: 'CROWN', mult3: 15, weight: 2 },
-  { icon: '💎', label: 'DIAMOND', mult3: 10, weight: 3 },
-  { icon: '🦁', label: 'SOLFLARE', mult3: 7, weight: 4 },
-  { icon: '⚡', label: 'VOLT', mult3: 5, weight: 5 },
-  { icon: '🐉', label: 'MIRELUX', mult3: 4, weight: 6 },
-  { icon: '🍀', label: 'JADE', mult3: 3, weight: 7 },
+  { icon: '👑', label: 'OWNER', mult3: 15, weight: 2 },
+  { icon: '💾', label: '1TB RAM', mult3: 10, weight: 3 },
+  { icon: '🪑', label: 'TAYBEL', mult3: 7, weight: 4 },
+  { icon: '⚡', label: 'RAIKITSU', mult3: 5, weight: 5 },
+  { icon: '🐉', label: 'DRAGHASTOR', mult3: 4, weight: 6 },
+  { icon: '🚨', label: 'ANIKA', mult3: 3, weight: 7 },
 ];
 
 function drawSlotSymbol() {
@@ -92,7 +92,7 @@ type RouletteBetType = 'red' | 'black' | 'even' | 'odd' | 'gold';
 
 export function CasinoModal({ save, initialTab = 'slots', onClose, onDeltaAurels }: Props) {
   const [game, setGame] = useState<CasinoGame>(initialTab);
-  const [bet, setBet] = useState<number>(100);
+  const [bet, setBet] = useState<number>(50_000);
   const [banner, setBanner] = useState<string>('Place your wager, high-roller.');
   const [bannerTone, setBannerTone] = useState<'neutral' | 'win' | 'lose'>('neutral');
 
@@ -224,13 +224,13 @@ export function CasinoModal({ save, initialTab = 'slots', onClose, onDeltaAurels
           const payout = bet * a.mult3;
           onDeltaAurels(payout, a.mult3 >= 7);
           soundEngine.playJackpot();
-          setBanner(`JACKPOT! Triple ${a.label} (${a.mult3}×) — Won ₵${payout.toLocaleString()}!`);
+          setBanner(`JACKPOT! Triple ${a.label} (${a.mult3}×) — Won ₽${payout.toLocaleString()}!`);
           setBannerTone('win');
         } else if (a.label === b.label || b.label === c.label || a.label === c.label) {
           const payout = Math.round(bet * 1.6);
           onDeltaAurels(payout);
           soundEngine.playCash();
-          setBanner(`Pair Match! Won ₵${payout.toLocaleString()} (1.6×)`);
+          setBanner(`Pair Match! Won ₽${payout.toLocaleString()} (1.6×)`);
           setBannerTone('win');
         } else {
           setBanner('No match — spin again, fortune favors the bold.');
@@ -260,7 +260,7 @@ export function CasinoModal({ save, initialTab = 'slots', onClose, onDeltaAurels
       onDeltaAurels(win, true);
       soundEngine.playJackpot();
       setBjPhase('done');
-      setBanner(`NATURAL BLACKJACK 21! Paid ₵${win.toLocaleString()}!`);
+      setBanner(`NATURAL BLACKJACK 21! Paid ₽${win.toLocaleString()}!`);
       setBannerTone('win');
     } else {
       setBjPhase('play');
@@ -288,7 +288,7 @@ export function CasinoModal({ save, initialTab = 'slots', onClose, onDeltaAurels
     const ps = scoreHand(nextPlayer);
     if (ps > 21) {
       setBjPhase('done');
-      setBanner(`Bust at ${ps}! House takes ₵${currentBet.toLocaleString()}.`);
+      setBanner(`Bust at ${ps}! House takes ₽${currentBet.toLocaleString()}.`);
       setBannerTone('lose');
     } else if (doubleDown || ps === 21) {
       bjStandWith(nextPlayer, d, currentBet);
@@ -313,12 +313,12 @@ export function CasinoModal({ save, initialTab = 'slots', onClose, onDeltaAurels
       const payout = wager * 2;
       onDeltaAurels(payout);
       soundEngine.playCash();
-      setBanner(`You win! ${ps} vs Dealer ${ds} — Paid ₵${payout.toLocaleString()}!`);
+      setBanner(`You win! ${ps} vs Dealer ${ds} — Paid ₽${payout.toLocaleString()}!`);
       setBannerTone('win');
     } else if (ps === ds) {
       onDeltaAurels(wager);
       soundEngine.playClick();
-      setBanner(`Push (${ps}–${ds}). Wager ₵${wager.toLocaleString()} returned.`);
+      setBanner(`Push (${ps}–${ds}). Wager ₽${wager.toLocaleString()} returned.`);
       setBannerTone('neutral');
     } else {
       setBanner(`Dealer wins ${ds} vs your ${ps}.`);
@@ -368,7 +368,7 @@ export function CasinoModal({ save, initialTab = 'slots', onClose, onDeltaAurels
           if (mult >= 14) soundEngine.playJackpot();
           else soundEngine.playCash();
           setBanner(
-            `Ball landed on ${pocket.num} (${pocket.color.toUpperCase()})! Won ₵${payout.toLocaleString()} (${mult}×)!`
+            `Ball landed on ${pocket.num} (${pocket.color.toUpperCase()})! Won ₽${payout.toLocaleString()} (${mult}×)!`
           );
           setBannerTone('win');
         } else {
@@ -387,13 +387,13 @@ export function CasinoModal({ save, initialTab = 'slots', onClose, onDeltaAurels
         <header className="px-6 py-4 border-b border-gold-300/30 flex flex-wrap items-center justify-between gap-3 bg-gradient-to-r from-[#240a15] via-[#1c1020] to-[#240a15]">
           <div className="flex items-center gap-3.5">
             <img
-              src="/assets/portrait-viktor.jpg"
-              alt="Viktor Vance"
+              src="/assets/portrait-fabian.jpg"
+              alt="Gentleman Fabian"
               className="w-11 h-11 rounded-full object-cover object-top border-2 border-gold-300"
             />
             <div>
               <p className="text-[10px] uppercase tracking-[0.32em] text-rose-300 font-semibold">
-                VIP Floor · Hosted by Viktor Vance
+                VIP Floor · Hosted by Gentleman Fabian
               </p>
               <h2 className="font-display text-2xl font-bold text-gold-gradient leading-none mt-0.5">
                 EL DORADO CASINO
@@ -403,7 +403,7 @@ export function CasinoModal({ save, initialTab = 'slots', onClose, onDeltaAurels
 
           <div className="flex items-center gap-3">
             <div className="px-3.5 py-1.5 rounded-xl bg-black/60 border border-gold-300/50 font-mono-num text-sm font-bold text-gold-100">
-              ₵ {save.aurels.toLocaleString()}
+              ₽ {save.aurels.toLocaleString()}
             </div>
             <button
               onClick={() => {
@@ -511,7 +511,7 @@ export function CasinoModal({ save, initialTab = 'slots', onClose, onDeltaAurels
                 className="mt-6 btn-gold px-10 py-3.5 rounded-xl flex items-center gap-2.5 text-sm cursor-pointer"
               >
                 <Dices className={`w-4 h-4 ${spinning ? 'animate-spin' : ''}`} />
-                {spinning ? 'Spinning...' : `Spin Reels · ₵${bet}`}
+                {spinning ? 'Spinning...' : `Spin Reels · ₽${bet}`}
               </button>
 
               <div className="mt-6 grid grid-cols-3 sm:grid-cols-6 gap-2 w-full text-center text-[10px] font-mono-num">
@@ -604,7 +604,7 @@ export function CasinoModal({ save, initialTab = 'slots', onClose, onDeltaAurels
                     onClick={startBlackjack}
                     className="btn-gold px-8 py-3 rounded-xl text-sm cursor-pointer"
                   >
-                    Deal Hand · ₵{bet}
+                    Deal Hand · ₽{bet}
                   </button>
                 ) : (
                   <>
@@ -625,7 +625,7 @@ export function CasinoModal({ save, initialTab = 'slots', onClose, onDeltaAurels
                       onClick={() => bjHit(true)}
                       className="px-5 py-2.5 rounded-xl bg-amber-500/25 hover:bg-amber-500/35 disabled:opacity-40 border border-amber-300/60 text-amber-100 font-bold uppercase tracking-wider text-xs sm:text-sm transition cursor-pointer"
                     >
-                      Double (₵{bjBet})
+                      Double (₽{bjBet})
                     </button>
                   </>
                 )}
@@ -701,25 +701,25 @@ export function CasinoModal({ save, initialTab = 'slots', onClose, onDeltaAurels
                   onClick={spinRoulette}
                   className="w-full btn-gold py-3.5 rounded-xl text-sm cursor-pointer"
                 >
-                  {rSpinning ? 'Wheel Spinning...' : `Spin Wheel · ₵${bet}`}
+                  {rSpinning ? 'Wheel Spinning...' : `Spin Wheel · ₽${bet}`}
                 </button>
               </div>
             </div>
           )}
 
-          {save.aurels < 50 && !spinning && !rSpinning && bjPhase !== 'play' && (
+          {save.aurels < 50_000 && !spinning && !rSpinning && bjPhase !== 'play' && (
             <div className="text-center text-xs text-amber-200/80 bg-amber-500/10 border border-amber-400/30 rounded-xl p-2.5">
-              Low on Aurels? Win battles at the Battle Tower or challenge Carr &amp; Gentleman Fabian — or take a complimentary VIP house refill!
+              Low on Pokédollars? Win battles at the Battle Tower or challenge Carr &amp; Gentleman Fabian — or take a complimentary VIP house refill!
               <button
                 onClick={() => {
                   soundEngine.playCash();
                   onDeltaAurels(300);
-                  setBanner('Viktor slid you ₵300 complimentary VIP chips. Make it count!');
+                  setBanner('Gentleman Fabian slid you ₽500,000 complimentary VIP chips. Make it count!');
                   setBannerTone('win');
                 }}
                 className="ml-2 underline font-bold text-gold-300 hover:text-gold-100 cursor-pointer"
               >
-                Claim ₵300 House Comp
+                Claim ₽500,000 House Comp
               </button>
             </div>
           )}

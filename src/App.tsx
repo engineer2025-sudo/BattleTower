@@ -13,6 +13,21 @@ import { CityMapModal } from './components/CityMapModal';
 import { HelpModal } from './components/HelpModal';
 import { TrophiesModal } from './components/TrophiesModal';
 import { MatchupLabModal } from './components/MatchupLabModal';
+import { OwnerEncounterOverlay } from './components/OwnerEncounterOverlay';
+import { AnikaVirusOverlay } from './components/AnikaVirusOverlay';
+import { AnikaSeriesModal } from './components/AnikaSeriesModal';
+import {
+  ANIKA_DEATH_LINES,
+  ANIKA_REVIVE_LINES,
+  type AnikaEpisode,
+} from './data/anikaSeries';
+import {
+  LEGACY_AUREL_TO_POKEDOLLAR,
+  STARTING_POKEDOLLARS,
+  formatPoke,
+} from './data/currency';
+import { migrateLegacySpeciesId } from './data/vices';
+import { TOWER_WEAPONS } from './data/towerCanon';
 import type { AchievementDef } from './data/achievements';
 import { BattleHUD } from './components/BattleHUD';
 import { EvolutionOverlay, type EvolutionEventData } from './components/EvolutionOverlay';
@@ -100,12 +115,17 @@ function migrateSave(raw: Partial<GameSaveState>): GameSaveState | null {
   }
   const migratedSquad: OwnedVice[] = raw.squad.map((v) => ({
     ...v,
+    speciesId: migrateLegacySpeciesId(v.speciesId),
     evolutionStage: (v.evolutionStage ?? 1) as EvolutionStage,
   }));
   const migratedVault: OwnedVice[] = Array.isArray(raw.vault)
-    ? raw.vault.map((v) => ({ ...v, evolutionStage: (v.evolutionStage ?? 1) as EvolutionStage }))
+    ? raw.vault.map((v) => ({
+        ...v,
+        speciesId: migrateLegacySpeciesId(v.speciesId),
+        evolutionStage: (v.evolutionStage ?? 1) as EvolutionStage,
+      }))
     : [];
-  const dexSet = new Set<ViceId>(raw.dexCaught ?? []);
+  const dexSet = new Set<ViceId>((raw.dexCaught ?? []).map((id) => migrateLegacySpeciesId(id)));
   migratedSquad.forEach((v) => dexSet.add(v.speciesId));
   migratedVault.forEach((v) => dexSet.add(v.speciesId));
 
@@ -160,7 +180,19 @@ function migrateSave(raw: Partial<GameSaveState>): GameSaveState | null {
         : migratedSquad[0].uid,
     equippedWeapon: raw.equippedWeapon ?? null,
     ownedWeapons: raw.ownedWeapons ?? [],
-    aurels: typeof raw.aurels === 'number' ? raw.aurels : 1500,
+    aurels:
+      typeof raw.aurels === 'number'
+        ? raw.currencyMigratedToPokedollars
+          ? raw.aurels
+          : Math.max(STARTING_POKEDOLLARS, Math.round(raw.aurels * LEGACY_AUREL_TO_POKEDOLLAR))
+        : STARTING_POKEDOLLARS,
+    currencyMigratedToPokedollars: true,
+    claimedAnikaEpisodes: raw.claimedAnikaEpisodes ?? [],
+    anikaVirusDeaths: raw.anikaVirusDeaths ?? 0,
+    anikaChasesTriggered: raw.anikaChasesTriggered ?? 0,
+    anikaChasesEscaped: raw.anikaChasesEscaped ?? 0,
+    anikaCuresUsed: raw.anikaCuresUsed ?? 0,
+    ownerGreetingSeen: Boolean(raw.ownerGreetingSeen),
     casinoChipsWon: raw.casinoChipsWon ?? 0,
     casinoWins: raw.casinoWins ?? 0,
     battlesWon: raw.battlesWon ?? 0,
@@ -253,7 +285,14 @@ function createInitialSave(cfg: {
     aceViceUid: starter.uid,
     equippedWeapon: null,
     ownedWeapons: [],
-    aurels: 1500,
+    aurels: STARTING_POKEDOLLARS,
+    currencyMigratedToPokedollars: true,
+    claimedAnikaEpisodes: [],
+    anikaVirusDeaths: 0,
+    anikaChasesTriggered: 0,
+    anikaChasesEscaped: 0,
+    anikaCuresUsed: 0,
+    ownerGreetingSeen: false,
     casinoChipsWon: 0,
     casinoWins: 0,
     battlesWon: 0,
@@ -276,6 +315,7 @@ function createInitialSave(cfg: {
     inventory: {
       'aether-potion': 3,
       'gold-elixir': 1,
+      'anti-anika-patch': 1,
       'overdrive-amp': 1,
       'solar-shard': 1,
       'aurel-orb': 4,
@@ -358,10 +398,92 @@ export default function App() {
     race: null,
   });
 
+  const [showOwnerEncounter, setShowOwnerEncounter] = useState(false);
+  const [anikaVirusActive, setAnikaVirusActive] = useState(false);
+  const [anikaVirusPhase, setAnikaVirusPhase] = useState<'alive' | 'dead' | 'revived'>('alive');
+  const [anikaVirusCycle, setAnikaVirusCycle] = useState(0);
+  const [anikaBannerText, setAnikaBannerText] = useState('');
+  const ANIKA_MAX_CYCLES = 6;
+
   const canvasMountRef = useRef<HTMLDivElement | null>(null);
   const engineRef = useRef<CityEngine | null>(null);
   const saveRef = useRef<GameSaveState | null>(save);
   saveRef.current = save;
+
+  const cureAnikaVirus = useCallback((reason: string, consumeItem?: 'anti-anika-patch' | 'aura-tonic') => {
+    setAnikaVirusActive(false);
+    setAnikaVirusPhase('alive');
+    setAnikaVirusCycle(0);
+    engineRef.current?.setPlayerFakeDead(false);
+    if (consumeItem) {
+      setSave((prev) => {
+        if (!prev) return prev;
+        const left = Math.max(0, (prev.inventory[consumeItem] ?? 0) - 1);
+        return {
+          ...prev,
+          anikaCuresUsed: (prev.anikaCuresUsed ?? 0) + 1,
+          inventory: { ...prev.inventory, [consumeItem]: left },
+        };
+      });
+    }
+    soundEngine.playHeal();
+    setToast(reason);
+  }, []);
+
+  // Comedic Anika Virus Die -> Revive loop (NEVER deducts the 3 canonical Battle T.O.W.E.R. lives!)
+  useEffect(() => {
+    if (!anikaVirusActive || screen !== 'play') {
+      engineRef.current?.setPlayerFakeDead(false);
+      return;
+    }
+    let cancelled = false;
+    let cycle = 0;
+    const timers: number[] = [];
+
+    const runCycle = () => {
+      if (cancelled) return;
+      cycle += 1;
+      setAnikaVirusCycle(cycle);
+      setAnikaVirusPhase('dead');
+      setAnikaBannerText(ANIKA_DEATH_LINES[(cycle - 1) % ANIKA_DEATH_LINES.length]);
+      engineRef.current?.setPlayerFakeDead(true);
+      soundEngine.playAnikaOof();
+      setSave((prev) =>
+        prev ? { ...prev, anikaVirusDeaths: (prev.anikaVirusDeaths ?? 0) + 1 } : prev
+      );
+
+      const tRevive = window.setTimeout(() => {
+        if (cancelled) return;
+        setAnikaVirusPhase('revived');
+        setAnikaBannerText(ANIKA_REVIVE_LINES[(cycle - 1) % ANIKA_REVIVE_LINES.length]);
+        engineRef.current?.setPlayerFakeDead(false);
+        soundEngine.playAnikaRevive();
+
+        if (cycle >= ANIKA_MAX_CYCLES) {
+          const tEnd = window.setTimeout(() => {
+            if (cancelled) return;
+            setAnikaVirusActive(false);
+            setAnikaVirusPhase('alive');
+            setAnikaVirusCycle(0);
+            setSave((prev) => (prev ? { ...prev, aurels: prev.aurels + 450_000 } : prev));
+            setToast('You survived the Anika Virus! +₽450,000 Pokédollars ($45 USD) immunity bonus!');
+          }, 1600);
+          timers.push(tEnd);
+        } else {
+          const tNext = window.setTimeout(runCycle, 2100);
+          timers.push(tNext);
+        }
+      }, 1250);
+      timers.push(tRevive);
+    };
+
+    runCycle();
+    return () => {
+      cancelled = true;
+      timers.forEach((id) => window.clearTimeout(id));
+      engineRef.current?.setPlayerFakeDead(false);
+    };
+  }, [anikaVirusActive, screen]);
 
   const showToast = useCallback((msg: string) => {
     setToast(msg);
@@ -383,6 +505,14 @@ export default function App() {
   const healAllSquad = useCallback(
     (sourceLabel = 'Golden Sun Fountain') => {
       soundEngine.playHeal();
+      setAnikaVirusActive((wasInfected) => {
+        if (wasInfected) {
+          setAnikaVirusPhase('alive');
+          setAnikaVirusCycle(0);
+          engineRef.current?.setPlayerFakeDead(false);
+        }
+        return false;
+      });
       setSave((prev) => {
         if (!prev) return prev;
         return {
@@ -436,7 +566,7 @@ export default function App() {
           const stage: EvolutionStage = wildLv >= 65 ? 3 : wildLv >= 30 ? 2 : 1;
           const enemy = createOwnedVice(picked, wildLv, `wild-${Date.now()}`, stage);
           const sp = VICE_SPECIES[picked];
-          const rewardAurels = Math.round(140 + wildLv * 6);
+          const rewardAurels = Math.round((140 + wildLv * 6) * 3_500);
           const rewardXp = Math.round(180 + wildLv * 9);
           setBattleReturnInterior(null);
           setActiveModal(null);
@@ -485,6 +615,10 @@ export default function App() {
       } else if (inter.type === 'fountain') {
         healAllSquad(telemetry.activeInterior === 'mart' ? 'Bio-Dome Healing Pod' : 'Golden Sun Fountain');
       } else if (inter.type === 'npc' && inter.npcId) {
+        if (inter.npcId === 'the_owner') {
+          setShowOwnerEncounter(true);
+          return;
+        }
         setActiveNpcId(inter.npcId);
         setActiveModal('dialogue');
         if (inter.npcId === 'carr') {
@@ -510,7 +644,7 @@ export default function App() {
         if (!prev) return prev;
         return {
           ...prev,
-          aurels: prev.aurels + res.rewardAurels,
+          aurels: prev.aurels + res.rewardAurels * 2_500,
           racesCompleted: prev.racesCompleted + 1,
           bestRaceTime1Lap:
             res.laps === 1 && isNewBest ? res.timeSeconds : prev.bestRaceTime1Lap,
@@ -523,7 +657,7 @@ export default function App() {
           },
         };
       });
-      showToast(`${res.medalLabel}! Earned +₵${res.rewardAurels.toLocaleString()} Aurels!`);
+      showToast(`${res.medalLabel}! Earned +₽${(res.rewardAurels * 2_500).toLocaleString()} Pokédollars!`);
     },
     [showToast]
   );
@@ -569,7 +703,7 @@ export default function App() {
           };
         });
         showToast(
-          `Golden Stash: ${stash.name}! +₵${stash.rewardAurels}${
+          `Golden Stash: ${stash.name}! +₽${stash.rewardAurels}${
             stash.bonusItemId ? ` & +1 bonus item` : ''
           }!`
         );
@@ -580,14 +714,14 @@ export default function App() {
           if (!prev) return prev;
           return {
             ...prev,
-            aurels: prev.aurels + ev.rewardAurels,
+            aurels: prev.aurels + (ev.rewardAurels * 2000),
             completedStunts: prev.completedStunts + 1,
             longestJumpMeters: Math.max(prev.longestJumpMeters, ev.distanceMeters),
             quests: { ...prev.quests, completedStuntJump: true },
           };
         });
         showToast(
-          `STUNT JUMP! ${ev.rampName} — ${ev.distanceMeters}m (${ev.airSeconds}s air) · +₵${ev.rewardAurels}!`
+          `STUNT JUMP! ${ev.rampName} — ${ev.distanceMeters}m (${ev.airSeconds}s air) · +₽${(ev.rewardAurels * 2000)}!`
         );
       },
       onDriftRecord: (sec: number) => {
@@ -600,6 +734,31 @@ export default function App() {
         if (sec >= 2.2) {
           showToast(`CLEAN DRIFT · ${sec.toFixed(1)}s!`);
         }
+      },
+      onAnikaChaseStart: (line: string) => {
+        setSave((prev) =>
+          prev ? { ...prev, anikaChasesTriggered: (prev.anikaChasesTriggered ?? 0) + 1 } : prev
+        );
+        showToast(`🚨 Anika screamed "${line}" — RUN OR PRESS F TO DRIVE!`);
+      },
+      onAnikaTagged: () => {
+        setAnikaVirusActive(true);
+        showToast('💀 TAGGED BY ANIKA! You caught the Anika Virus (Canon 3 lives are safe!)');
+      },
+      onAnikaEscaped: () => {
+        setSave((prev) =>
+          prev
+            ? {
+                ...prev,
+                anikaChasesEscaped: (prev.anikaChasesEscaped ?? 0) + 1,
+                aurels: prev.aurels + 750_000,
+              }
+            : prev
+        );
+        showToast('🏁 ESCAPED ANIKA! +₽750,000 Pokédollars ($75 USD) cardio bonus!');
+      },
+      onOwnerVanished: () => {
+        showToast('✨ THE OWNER dissolved into 24K golden stardust. (Re-summon anytime in Phone [Tab]!)');
       },
     });
 
@@ -616,7 +775,17 @@ export default function App() {
     engineRef.current = engine;
     soundEngine.setRadioStation(save.radio);
 
+    // Auto-greet with THE OWNER on the player's very first arrival in the City of Gold!
+    let ownerIntroTimer: number | null = null;
+    if (!save.ownerGreetingSeen) {
+      ownerIntroTimer = window.setTimeout(() => {
+        soundEngine.playOwnerAppear();
+        setShowOwnerEncounter(true);
+      }, 950);
+    }
+
     return () => {
+      if (ownerIntroTimer) window.clearTimeout(ownerIntroTimer);
       engine.dispose();
       engineRef.current = null;
     };
@@ -630,11 +799,12 @@ export default function App() {
       Boolean(activeModal) ||
       Boolean(activeBattle) ||
       Boolean(evolutionEvent) ||
+      showOwnerEncounter ||
       showRaceStart ||
       Boolean(raceResult) ||
       Boolean(save?.isBanned);
     engineRef.current?.setInputBlocked(blocked);
-  }, [activeModal, activeBattle, evolutionEvent, showRaceStart, raceResult, save?.isBanned]);
+  }, [activeModal, activeBattle, evolutionEvent, showOwnerEncounter, showRaceStart, raceResult, save?.isBanned]);
 
   // Sync outfit updates live to 3D character
   useEffect(() => {
@@ -734,6 +904,10 @@ export default function App() {
         soundEngine.playClick();
         setPhotoMode(false);
         setActiveModal((cur) => (cur === 'matchup' ? null : 'matchup'));
+      } else if (e.code === 'KeyK' && !telemetry.race?.active) {
+        soundEngine.playClick();
+        setPhotoMode(false);
+        setActiveModal((cur) => (cur === 'anika_series' ? null : 'anika_series'));
       } else if (e.code === 'KeyP' && !activeModal && !showRaceStart) {
         soundEngine.playClick();
         setPhotoMode((p) => !p);
@@ -799,7 +973,7 @@ export default function App() {
       accentColor: npc.accentColor,
       enemyTeam,
       rewardAurels: npc.rewardAurels,
-      rewardXp: Math.round(npc.rewardAurels * 0.72),
+      rewardXp: Math.round(280 + npc.recommendedLevel * 22),
       npcId,
       onWinQuote: npc.victoryLine,
       onLoseQuote: npc.defeatLine,
@@ -951,11 +1125,11 @@ export default function App() {
           }!`
         );
       } else if (newlyEvolvable) {
-        showToast(`Victory! +₵${result.rewardAurels.toLocaleString()} — A Vice is ready to EVOLVE in Squad!`);
+        showToast(`Victory! +₽${result.rewardAurels.toLocaleString()} — A Vice is ready to EVOLVE in Squad!`);
       } else if (totalLevelsGained > 0) {
-        showToast(`Victory! +₵${result.rewardAurels.toLocaleString()} & LEVEL UP (+${totalLevelsGained})!`);
+        showToast(`Victory! +₽${result.rewardAurels.toLocaleString()} & LEVEL UP (+${totalLevelsGained})!`);
       } else {
-        showToast(`Victory! Earned +₵${result.rewardAurels.toLocaleString()} Aurels & +${result.rewardXp} XP!`);
+        showToast(`Victory! Earned +₽${result.rewardAurels.toLocaleString()} Pokédollars & +${result.rewardXp} XP!`);
       }
     } else if (!outOfLives) {
       engineRef.current?.teleportPlayer(0, 10, Math.PI, tod);
@@ -1151,7 +1325,7 @@ export default function App() {
         claimedContracts: [...prev.claimedContracts, c.id],
       };
     });
-    showToast(`Contract complete! +₵${c.rewardAurels.toLocaleString()} from ${c.issuerName}!`);
+    showToast(`Contract complete! +₽${c.rewardAurels.toLocaleString()} from ${c.issuerName}!`);
   };
 
   const handleUseAuraTonic = () => {
@@ -1268,7 +1442,7 @@ export default function App() {
             }
           : prev
       );
-      showToast('Passed Assessment I! Awarded +₵500 Aurels & 2× Ancient Shards!');
+      showToast('Passed Assessment I! Awarded +₽500 Pokédollars & 2× Ancient Shards!');
     } else {
       setSave((prev) =>
         prev
@@ -1283,7 +1457,7 @@ export default function App() {
             }
           : prev
       );
-      showToast('Passed Final Exam! Awarded +₵900 Aurels & 1× Martial-Arts Scroll!');
+      showToast('Passed Final Exam! Awarded +₽900 Pokédollars & 1× Martial-Arts Scroll!');
     }
   };
 
@@ -1523,15 +1697,17 @@ export default function App() {
               prev
                 ? {
                     ...prev,
-                    aurels: prev.aurels + 750,
+                    aurels: prev.aurels + 3_500_000,
                     quests: { ...prev.quests, impressedFabian: true },
                   }
                 : prev
             );
-            showToast('Gentleman Fabian gifted you +₵750 Aurels for your impeccable style!');
+            showToast('Gentleman Fabian gifted you +₽3,500,000 Pokédollars ($350 USD) for your style!');
           }}
           onCycleRadio={cycleRadio}
-          onHealSquad={() => healAllSquad("Dr. Maris' Clinic")}
+          onHealSquad={() => healAllSquad("Lord Context (L)'s Clinic")}
+          onStartAnikaChase={() => engineRef.current?.startAnikaChase(false)}
+          onTriggerOwnerEncounter={() => setShowOwnerEncounter(true)}
         />
       )}
 
@@ -1555,14 +1731,38 @@ export default function App() {
         />
       )}
 
-      {/* AURUM VICE MART */}
+      {/* LORD CONTEXT (L)'s VICE MART & ANCIENT ARMORY */}
       {activeModal === 'mart' && !activeBattle && (
         <MartModal
           save={save}
           onClose={() => setActiveModal(null)}
           onBuyItem={handleBuyItem}
+          onBuyWeapon={(wid) => {
+            const w = TOWER_WEAPONS[wid];
+            if (!w || save.ownedWeapons.includes(wid) || save.aurels < w.price) return;
+            soundEngine.playCash();
+            setSave((prev) =>
+              prev
+                ? {
+                    ...prev,
+                    aurels: prev.aurels - w.price,
+                    ownedWeapons: [...prev.ownedWeapons, wid],
+                    equippedWeapon: wid,
+                    quests: { ...prev.quests, equippedWeapon: true },
+                  }
+                : prev
+            );
+            showToast(`Purchased & equipped ${w.name} (${formatPoke(w.price)})!`);
+          }}
+          onEquipWeapon={(wid) => {
+            soundEngine.playClick();
+            setSave((prev) =>
+              prev ? { ...prev, equippedWeapon: wid, quests: { ...prev.quests, equippedWeapon: true } } : prev
+            );
+            showToast(`Equipped ${TOWER_WEAPONS[wid].name}!`);
+          }}
           onAdoptVice={handleAdoptVice}
-          onHealSquad={() => healAllSquad('Aurum Vice Mart')}
+          onHealSquad={() => healAllSquad("Lord Context (L)'s Vice Mart")}
         />
       )}
 
@@ -1731,6 +1931,19 @@ export default function App() {
           }}
           onUseAuraTonic={handleUseAuraTonic}
           onOpenModal={(m) => handleOpenModal(m)}
+          onSummonOwner={() => {
+            setActiveModal(null);
+            engineRef.current?.summonOwner(true);
+            setShowOwnerEncounter(true);
+          }}
+          onTriggerAnikaChase={() => {
+            setActiveModal(null);
+            if (telemetry.activeInterior) {
+              showToast('Step outside first so Anika can yell AKSHAJ and chase you!');
+              return;
+            }
+            engineRef.current?.startAnikaChase(true);
+          }}
         />
       )}
 
@@ -1755,7 +1968,7 @@ export default function App() {
                 },
               };
             });
-            showToast(`Trophy Claimed: ${ach.title} (+₵${ach.rewardAurels.toLocaleString()})`);
+            showToast(`Trophy Claimed: ${ach.title} (+₽${ach.rewardAurels.toLocaleString()})`);
           }}
           onClose={() => setActiveModal(null)}
         />
@@ -1764,9 +1977,109 @@ export default function App() {
       {/* TACTICAL MATCHUP LAB (18x18 Counter Calculator & 100-Trial Simulator) */}
       {activeModal === 'matchup' && !activeBattle && (
         <MatchupLabModal
-          initialAttacker={save.squad[save.activeViceIndex]?.speciesId ?? 'solflare'}
+          initialAttacker={save.squad[save.activeViceIndex]?.speciesId ?? 'taybel'}
           initialLevel={save.squad[save.activeViceIndex]?.level ?? 50}
           onClose={() => setActiveModal(null)}
+        />
+      )}
+
+      {/* THE ANIKA SERIES (6 Playable Comedy Episodes · ₽54,000,000 Payout) */}
+      {activeModal === 'anika_series' && !activeBattle && (
+        <AnikaSeriesModal
+          save={save}
+          onClaimEpisode={(ep: AnikaEpisode) => {
+            if ((save.claimedAnikaEpisodes ?? []).includes(ep.id)) return;
+            soundEngine.playJackpot();
+            setSave((prev) => {
+              if (!prev || (prev.claimedAnikaEpisodes ?? []).includes(ep.id)) return prev;
+              const boost = ep.secretStatBoost ?? {};
+              return {
+                ...prev,
+                aurels: prev.aurels + ep.rewardPoke,
+                claimedAnikaEpisodes: [...(prev.claimedAnikaEpisodes ?? []), ep.id],
+                secretStats: {
+                  resolve: Math.min(100, prev.secretStats.resolve + (boost.resolve ?? 0)),
+                  luck: Math.min(100, prev.secretStats.luck + (boost.luck ?? 0)),
+                  auraSync: Math.min(100, prev.secretStats.auraSync + (boost.auraSync ?? 0)),
+                  bond: Math.min(100, prev.secretStats.bond + (boost.bond ?? 0)),
+                },
+              };
+            });
+            showToast(`Episode ${ep.episodeNumber} Claimed! +${formatPoke(ep.rewardPoke)} Pokédollars!`);
+          }}
+          onQuickAction={(act) => {
+            setActiveModal(null);
+            if (act === 'summon_anika') {
+              if (telemetry.activeInterior) {
+                showToast('Step outside first so Anika can yell AKSHAJ and chase you!');
+                return;
+              }
+              engineRef.current?.startAnikaChase(true);
+            } else if (act === 'open_mart') {
+              setActiveModal('mart');
+            } else if (act === 'summon_car') {
+              if (telemetry.activeInterior) {
+                showToast('Exit the interior first to summon a supercar!');
+                return;
+              }
+              const name = engineRef.current?.summonSupercar(0) ?? 'Supercar';
+              showToast(`${name} delivered curbside — press F to drive & Shift for Nitro!`);
+            } else if (act === 'open_tower') {
+              setActiveModal('tower');
+            } else if (act === 'summon_owner') {
+              engineRef.current?.summonOwner(true);
+              setShowOwnerEncounter(true);
+            }
+          }}
+          onClose={() => setActiveModal(null)}
+        />
+      )}
+
+      {/* LIVE ANIKA "AKSHAJ!!" CHASE & ANIKA VIRUS FAKE-DEATH/REVIVE OVERLAY */}
+      {!activeBattle && !showOwnerEncounter && (
+        <AnikaVirusOverlay
+          chaseActive={Boolean(telemetry.anikaChase?.active)}
+          chaseDistance={telemetry.anikaChase?.distance ?? 0}
+          chaseLine={telemetry.anikaChase?.line ?? 'AKSHAJ!!'}
+          virusActive={anikaVirusActive}
+          virusPhase={anikaVirusPhase}
+          virusCycle={anikaVirusCycle}
+          virusMaxCycles={ANIKA_MAX_CYCLES}
+          totalVirusDeaths={save.anikaVirusDeaths ?? 0}
+          statusBannerText={anikaBannerText}
+          patchCount={save.inventory['anti-anika-patch'] ?? 0}
+          tonicCount={save.inventory['aura-tonic'] ?? 0}
+          onCureWithPatch={() => {
+            if ((save.inventory['anti-anika-patch'] ?? 0) > 0) {
+              cureAnikaVirus('💉 Anti-Anika Virus Patch applied! You stopped dying & reviving!', 'anti-anika-patch');
+            } else if ((save.inventory['aura-tonic'] ?? 0) > 0) {
+              cureAnikaVirus('🥂 Aura Tonic cured the Anika Virus!', 'aura-tonic');
+            }
+          }}
+          onOpenSeries={() => setActiveModal('anika_series')}
+        />
+      )}
+
+      {/* THE OWNER CINEMATIC GREETING (PLAYS ATTACHED RECORDING, THEN VANISHES!) */}
+      {showOwnerEncounter && (
+        <OwnerEncounterOverlay
+          username={save.username}
+          onFinishAndVanish={() => {
+            setShowOwnerEncounter(false);
+            setSave((prev) =>
+              prev
+                ? {
+                    ...prev,
+                    ownerGreetingSeen: true,
+                    aurels: prev.ownerGreetingSeen ? prev.aurels : prev.aurels + 1_000_000,
+                  }
+                : prev
+            );
+            engineRef.current?.vanishOwner();
+            if (!save.ownerGreetingSeen) {
+              showToast('👑 THE OWNER gifted you +₽1,000,000 Pokédollars ($100 USD) and vanished!');
+            }
+          }}
         />
       )}
 

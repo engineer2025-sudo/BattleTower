@@ -25,20 +25,34 @@ try {
   const raceMod = await server.ssrLoadModule('/src/data/raceCircuit.ts');
   const typeChartMod = await server.ssrLoadModule('/src/data/typeChart.ts');
   const openWorldMod = await server.ssrLoadModule('/src/data/openWorldExtras.ts');
+  const currencyMod = await server.ssrLoadModule('/src/data/currency.ts');
+  const anikaMod = await server.ssrLoadModule('/src/data/anikaSeries.ts');
   const motion3dMod = await server.ssrLoadModule('/src/engine/motion3d.ts');
 
   console.log('Battle Tower: City of Gold — Comprehensive Verification Suite');
 
-  check('Exactly 7 canonical NPCs (no unrequested characters)', () => {
+  check('Exactly 7 canonical user-given NPCs (ZERO invented characters)', () => {
     assert.equal(npcsMod.NPC_LIST.length, 7);
-    const names = npcsMod.NPC_LIST.map((n) => n.name);
-    assert.ok(names.includes('Carr'));
-    assert.ok(names.includes('Gentleman Fabian'));
+    const names = new Set(npcsMod.NPC_LIST.map((n) => n.name));
+    for (const exact of [
+      'Carr',
+      'Gentleman Fabian',
+      'Radiance',
+      'Lord Context (L)',
+      'Senior (L)',
+      'Anika',
+      'THE OWNER',
+    ]) {
+      assert.ok(names.has(exact), `Missing user-given NPC: ${exact}`);
+    }
+    for (const banned of ['Madame Camille', 'Viktor', 'Elena Sol', 'DJ Sol', 'Dr. Maris']) {
+      assert.ok(!names.has(banned), `Banned invented NPC present: ${banned}`);
+    }
   });
 
-  check('Exactly 6 core Vices + 23 canonical Real-Time Fakémon = 29 species', () => {
+  check('Exactly 23 canonical Real-Time Fakémon (ZERO invented species)', () => {
     const all = Object.values(vicesMod.VICE_SPECIES);
-    assert.equal(all.length, 29);
+    assert.equal(all.length, 23);
     assert.equal(canonMod.TOWER_FAKEMON_LIST.length, 23);
     const mustInclude = [
       'Taybel', 'Noob', 'Ritrockol', 'Among Us', 'Frugue', 'Chillmantis',
@@ -51,14 +65,29 @@ try {
     for (const nm of mustInclude) assert.ok(fkNames.has(nm), `Missing Fakemon: ${nm}`);
   });
 
-  check('6 Classes, 17 Weapons, 18 Pokémon Types, Pokédex lore (1025/94/23)', () => {
+  check('6 Classes, 20 Weapons (17 original + Ancient Series incl. 1 TB RAM Sword), Pokédex lore', () => {
     assert.equal(canonMod.TOWER_CLASS_LIST.length, 6);
-    assert.equal(canonMod.TOWER_WEAPON_LIST.length, 17);
+    assert.equal(canonMod.TOWER_WEAPON_LIST.length, 20);
+    assert.equal(canonMod.ORIGINAL_17_WEAPON_IDS.length, 17);
+    assert.equal(canonMod.TOWER_WEAPONS['ancient-sword'].usdPrice, currencyMod.ONE_TB_RAM_USD);
+    assert.equal(canonMod.TOWER_WEAPONS['ancient-sword'].price, currencyMod.ANCIENT_SWORD_POKEDOLLARS);
+    assert.ok(canonMod.TOWER_WEAPONS['ancient-shards']);
+    assert.ok(canonMod.TOWER_WEAPONS['ancient-switchblade']);
+    assert.ok(canonMod.TOWER_WEAPONS['ancient-greatsword']);
     assert.equal(canonMod.POKEMON_TYPES.length, 18);
     assert.equal(canonMod.TOWER_POKEDEX_FACTS.totalPokedex, 1025);
     assert.equal(canonMod.TOWER_POKEDEX_FACTS.totalLegendaries, 94);
     assert.equal(canonMod.TOWER_POKEDEX_FACTS.totalMythicals, 23);
     assert.equal(canonMod.TOWER_POKEDEX_FACTS.allLegendariesAreMythicals, false);
+  });
+
+  check('Weak Pokédollars FX, The Anika Series (6 eps) & THE OWNER voice recordings exist', () => {
+    assert.equal(currencyMod.POKEDOLLAR_SYMBOL, '₽');
+    assert.equal(currencyMod.POKEDOLLARS_PER_USD, 10_000);
+    assert.equal(anikaMod.ANIKA_SERIES_EPISODES.length, 6);
+    assert.ok(fs.existsSync(path.resolve('public/assets/owner-recording.ogg')));
+    assert.ok(fs.existsSync(path.resolve('public/assets/owner-recording.wav')));
+    assert.ok(fs.existsSync(path.resolve('public/assets/app-icon.png')));
   });
 
   check('18x18 Pokémon Type Chart parity & dual-type edge cases', () => {
@@ -151,10 +180,23 @@ try {
     }
   });
 
-  check('All 14 bespoke JPEG portraits & key art exist in public/assets/', () => {
+  check('All 8 canonical JPEG assets, Mac app icon & THE OWNER audio exist in public/assets/', () => {
     const assetDir = path.resolve('public/assets');
-    const jpgs = fs.readdirSync(assetDir).filter((f) => f.endsWith('.jpg'));
-    assert.equal(jpgs.length, 14);
+    const expectedJpgs = [
+      'hero-city-of-gold.jpg',
+      'portrait-carr.jpg',
+      'portrait-fabian.jpg',
+      'portrait-radiance.jpg',
+      'portrait-lord-context.jpg',
+      'portrait-senior.jpg',
+      'portrait-anika.jpg',
+      'portrait-the-owner.jpg',
+    ];
+    const jpgs = fs.readdirSync(assetDir).filter((f) => f.endsWith('.jpg')).sort();
+    assert.deepEqual(jpgs, expectedJpgs.slice().sort());
+    assert.ok(fs.existsSync(path.join(assetDir, 'app-icon.png')), 'Missing app-icon.png');
+    assert.ok(fs.existsSync(path.join(assetDir, 'owner-recording.ogg')), 'Missing owner-recording.ogg');
+    assert.ok(fs.existsSync(path.join(assetDir, 'owner-recording.wav')), 'Missing owner-recording.wav');
   });
 
   console.log(`\nAll ${passed} verification checks PASSED.`);

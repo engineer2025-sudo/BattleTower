@@ -40,7 +40,7 @@ export const CITY_LANDMARKS: CityLandmarkGuide[] = [
     bestTimeOfDay: 'golden',
     recommendedFilter: 'golden',
     summary:
-      'Rising above Aurelia Boulevard, the ten-floor Battle Tower hosts rotating Dimensional combat arenas culminating in Gentleman Fabian’s Penthouse Suite.',
+      'Rising above Pokédollaria Boulevard, the ten-floor Battle Tower hosts rotating Dimensional combat arenas culminating in Gentleman Fabian’s Penthouse Suite.',
     insiderTip:
       'Floors cycle through 5 Battle Dimensions in pairs: Sky-Deck, Ancient Sanctuary, Abyssal Mirror, Crimson Rift, and Solar Sanctum.',
   },
@@ -50,12 +50,12 @@ export const CITY_LANDMARKS: CityLandmarkGuide[] = [
     district: 'West Couture Promenade',
     coords: [-25, -10],
     architectureStyle: 'Parisian Travertine Marble Salon w/ Planar Dressing Mirror',
-    residentNpcId: 'camille',
+    residentNpcId: 'radiance',
     hasWalkInInterior: true,
     bestTimeOfDay: 'golden',
     recommendedFilter: 'none',
     summary:
-      'Curated by Madame Camille, La Boutique showcases 27 luxury wardrobe pieces including 5 wearable short-sleeve 3D T-Shirts and a full-height live mirror.',
+      'Curated by Radiance, La Boutique showcases 27 luxury wardrobe pieces including 5 wearable short-sleeve 3D T-Shirts and a full-height live mirror.',
     insiderTip:
       'Equipping high-tier couture boosts your style score and impresses Gentleman Fabian for a bonus quest reward.',
   },
@@ -65,12 +65,12 @@ export const CITY_LANDMARKS: CityLandmarkGuide[] = [
     district: 'East Velvet Mile',
     coords: [25, -10],
     architectureStyle: 'Mid-Century Neon Marquee & Crimson Velvet Rotunda',
-    residentNpcId: 'viktor',
+    residentNpcId: 'fabian',
     hasWalkInInterior: true,
     bestTimeOfDay: 'midnight',
     recommendedFilter: 'neon',
     summary:
-      'Run by Viktor Vance, El Dorado pairs chasing gold marquee bulbs with playable Slots, Blackjack, and European Roulette tables inside.',
+      'Run by Gentleman Fabian, El Dorado pairs chasing gold marquee bulbs with playable Slots, Blackjack, and European Roulette tables inside.',
     insiderTip:
       'Raising your Secret Stat Luck via Aura Tonics and trophies adds extra bragging rights on high-roller nights.',
   },
@@ -80,34 +80,34 @@ export const CITY_LANDMARKS: CityLandmarkGuide[] = [
     district: 'Northwest Botanical Court',
     coords: [-25, -35],
     architectureStyle: 'Emerald Glass Pavilion & Brass Apothecary',
-    residentNpcId: 'maris',
+    residentNpcId: 'lord_context',
     hasWalkInInterior: true,
     bestTimeOfDay: 'noon',
     recommendedFilter: 'vivid',
     summary:
-      'Dr. Maris provides free full-squad healing alongside Aurel Orbs, Sovereign Orbs, Aura Tonics, Evolution Stones, and all 5 Class-Switch Items.',
+      'Lord Context (L) provides free full-squad healing alongside Pokédollar Orbs, Sovereign Orbs, Aura Tonics, Evolution Stones, and all 5 Class-Switch Items.',
     insiderTip:
       'Remember the exact canonical class switch items: Scythe, 5× Ancient Shards, Scroll, Glowing Diamond, and Infused Dark Arrow (Ace requires NONE).',
   },
   {
     id: 'central-fountain',
-    name: 'Aurelia Fountain Plaza',
+    name: 'Pokédollaria Fountain Plaza',
     district: 'Midtown Heart',
     coords: [0, 12],
     architectureStyle: 'Octagonal Travertine Deck w/ Luminous Jet Basin',
-    residentNpcId: 'elena',
+    residentNpcId: 'senior',
     hasWalkInInterior: false,
     bestTimeOfDay: 'sunset',
     recommendedFilter: 'golden',
     summary:
-      'The symmetrical centerpiece linking the Marina Boardwalk to the Battle Tower, ringed with brass curbs, Art-Deco crosswalks, and Elena Sol’s terrace.',
+      'The symmetrical centerpiece linking the Marina Boardwalk to the Battle Tower, ringed with brass curbs, Art-Deco crosswalks, and Senior (L)’s terrace.',
     insiderTip:
       'Use [Q] and [C] or mouse drag in Photo Mode [P] to frame the Battle Tower spire reflected in the rain-slick boulevard puddles.',
   },
   {
     id: 'carr-strip',
     name: 'Carr’s V12 Speed Strip',
-    district: 'Aurelia Crosstown Strip',
+    district: 'Pokédollaria Crosstown Strip',
     coords: [12, 22],
     architectureStyle: 'Rain-Slick Asphalt Dragway & Neon Checkpoints',
     residentNpcId: 'carr',
@@ -125,12 +125,12 @@ export const CITY_LANDMARKS: CityLandmarkGuide[] = [
     district: 'Coastal Promenade',
     coords: [0, 48],
     architectureStyle: 'Gilded Balustrade Seawall w/ Luxury Yacht Horizon',
-    residentNpcId: 'djsol',
+    residentNpcId: 'anika',
     hasWalkInInterior: false,
     bestTimeOfDay: 'golden',
     recommendedFilter: 'golden',
     summary:
-      'DJ Sol’s oceanside stage overlooking cruising superyachts, coastal gull flocks, animated surf foam, and buoyant neon beach balls powered by Motion3D physics.',
+      'Anika’s oceanside stage overlooking cruising superyachts, coastal gull flocks, animated surf foam, and buoyant neon beach balls powered by Motion3D physics.',
     insiderTip:
       'Switch Aurum FM stations right on your AurumOS Phone [Tab] while cruising the boardwalk at midnight.',
   },

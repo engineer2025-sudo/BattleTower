@@ -260,22 +260,50 @@ export function buildCityOfGold(scene: THREE.Scene, renderer: THREE.WebGLRendere
         col += uSunColor * pow(sunAmt, 9.0) * 0.22;
         col += uSunColor * pow(sunAmt, 220.0) * 0.72;
 
-        // Animated painted sunset clouds
-        if (dir.y > 0.03) {
-          vec2 uv = dir.xz / (dir.y + 0.22) * 1.45;
-          uv.x += uTime * 0.012;
-          float c = fbm(uv);
-          float cloudMask = smoothstep(0.48, 0.78, c) * smoothstep(0.03, 0.22, dir.y) * smoothstep(0.85, 0.2, dir.y);
-          vec3 litCloud = mix(uCloudTint, uSunColor * 0.85, pow(sunAmt, 3.0) * 0.55);
-          col = mix(col, litCloud, cloudMask * 0.42);
+        // Dual-layer GTA 6 coastal clouds: puffy lower backlit cumulus + wispy high cirrus
+        if (dir.y > 0.015) {
+          float horizonFade = smoothstep(0.015, 0.20, dir.y) * smoothstep(0.92, 0.16, dir.y);
+
+          // Lower cumulus layer with warm sun-facing silver-gold rim lighting
+          vec2 uv1 = dir.xz / (dir.y + 0.24) * 1.38 + vec2(uTime * 0.009, -uTime * 0.004);
+          float c1 = fbm(uv1);
+          float c1Sun = fbm(uv1 + normalize(uSunDir.xz + vec2(0.001)) * 0.14);
+          float edgeRim = clamp((c1 - c1Sun) * 2.6 + 0.35, 0.0, 1.0);
+          float mask1 = smoothstep(0.46, 0.76, c1) * horizonFade;
+          vec3 cloudShadow = mix(uMidColor * 0.58, uCloudTint * 0.72, 0.55);
+          vec3 cloudBright = mix(uCloudTint, uSunColor * 0.96, pow(sunAmt, 2.2) * 0.68 + edgeRim * 0.32);
+          vec3 litCumulus = mix(cloudShadow, cloudBright, smoothstep(0.42, 0.78, c1) * 0.65 + edgeRim * 0.35);
+          col = mix(col, litCumulus, mask1 * 0.56);
+
+          // High-altitude wispy cirrus streaks
+          vec2 uv2 = dir.xz / (dir.y + 0.14) * vec2(2.8, 1.15) + vec2(uTime * 0.016, uTime * 0.003);
+          float c2 = fbm(uv2);
+          float mask2 = smoothstep(0.56, 0.84, c2) * smoothstep(0.08, 0.35, dir.y) * smoothstep(0.95, 0.3, dir.y);
+          vec3 litCirrus = mix(uCloudTint * 1.05, uSunColor, 0.38 + pow(sunAmt, 4.0) * 0.4);
+          col = mix(col, litCirrus, mask2 * 0.28);
+
+          // Subtle twinkling twilight/midnight stars when zenith is dark
+          float darkness = clamp(1.0 - dot(uTopColor, vec3(1.9)), 0.0, 1.0);
+          if (darkness > 0.12 && dir.y > 0.12) {
+            vec2 starUv = floor(dir.xz / (dir.y + 0.08) * 95.0);
+            float sh = hash(starUv);
+            if (sh > 0.9965) {
+              float twinkle = 0.65 + 0.35 * sin(uTime * 2.8 + sh * 200.0);
+              col += vec3(0.95, 0.92, 1.0) * darkness * twinkle * smoothstep(0.12, 0.45, dir.y) * (1.0 - mask1) * 0.62;
+            }
+          }
         }
+
+        // Subtle atmospheric horizon scattering veil for cinematic depth
+        float haze = exp(-abs(dir.y) * 9.5);
+        col = mix(col, mix(uHorizonColor, uSunColor * 0.85, pow(sunAmt, 3.0) * 0.45), haze * 0.24);
 
         // Subtle lower bounce below horizon
         if (dir.y < 0.0) {
           col = mix(uHorizonColor * 0.42, uTopColor * 0.3, clamp(-dir.y * 4.0, 0.0, 1.0));
         }
 
-        col = min(col, vec3(1.18));
+        col = min(col, vec3(1.16));
         gl_FragColor = vec4(col, 1.0);
       }
     `,
@@ -309,19 +337,46 @@ export function buildCityOfGold(scene: THREE.Scene, renderer: THREE.WebGLRendere
       uniform vec3 uSunDir;
       varying vec3 vWorldPos;
       void main() {
-        vec2 p = vWorldPos.xz * 0.085;
-        float w1 = sin(p.x * 2.2 + uTime * 1.1) * cos(p.y * 1.9 - uTime * 0.8);
-        float w2 = sin(p.x * 5.4 - uTime * 1.7 + p.y * 3.1) * 0.4;
-        float wave = w1 + w2;
-        vec3 n = normalize(vec3(wave * 0.14, 1.0, (w1 - w2) * 0.14));
+        vec2 p = vWorldPos.xz * 0.082;
+        // 4-octave coastal swell + fine wind-ripple micro-normals (GTA 6 Leonida water vibe)
+        float w1 = sin(p.x * 1.9 + uTime * 0.95 + p.y * 0.6) * cos(p.y * 1.6 - uTime * 0.72);
+        float w2 = sin(p.x * 4.8 - uTime * 1.65 + p.y * 2.9) * 0.42;
+        float w3 = cos(p.x * 11.2 + uTime * 2.35 - p.y * 8.4) * 0.16;
+        float w4 = sin(p.x * 23.0 - uTime * 3.1 + p.y * 17.5) * 0.07;
+        float nx = (w1 * 0.55 + w2 * 0.7 + w3 + w4) * 0.16;
+        float nz = ((w1 - w2) * 0.55 - w3 * 0.85 + w4) * 0.16;
+        vec3 n = normalize(vec3(nx, 1.0, nz));
+
         vec3 viewDir = normalize(cameraPosition - vWorldPos);
-        float fresnel = pow(1.0 - max(dot(viewDir, n), 0.0), 3.0);
-        vec3 col = mix(uDeepColor, uShallowColor, clamp(fresnel * 1.2 + 0.15, 0.0, 1.0));
-        // Golden sun shimmer trail (deep controlled reflections)
-        vec3 refl = reflect(-normalize(uSunDir), n);
-        float spec = pow(max(dot(refl, viewDir), 0.0), 64.0);
-        float warmRefl = pow(max(dot(reflect(normalize(vec3(-0.3, -0.25, -1.0)), n), viewDir), 0.0), 18.0);
-        col += uSunColor * (spec * 0.65 + warmRefl * 0.16 + fresnel * 0.12);
+        float ndv = max(dot(viewDir, n), 0.0);
+        float fresnel = pow(1.0 - ndv, 3.4);
+
+        // Coastal turquoise shallow absorption near city island perimeter (~86m radius)
+        float shoreDist = max(abs(vWorldPos.x), abs(vWorldPos.z)) - 76.0;
+        float shallowMask = 1.0 - smoothstep(0.0, 48.0, shoreDist);
+        vec3 turquoise = vec3(0.11, 0.44, 0.52);
+        vec3 baseWater = mix(uDeepColor, mix(uShallowColor, turquoise, 0.42), clamp(shallowMask * 0.72 + fresnel * 0.65, 0.0, 1.0));
+
+        // Subtle warm-magenta sunset sky reflection + crisp sparkling sun-path glints
+        vec3 sunDirN = normalize(uSunDir);
+        vec3 refl = reflect(-sunDirN, n);
+        float glintTight = pow(max(dot(refl, viewDir), 0.0), 140.0);
+        float glintBroad = pow(max(dot(refl, viewDir), 0.0), 22.0);
+        float skyBounce = pow(max(dot(reflect(normalize(vec3(-0.25, -0.32, -1.0)), n), viewDir), 0.0), 10.0);
+        vec3 col = baseWater + uSunColor * (glintTight * 0.92 + glintBroad * 0.24) + vec3(0.45, 0.24, 0.36) * skyBounce * 0.14 + uShallowColor * fresnel * 0.18;
+
+        // Animated shoreline surf foam ripples
+        if (shoreDist > -4.0 && shoreDist < 10.0) {
+          float surf = sin(shoreDist * 2.6 - uTime * 2.2 + w1 * 1.8);
+          float foam = smoothstep(0.66, 0.92, surf) * (1.0 - smoothstep(0.0, 10.0, max(0.0, shoreDist)));
+          col = mix(col, vec3(0.88, 0.91, 0.93), foam * 0.45);
+        }
+
+        // Distance atmospheric fog blend toward sunset horizon
+        float camDist = length(cameraPosition.xz - vWorldPos.xz);
+        float fogAmt = smoothstep(140.0, 420.0, camDist);
+        col = mix(col, mix(uDeepColor * 1.15, uSunColor * 0.45, 0.42), fogAmt * 0.62);
+
         gl_FragColor = vec4(min(col, vec3(1.1)), 1.0);
       }
     `,
@@ -1112,15 +1167,15 @@ export function buildCityOfGold(scene: THREE.Scene, renderer: THREE.WebGLRendere
     }
   });
 
-  // === 12. HOLOGRAPHIC BILLBOARDS SHOWCASING ALL 6 REAL GENERATED VICE ARTWORKS ===
+  // === 12. HOLOGRAPHIC BILLBOARDS SHOWCASING OFFICIAL CHARACTER KEY ART ===
   const loader = new THREE.TextureLoader();
   const billboardDefs: { x: number; y: number; z: number; ry: number; img: string; border: THREE.Material }[] = [
-    { x: -30.5, y: 17, z: 23, ry: Math.PI / 2, img: '/assets/vice-solflare.jpg', border: glowGoldMat },
-    { x: 31.2, y: 17, z: 25, ry: -Math.PI / 2, img: '/assets/vice-voltgeist.jpg', border: glowCyanMat },
-    { x: 28.4, y: 16.5, z: -35, ry: -Math.PI / 2, img: '/assets/vice-mirelux.jpg', border: glowCyanMat },
-    { x: -27.4, y: 15, z: -35, ry: Math.PI / 2, img: '/assets/vice-verdantix.jpg', border: glowGoldMat },
-    { x: -41, y: 26, z: 12.2, ry: Math.PI, img: '/assets/vice-umbravex.jpg', border: glowMagentaMat },
-    { x: 42, y: 23.5, z: 14.4, ry: Math.PI, img: '/assets/vice-ferrumax.jpg', border: glowGoldMat },
+    { x: -30.5, y: 17, z: 23, ry: Math.PI / 2, img: '/assets/portrait-radiance.jpg', border: glowGoldMat },
+    { x: 31.2, y: 17, z: 25, ry: -Math.PI / 2, img: '/assets/portrait-carr.jpg', border: glowCyanMat },
+    { x: 28.4, y: 16.5, z: -35, ry: -Math.PI / 2, img: '/assets/portrait-fabian.jpg', border: glowCyanMat },
+    { x: -27.4, y: 15, z: -35, ry: Math.PI / 2, img: '/assets/portrait-lord-context.jpg', border: glowGoldMat },
+    { x: -41, y: 26, z: 12.2, ry: Math.PI, img: '/assets/portrait-anika.jpg', border: glowMagentaMat },
+    { x: 42, y: 23.5, z: 14.4, ry: Math.PI, img: '/assets/portrait-the-owner.jpg', border: glowGoldMat },
   ];
   billboardDefs.forEach((bb) => {
     const tex = loader.load(bb.img);
@@ -1164,7 +1219,7 @@ export function buildCityOfGold(scene: THREE.Scene, renderer: THREE.WebGLRendere
     root.add(b);
   });
 
-  // === 14. DJ SOL'S SUNSET DECK & PULSING EQUALIZER PILLARS ===
+  // === 14. ANIKA'S SUNSET BOARDWALK DECK & PULSING EQUALIZER PILLARS ===
   const djGroup = new THREE.Group();
   djGroup.position.set(-9.5, 0.14, 10.6);
   djGroup.rotation.y = 0.7;
@@ -1245,13 +1300,61 @@ export function buildCityOfGold(scene: THREE.Scene, renderer: THREE.WebGLRendere
     return car;
   });
 
-  // === 17. ICONIC NPCs (Carr, Gentleman Fabian, Madame Camille, Viktor, Elena, DJ Sol, Dr. Maris) ===
+  // === 17. ICONIC USER-GIVEN NPCs (Carr, Gentleman Fabian, Radiance, Lord Context (L), Senior (L), Anika, THE OWNER) ===
   const npcAnimHandles: { torso: THREE.Object3D; halo?: THREE.Object3D; phase: number }[] = [];
   NPC_LIST.forEach((npc, idx) => {
     const handle = buildCharacterModel(npc.outfit);
     handle.group.position.set(npc.position[0], npc.position[1] + 0.12, npc.position[2]);
     handle.group.rotation.y = npc.rotationY;
     npcAnimHandles.push({ torso: handle.torsoGroup, halo: handle.halo, phase: idx * 1.1 });
+
+    // Epic golden volumetric pillar spotlight & floating ember shards around THE OWNER
+    if (npc.id === 'the_owner') {
+      const beam = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.65, 1.45, 22, 20, 1, true),
+        new THREE.MeshBasicMaterial({
+          color: '#ffd86b',
+          transparent: true,
+          opacity: 0.14,
+          side: THREE.DoubleSide,
+          depthWrite: false,
+          blending: THREE.AdditiveBlending,
+        })
+      );
+      beam.position.y = 11;
+      handle.group.add(beam);
+
+      const outerRune = new THREE.Mesh(
+        new THREE.RingGeometry(1.15, 1.32, 36),
+        new THREE.MeshBasicMaterial({
+          color: '#ffe588',
+          side: THREE.DoubleSide,
+          transparent: true,
+          opacity: 0.72,
+        })
+      );
+      outerRune.rotation.x = -Math.PI / 2;
+      outerRune.position.y = 0.06;
+      handle.group.add(outerRune);
+      pulseRings.push(outerRune);
+    }
+
+    // Floating alert ring for Anika
+    if (npc.id === 'anika') {
+      const alertRing = new THREE.Mesh(
+        new THREE.RingGeometry(0.95, 1.08, 28),
+        new THREE.MeshBasicMaterial({
+          color: '#ec4899',
+          side: THREE.DoubleSide,
+          transparent: true,
+          opacity: 0.55,
+        })
+      );
+      alertRing.rotation.x = -Math.PI / 2;
+      alertRing.position.y = 0.05;
+      handle.group.add(alertRing);
+      pulseRings.push(alertRing);
+    }
 
     // Subtle floating nameplate above NPC
     const badge = makeNameSprite(npc.name, npc.role.split('·')[0].trim(), npc.accentColor);

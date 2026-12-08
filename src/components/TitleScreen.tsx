@@ -158,19 +158,21 @@ export function TitleScreen({ existingSave, onNewGame, onContinue }: Props) {
                   {existingSave.username} · {savedSpecies.name} Lv.{savedVice.level}
                 </p>
                 <p className="text-xs text-white/65 font-mono-num">
-                  ₵{existingSave.aurels.toLocaleString()} · Floor {existingSave.highestTowerFloor}/10
+                  ₽{existingSave.aurels.toLocaleString()} · Floor {existingSave.highestTowerFloor}/10
                 </p>
               </div>
             </div>
           )}
 
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center justify-center gap-2">
             {[
+              { name: 'THE OWNER', src: '/assets/portrait-the-owner.jpg' },
               { name: 'Carr', src: '/assets/portrait-carr.jpg' },
               { name: 'Fabian', src: '/assets/portrait-fabian.jpg' },
-              { name: 'Camille', src: '/assets/portrait-camille.jpg' },
-              { name: 'Viktor', src: '/assets/portrait-viktor.jpg' },
-              { name: 'Elena', src: '/assets/portrait-elena.jpg' },
+              { name: 'Radiance', src: '/assets/portrait-radiance.jpg' },
+              { name: 'Context (L)', src: '/assets/portrait-lord-context.jpg' },
+              { name: 'Senior (L)', src: '/assets/portrait-senior.jpg' },
+              { name: 'Anika', src: '/assets/portrait-anika.jpg' },
             ].map((c) => (
               <div
                 key={c.name}

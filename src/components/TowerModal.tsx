@@ -155,7 +155,7 @@ export function TowerModal({ save, onClose, onChallengeFloor }: Props) {
 
                 <div className="flex items-center justify-between sm:justify-end gap-3 shrink-0">
                   <div className="text-left sm:text-right font-mono-num text-xs">
-                    <p className="text-gold-200 font-bold">+₵{fl.rewardAurels.toLocaleString()}</p>
+                    <p className="text-gold-200 font-bold">+₽{fl.rewardAurels.toLocaleString()}</p>
                     <p className="text-[10px] text-white/50">+{fl.rewardXp} XP</p>
                   </div>
 

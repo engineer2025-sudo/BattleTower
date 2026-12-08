@@ -6,7 +6,7 @@
     "District": "Battle Tower Plaza",
     "WorldX_cm": -2100,
     "WorldY_cm": -4800,
-    "RewardAurels": 260,
+    "RewardAurels": 650000,
     "BonusItemId": "ancient-shard"
   },
   {
@@ -26,7 +26,7 @@
     "District": "Aurum Quarter",
     "WorldX_cm": -5600,
     "WorldY_cm": -4000,
-    "RewardAurels": 300,
+    "RewardAurels": 750000,
     "BonusItemId": "aurel-orb"
   },
   {
@@ -36,7 +36,7 @@
     "District": "Caffè Aurelia Terrace",
     "WorldX_cm": 5600,
     "WorldY_cm": -3600,
-    "RewardAurels": 300,
+    "RewardAurels": 750000,
     "BonusItemId": "ancient-shard"
   },
   {
@@ -56,7 +56,7 @@
     "District": "El Dorado Plaza",
     "WorldX_cm": 5700,
     "WorldY_cm": -800,
-    "RewardAurels": 320,
+    "RewardAurels": 800000,
     "BonusItemId": "gold-elixir"
   },
   {
@@ -66,7 +66,7 @@
     "District": "La Boutique Row",
     "WorldX_cm": -4200,
     "WorldY_cm": 700,
-    "RewardAurels": 240,
+    "RewardAurels": 600000,
     "BonusItemId": "aurel-orb"
   },
   {
@@ -86,7 +86,7 @@
     "District": "Sunset Marina",
     "WorldX_cm": -5800,
     "WorldY_cm": 2400,
-    "RewardAurels": 280,
+    "RewardAurels": 700000,
     "BonusItemId": "solar-shard"
   },
   {
@@ -96,7 +96,7 @@
     "District": "Sunset Marina",
     "WorldX_cm": 5800,
     "WorldY_cm": 2600,
-    "RewardAurels": 280,
+    "RewardAurels": 700000,
     "BonusItemId": "aurel-orb"
   },
   {
@@ -116,7 +116,7 @@
     "District": "Sunset Marina",
     "WorldX_cm": 2600,
     "WorldY_cm": 4600,
-    "RewardAurels": 350,
+    "RewardAurels": 875000,
     "BonusItemId": "sovereign-orb"
   }
 ]

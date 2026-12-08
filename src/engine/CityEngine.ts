@@ -15,7 +15,8 @@ import { Motion3DWorld } from './motion3d';
 import { animateCharacterWalk, buildCharacterModel, buildWeaponMesh, type CharacterHandle } from './characterModels';
 import { animateVice, buildViceModel, type AnimatedViceHandle } from './viceModels';
 import { BUILDING_COLLIDERS, WORLD_BOUNDS } from '../data/world';
-import { NPC_LIST } from '../data/npcs';
+import { NPC_LIST, NPCS } from '../data/npcs';
+import { ANIKA_CHASE_LINES } from '../data/anikaSeries';
 import { CARR_RACE_START, RACE_CHECKPOINTS, evaluateRaceMedal } from '../data/raceCircuit';
 import { WILD_RIFTS, type CollectibleStash } from '../data/openWorldExtras';
 import { soundEngine } from '../audio/soundEngine';
@@ -51,6 +52,10 @@ export interface CityEngineCallbacks {
   onStashCollected?: (stash: CollectibleStash) => void;
   onStuntJump?: (ev: StuntJumpEvent) => void;
   onDriftRecord?: (seconds: number) => void;
+  onAnikaChaseStart?: (line: string) => void;
+  onAnikaTagged?: () => void;
+  onAnikaEscaped?: () => void;
+  onOwnerVanished?: () => void;
 }
 
 const CinematicLensShader = {
@@ -205,7 +210,19 @@ export class CityEngine {
   private playerHandle: CharacterHandle | null = null;
   private companionGroup = new THREE.Group();
   private companionHandle: AnimatedViceHandle | null = null;
-  private currentCompanionId: ViceId = 'solflare';
+  private currentCompanionId: ViceId = 'taybel';
+  // v5.0 Anika Live Chase AI, Anika Virus fake-death flop & THE OWNER vanish vortex
+  private anikaChasing = false;
+  private anikaCooldown = 14; // brief grace window on initial spawn so player greets THE OWNER first
+  private anikaLineIndex = 0;
+  private anikaLineTimer = 0;
+  private anikaCurrentLine = 'AKSHAJ!!';
+  private anikaPos = new THREE.Vector3(NPCS.anika.position[0], 0.12, NPCS.anika.position[2]);
+  private playerFakeDead = false;
+  private ownerPresent = true;
+  private ownerVanishing = false;
+  private ownerVanishProgress = 0;
+  private ownerSparks: THREE.Points | null = null;
   private currentCompanionStage: EvolutionStage = 1;
 
   private playerPos = new THREE.Vector3(0, 0.08, 22);
@@ -490,6 +507,228 @@ export class CityEngine {
 
   public syncCollectedStashes(ids: string[]) {
     this.livingCity.syncCollectedStashes(ids);
+  }
+
+  /** Starts Anika's chaotic "AKSHAJ!!" sprint chase across the City of Gold. */
+  public startAnikaChase(teleportNear = false) {
+    const grp = this.city.npcGroups.get('anika');
+    if (!grp) return;
+    if (teleportNear) {
+      const aheadX = this.playerPos.x + Math.sin(this.playerYaw) * 14;
+      const aheadZ = this.playerPos.z + Math.cos(this.playerYaw) * 14;
+      const [rx, rz] = resolveCollisions(aheadX, aheadZ, 0.7);
+      this.anikaPos.set(rx, 0.12, rz);
+      grp.position.copy(this.anikaPos);
+    }
+    this.anikaChasing = true;
+    this.anikaCooldown = 0;
+    this.anikaLineIndex = 0;
+    this.anikaLineTimer = 2.6;
+    this.anikaCurrentLine = ANIKA_CHASE_LINES[0];
+    soundEngine.playAnikaScream(true);
+    this.callbacks.onAnikaChaseStart?.(this.anikaCurrentLine);
+  }
+
+  public stopAnikaChase(returnHome = true) {
+    this.anikaChasing = false;
+    this.anikaCooldown = 18;
+    const grp = this.city.npcGroups.get('anika');
+    if (returnHome && grp) {
+      this.anikaPos.set(NPCS.anika.position[0], 0.12, NPCS.anika.position[2]);
+      grp.position.copy(this.anikaPos);
+      grp.rotation.y = NPCS.anika.rotationY;
+    }
+  }
+
+  /** Comedic ragdoll flop during each Anika Virus fake-death cycle. */
+  public setPlayerFakeDead(dead: boolean) {
+    this.playerFakeDead = dead;
+    if (!dead && this.playerHandle) {
+      this.playerHandle.group.rotation.x = 0;
+      this.playerHandle.group.rotation.z = 0;
+      this.playerHandle.group.position.y = 0;
+    }
+  }
+
+  /** Re-summons THE OWNER in the plaza (or in front of player) with a golden chord. */
+  public summonOwner(nearPlayer = false) {
+    const grp = this.city.npcGroups.get('the_owner');
+    if (!grp) return;
+    this.ownerPresent = true;
+    this.ownerVanishing = false;
+    this.ownerVanishProgress = 0;
+    grp.visible = true;
+    grp.scale.setScalar(1);
+    if (nearPlayer && this.mode === 'explore') {
+      const fx = this.playerPos.x + Math.sin(this.playerYaw) * 5.2;
+      const fz = this.playerPos.z + Math.cos(this.playerYaw) * 5.2;
+      const [rx, rz] = resolveCollisions(fx, fz, 0.7);
+      grp.position.set(rx, 0.25, rz);
+      grp.lookAt(this.playerPos.x, 0.25, this.playerPos.z);
+    } else {
+      grp.position.set(NPCS.the_owner.position[0], 0.25, NPCS.the_owner.position[2]);
+      grp.rotation.y = NPCS.the_owner.rotationY;
+    }
+    const inter = this.staticInteractions.find((i) => i.id === 'npc-the_owner');
+    if (inter) inter.position = [grp.position.x, 0, grp.position.z];
+    soundEngine.playOwnerAppear();
+  }
+
+  /** Dissolves THE OWNER into a rising vortex of 24K golden sparks and hides him! */
+  public vanishOwner() {
+    const grp = this.city.npcGroups.get('the_owner');
+    if (!grp || !this.ownerPresent) return;
+    this.ownerVanishing = true;
+    this.ownerVanishProgress = 0;
+    soundEngine.playOwnerVanish();
+
+    // Spawn 110 rising golden spark embers at THE OWNER's world position
+    if (this.ownerSparks) {
+      this.city.root.remove(this.ownerSparks);
+      this.ownerSparks.geometry.dispose();
+      (this.ownerSparks.material as THREE.Material).dispose();
+      this.ownerSparks = null;
+    }
+    const count = 110;
+    const pos = new Float32Array(count * 3);
+    for (let i = 0; i < count; i++) {
+      const a = Math.random() * Math.PI * 2;
+      const r = 0.2 + Math.random() * 1.1;
+      pos[i * 3] = grp.position.x + Math.cos(a) * r;
+      pos[i * 3 + 1] = grp.position.y + Math.random() * 2.4;
+      pos[i * 3 + 2] = grp.position.z + Math.sin(a) * r;
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    const mat = new THREE.PointsMaterial({
+      color: '#ffe588',
+      size: 0.22,
+      transparent: true,
+      opacity: 0.95,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+    });
+    this.ownerSparks = new THREE.Points(geo, mat);
+    this.city.root.add(this.ownerSparks);
+  }
+
+  public isOwnerPresent(): boolean {
+    return this.ownerPresent && !this.ownerVanishing;
+  }
+
+  private updateAnikaAndOwner(dt: number) {
+    // 1. THE OWNER levitation & spark-vortex vanish animation
+    const ownerGrp = this.city.npcGroups.get('the_owner');
+    if (ownerGrp && this.ownerPresent) {
+      if (this.ownerVanishing) {
+        this.ownerVanishProgress += dt * 0.72;
+        const p = Math.min(1, this.ownerVanishProgress);
+        ownerGrp.position.y += dt * 3.4;
+        ownerGrp.rotation.y += dt * 9.5;
+        const sc = Math.max(0.01, 1 - p * p);
+        ownerGrp.scale.set(sc, sc * (1 + p * 0.9), sc);
+        if (this.ownerSparks) {
+          const arr = this.ownerSparks.geometry.attributes.position.array as Float32Array;
+          for (let i = 0; i < arr.length; i += 3) {
+            arr[i + 1] += dt * (2.2 + (i % 5) * 0.45);
+          }
+          this.ownerSparks.geometry.attributes.position.needsUpdate = true;
+          (this.ownerSparks.material as THREE.PointsMaterial).opacity = Math.max(0, 1 - p);
+        }
+        if (p >= 1) {
+          ownerGrp.visible = false;
+          this.ownerPresent = false;
+          this.ownerVanishing = false;
+          if (this.ownerSparks) {
+            this.city.root.remove(this.ownerSparks);
+            this.ownerSparks.geometry.dispose();
+            (this.ownerSparks.material as THREE.Material).dispose();
+            this.ownerSparks = null;
+          }
+          this.callbacks.onOwnerVanished?.();
+        }
+      } else {
+        ownerGrp.position.y = 0.26 + Math.sin(this.elapsed * 2.2) * 0.14;
+      }
+    }
+
+    // 2. Comedic player ragdoll flop during Anika Virus fake-death
+    if (this.playerFakeDead && this.playerHandle && this.drivingCarIdx === null) {
+      this.playerHandle.group.rotation.x = THREE.MathUtils.lerp(
+        this.playerHandle.group.rotation.x,
+        Math.PI * 0.48,
+        Math.min(1, dt * 14)
+      );
+      this.playerHandle.group.rotation.z = Math.sin(this.elapsed * 22) * 0.14;
+      this.playerHandle.group.position.y = 0.22;
+    }
+
+    // 3. Anika live proximity trigger & sprinting chase AI
+    const anikaGrp = this.city.npcGroups.get('anika');
+    if (!anikaGrp || this.mode !== 'explore' || this.raceState !== 'idle') {
+      if (this.anikaChasing && this.mode === 'interior') {
+        this.stopAnikaChase(true);
+        this.callbacks.onAnikaEscaped?.();
+      }
+      return;
+    }
+
+    if (this.anikaCooldown > 0) this.anikaCooldown = Math.max(0, this.anikaCooldown - dt);
+
+    const dx = this.playerPos.x - this.anikaPos.x;
+    const dz = this.playerPos.z - this.anikaPos.z;
+    const dist = Math.hypot(dx, dz);
+
+    // Sync Anika's [E] interaction coords with her live position
+    const aInter = this.staticInteractions.find((i) => i.id === 'npc-anika');
+    if (aInter) aInter.position = [this.anikaPos.x, 0, this.anikaPos.z];
+
+    if (!this.anikaChasing) {
+      // Auto-trigger "AKSHAJ!!" when walking right by Anika while input isn't blocked!
+      if (!this.inputBlocked && this.anikaCooldown <= 0 && dist < 8.0 && this.drivingCarIdx === null) {
+        this.startAnikaChase(false);
+      }
+      return;
+    }
+
+    if (this.inputBlocked) return;
+
+    // Rotate comedic chase shout lines
+    this.anikaLineTimer -= dt;
+    if (this.anikaLineTimer <= 0) {
+      this.anikaLineTimer = 2.7;
+      this.anikaLineIndex = (this.anikaLineIndex + 1) % ANIKA_CHASE_LINES.length;
+      this.anikaCurrentLine = ANIKA_CHASE_LINES[this.anikaLineIndex];
+      if (this.anikaLineIndex % 2 === 0) soundEngine.playAnikaScream(false);
+    }
+
+    // Escaped! (Outran Anika past 52 meters — easiest in Carr's supercar w/ Nitro!)
+    if (dist > 52) {
+      this.stopAnikaChase(true);
+      this.callbacks.onAnikaEscaped?.();
+      return;
+    }
+
+    // Sprint aggressively toward player (with energetic bounce!)
+    const chaseSpeed = this.drivingCarIdx !== null ? 13.5 : 8.9;
+    const nx = this.anikaPos.x + (dx / Math.max(0.01, dist)) * chaseSpeed * dt;
+    const nz = this.anikaPos.z + (dz / Math.max(0.01, dist)) * chaseSpeed * dt;
+    const [rx, rz] = resolveCollisions(nx, nz, 0.55);
+    this.anikaPos.set(rx, 0.12 + Math.abs(Math.sin(this.elapsed * 16)) * 0.26, rz);
+    anikaGrp.position.copy(this.anikaPos);
+    anikaGrp.rotation.y = Math.atan2(dx, dz);
+
+    // Caught / Tagged! Infect with the Anika Virus!
+    const tagDist = this.drivingCarIdx !== null ? 2.5 : 1.85;
+    if (dist < tagDist) {
+      this.anikaChasing = false;
+      this.anikaCooldown = 22;
+      // Gently nudge Anika back slightly so she doesn't clip inside the player
+      this.anikaPos.x -= (dx / Math.max(0.01, dist)) * 2.4;
+      this.anikaPos.z -= (dz / Math.max(0.01, dist)) * 2.4;
+      anikaGrp.position.set(this.anikaPos.x, 0.12, this.anikaPos.z);
+      this.callbacks.onAnikaTagged?.();
+    }
   }
 
   public setGarageConfig(garage: GarageConfig) {
@@ -1050,6 +1289,7 @@ export class CityEngine {
           : this.playerPos;
       this.city.update(this.elapsed, dt, focusPos);
       this.atmosphere.update(this.elapsed, dt);
+      this.updateAnikaAndOwner(dt);
       if (this.mode === 'title') {
         this.livingCity.update(this.elapsed, dt, 999, 999, false, 0);
         this.updateTitleCamera();
@@ -1613,6 +1853,7 @@ export class CityEngine {
       let best: WorldInteraction | null = null;
       let bestDist = Infinity;
       for (const inter of this.staticInteractions) {
+        if (inter.id === 'npc-the_owner' && (!this.ownerPresent || this.ownerVanishing)) continue;
         const d = Math.hypot(inter.position[0] - this.playerPos.x, inter.position[2] - this.playerPos.z);
         if (d <= inter.radius && d < bestDist) {
           bestDist = d;
@@ -1736,6 +1977,16 @@ export class CityEngine {
         nearbyInteraction: this.activeInteraction,
         race: raceTelemetry,
         motion3d: this.motion3d.getStats(),
+        anikaChase: this.anikaChasing
+          ? {
+              active: true,
+              distance: Math.round(
+                Math.hypot(this.playerPos.x - this.anikaPos.x, this.playerPos.z - this.anikaPos.z)
+              ),
+              line: this.anikaCurrentLine,
+            }
+          : { active: false, distance: 99, line: '' },
+        ownerPresent: this.ownerPresent && !this.ownerVanishing,
       });
     }
   }
@@ -1791,6 +2042,12 @@ export class CityEngine {
     el.removeEventListener('webglcontextlost', this.onContextLost);
     el.removeEventListener('webglcontextrestored', this.onContextRestored);
     soundEngine.updateCarEngine(false, 0);
+    if (this.ownerSparks) {
+      this.city.root.remove(this.ownerSparks);
+      this.ownerSparks.geometry.dispose();
+      (this.ownerSparks.material as THREE.Material).dispose();
+      this.ownerSparks = null;
+    }
     this.atmosphere.dispose();
     this.motion3d.dispose();
     this.bloomPass.dispose();

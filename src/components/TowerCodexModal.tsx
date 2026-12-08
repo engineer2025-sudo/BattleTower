@@ -117,7 +117,7 @@ export function TowerCodexModal({
 
           <div className="flex items-center gap-2.5">
             <div className="px-3 py-1.5 rounded-xl bg-black/55 border border-gold-300/40 font-mono-num text-xs sm:text-sm font-bold text-gold-100">
-              ₵ {save.aurels.toLocaleString()}
+              ₽ {save.aurels.toLocaleString()}
             </div>
             <button
               onClick={() => {
@@ -289,7 +289,7 @@ export function TowerCodexModal({
                                 onClick={() => onBuyClassItem(shopItem)}
                                 className="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 disabled:opacity-35 text-gold-200 font-bold text-[10px] cursor-pointer"
                               >
-                                Buy 1 (₵{shopItem.price})
+                                Buy 1 (₽{shopItem.price})
                               </button>
                             )}
                           </div>
@@ -421,7 +421,7 @@ export function TowerCodexModal({
                                 : 'btn-gold'
                             }`}
                           >
-                            {owned ? 'Equip Weapon' : `Buy · ₵${w.price.toLocaleString()}`}
+                            {owned ? 'Equip Weapon' : `Buy · ₽${w.price.toLocaleString()}`}
                           </button>
                         )}
                       </div>
@@ -563,7 +563,7 @@ export function TowerCodexModal({
                       onClick={() => onAdoptFakemon(selectedFakemon.id, selectedFakemon.adoptPrice)}
                       className="btn-gold w-full py-2.5 rounded-xl text-xs font-black uppercase tracking-wider disabled:opacity-35 cursor-pointer"
                     >
-                      Adopt {selectedFakemon.name} · ₵{selectedFakemon.adoptPrice.toLocaleString()}
+                      Adopt {selectedFakemon.name} · ₽{selectedFakemon.adoptPrice.toLocaleString()}
                     </button>
                   )}
                 </div>
@@ -667,7 +667,7 @@ export function TowerCodexModal({
                     }`}
                   >
                     {save.quests.passedAssessment1 && <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />}
-                    Assessment I (+₵500 &amp; 2× Shards)
+                    Assessment I (+₽500 &amp; 2× Shards)
                   </button>
                   <button
                     onClick={() => setActiveExam('final')}
@@ -678,7 +678,7 @@ export function TowerCodexModal({
                     }`}
                   >
                     {save.quests.passedFinalExam && <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />}
-                    Final Exam (+₵900 &amp; Scroll)
+                    Final Exam (+₽900 &amp; Scroll)
                   </button>
                 </div>
 

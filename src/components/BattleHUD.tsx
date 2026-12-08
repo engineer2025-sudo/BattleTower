@@ -910,7 +910,7 @@ export function BattleHUD({
                   onClick={() => handleThrowOrb('aurel-orb')}
                   className="px-2.5 py-1 rounded-lg bg-amber-400/25 hover:bg-amber-400/40 disabled:opacity-35 border border-amber-300/60 text-amber-100 text-[11px] font-bold cursor-pointer"
                 >
-                  🟡 Aurel Orb ×{inventory['aurel-orb'] ?? 0} (
+                  🟡 Pokédollar Orb ×{inventory['aurel-orb'] ?? 0} (
                   {Math.round(calculateCaptureChance(eVice.currentHp, eVice.maxHp, 1.0, secretStats.luck) * 100)}%)
                 </button>
                 <button
@@ -1082,7 +1082,7 @@ export function BattleHUD({
                 <div className="p-3 rounded-xl bg-black/50 border border-gold-300/35">
                   <p className="text-[10px] text-gold-300 uppercase">Prize Purse</p>
                   <p className="text-xl font-bold text-gold-100 mt-0.5">
-                    +₵{battle.rewardAurels.toLocaleString()}
+                    +₽{battle.rewardAurels.toLocaleString()}
                   </p>
                 </div>
                 <div className="p-3 rounded-xl bg-black/50 border border-cyan-300/35">
@@ -1094,7 +1094,7 @@ export function BattleHUD({
               </div>
             ) : (
               <p className="mt-4 text-xs text-white/65 bg-black/40 border border-white/10 rounded-xl p-3">
-                Dr. Maris will revive your Vice squad to full HP at the Golden Sun Fountain.
+                Lord Context (L) will revive your Vice squad to full HP at the Golden Sun Fountain.
               </p>
             )}
 

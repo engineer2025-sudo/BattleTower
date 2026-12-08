@@ -4,7 +4,23 @@ A playable **3D luxury monster-battler RPG** inspired by Pokémon companions and
 
 ---
 
-## Quick Start — Play in Browser (WebGL)
+## v5.0 Highlights (Overhaul)
+- **GTA 6-Vibe Golden-Hour Graphics**: Dual-layer GLSL volumetric drifting cloud sky, 4-octave animated coastal ocean shader with specular sun path & shoreline foam, grounded radial AO contact shadows under characters & Fakémon, THE OWNER volumetric golden sky-beam & rotating outer rune ring, Anika pulsing magenta alert ring, and properly calibrated HDR exposure.
+- **Zero Invented Names / 100% Canonical Cast**: All AI-invented Vices (`Solflare`..`Ferrumax`), invented NPCs, and invented starter names removed. Play with **ONLY** the **23 canonical Real-Time Battle T.O.W.E.R. Fakémon** and **7 user-given characters**: `Carr`, `Gentleman Fabian`, `Radiance`, `Lord Context (L)`, `Senior (L)`, `Anika`, and `THE OWNER`.
+- **Weak Pokédollars (`₽`) & Live USD Comparison**: `$1.00 USD = ₽10,000 Pokédollars` — every wallet badge, shop item, weapon, casino chip, race, tower floor, and contract shows ultra-weak `₽` alongside `≈ $USD`.
+- **Ancient Relic Weapons Series**: `Ancient Shards` (`₽4.5M` / `$450`), `Ancient-Switchblade` (`₽18M` / `$1,800`), **`Ancient Sword`** priced to **1 TB DDR5 ECC server RAM (`$8,500 USD` = `₽85,000,000`)**, and `Ancient Greatsword` (`₽125M` / `$12,500`) — all with bespoke 3D meshes!
+- **Anika Chase, Anika Virus & The Anika Series (`[K]`)**: Anika yells `"AKSHAJ!!"`, chases you across the City of Gold (8m proximity trigger / dialogue / phone), and inflicts the comedic **Anika Virus** (6-cycle fake-death/revive ragdoll loop — **never deducts your 3 canonical lives!** Cure via Anti-Anika Patch, Aura Tonic, or Golden Sun Fountain). Plus 6 playable comedy episodes (`₽54,000,000` payout).
+- **THE OWNER Voice Encounter**: Greets you on arrival (and re-summonable anytime from Phone `[Tab]`), plays your attached `6.42s` voice recording (`owner-recording.ogg` + Safari `.wav` fallback), gifts `₽1,000,000`, and vanishes into 24K golden sparks.
+- **Clickable Native Mac App (`Install-BattleTower-App-Mac.command`)**: Builds standalone `/Applications/Battle Tower.app` with multi-resolution `.icns` icon and frameless desktop window (plus PWA `manifest.webmanifest` for Safari `Add to Dock…`).
+
+## Quick Start (Mac & Web)
+- **Clickable Mac App**: Double-click `Install-BattleTower-App-Mac.command` once to install `/Applications/Battle Tower.app` (see `MACOS_GUIDE.md` — runs offline with zero browser tabs and works even after deleting `node_modules`!).
+- **Dev Server**: `npm install && npm run dev` → open `http://localhost:5173`.
+- **Full Verification**: `npm run verify` (UE5 DataTables + C++20 `g++` + Vitest + SSR checks + TypeScript + Vite build).
+
+---
+
+ — Play in Browser (WebGL)
 
 ```bash
 npm install

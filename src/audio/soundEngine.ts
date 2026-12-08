@@ -257,6 +257,69 @@ class SoundEngine {
     });
   }
 
+  /** Dramatic comedic siren + optional browser TTS shout when Anika yells "AKSHAJ!!" */
+  public playAnikaScream(speakText = true) {
+    const ctx = this.ensureContext();
+    if (ctx && this.sfxGain) {
+      const now = ctx.currentTime;
+      [587.33, 880, 1174.66].forEach((f, i) => {
+        this.playTone(f, 'sawtooth', 0.16, 0.11, now + i * 0.055, this.sfxGain!);
+      });
+    }
+    if (speakText && typeof window !== 'undefined' && 'speechSynthesis' in window) {
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance('Akshaj!');
+        u.rate = 1.25;
+        u.pitch = 1.35;
+        u.volume = 0.85;
+        window.speechSynthesis.speak(u);
+      } catch {
+        // Ignore browsers blocking Web Speech API
+      }
+    }
+  }
+
+  /** Comedic descending retro-arcade fake-death sound for the Anika Virus loop. */
+  public playAnikaOof() {
+    const ctx = this.ensureContext();
+    if (!ctx || !this.sfxGain) return;
+    const now = ctx.currentTime;
+    [420, 320, 210, 130].forEach((f, i) => {
+      this.playTone(f, 'square', 0.13, 0.09, now + i * 0.055, this.sfxGain!);
+    });
+  }
+
+  /** Sparkly instant revive chime for the Anika Virus loop. */
+  public playAnikaRevive() {
+    const ctx = this.ensureContext();
+    if (!ctx || !this.sfxGain) return;
+    const now = ctx.currentTime;
+    [440, 659.25, 987.77, 1318.5].forEach((f, i) => {
+      this.playTone(f, 'triangle', 0.2, 0.12, now + i * 0.045, this.sfxGain!);
+    });
+  }
+
+  /** Celestial golden chord when THE OWNER descends into the plaza. */
+  public playOwnerAppear() {
+    const ctx = this.ensureContext();
+    if (!ctx || !this.sfxGain) return;
+    const now = ctx.currentTime;
+    [130.81, 196.0, 261.63, 392.0, 523.25, 659.25].forEach((f, i) => {
+      this.playTone(f, 'sine', 1.15, 0.11, now + i * 0.07, this.sfxGain!);
+    });
+  }
+
+  /** Shimmering dissolve whoosh when THE OWNER vanishes into golden dust. */
+  public playOwnerVanish() {
+    const ctx = this.ensureContext();
+    if (!ctx || !this.sfxGain) return;
+    const now = ctx.currentTime;
+    [1046.5, 987.77, 783.99, 659.25, 523.25, 392.0].forEach((f, i) => {
+      this.playTone(f, 'triangle', 0.35, 0.09, now + i * 0.06, this.sfxGain!);
+    });
+  }
+
   public playAttack(element: ViceElement, isUltimate = false) {
     const ctx = this.ensureContext();
     if (!ctx || !this.sfxGain) return;
