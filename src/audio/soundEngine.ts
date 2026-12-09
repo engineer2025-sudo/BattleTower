@@ -1,5 +1,217 @@
 import type { RadioStation, ViceElement } from '../types/game';
 
+export type ThemeId = 'anthem' | 'fanfare' | 'battle' | 'race' | 'casino';
+
+/** Optional licensed local files (gitignored) — drop your own legally owned copy in /assets/music. */
+const THEME_FILES: Partial<Record<ThemeId, string>> = {
+  anthem: '/assets/music/dhurandhar.mp3',
+};
+
+interface ThemeDef {
+  bpm: number;
+  chords: number[][]; // 4 bar pads/stabs (one per bar)
+  bass: number[]; // 64 16th-steps, 0 = rest
+  lead: number[]; // 64 steps, 0 = rest
+  kick: number[];
+  snare: number[];
+  hat: number[];
+  padOn: number[]; // within-bar steps where the pad fires
+  stabOn: number[];
+  padWave: OscillatorType;
+  padCut: number;
+  padVol: number;
+  padDur: number;
+  bassWave: OscillatorType;
+  leadWave: OscillatorType;
+  leadCut: number;
+  leadVol: number;
+}
+
+const EVEN_STEPS = Array.from({ length: 32 }, (_, i) => i * 2);
+const FOUR_ON_FLOOR = [0, 4, 8, 12, 16, 20, 24, 28, 32, 36, 40, 44, 48, 52, 56, 60];
+const BACKBEAT = [4, 12, 20, 28, 36, 44, 52, 60];
+const DHOL_PATTERN = [0, 3, 6, 8, 11, 14, 16, 19, 22, 24, 27, 30, 32, 35, 38, 40, 43, 46, 48, 51, 54, 56, 59, 62];
+const LONG_NOTES: number[] = [0, 16, 32, 48];
+
+function bassFrom(roots: number[], offsets: number[], fifths: boolean): number[] {
+  const out = new Array(64).fill(0);
+  for (let bar = 0; bar < 4; bar++) {
+    const r = roots[bar];
+    offsets.forEach((off, i) => {
+      const lift = fifths && i === 3 ? 12 : fifths && i === offsets.length - 1 ? 7 : 0;
+      out[bar * 16 + off] = r + lift;
+    });
+  }
+  return out;
+}
+
+function eighthBass(roots: number[]): number[] {
+  const out = new Array(64).fill(0);
+  for (let bar = 0; bar < 4; bar++) {
+    for (let s = 0; s < 16; s += 2) out[bar * 16 + s] = roots[bar];
+  }
+  return out;
+}
+
+function sixteenthBass(pattern: number[]): number[] {
+  const out: number[] = [];
+  for (let bar = 0; bar < 4; bar++) out.push(...pattern);
+  return out;
+}
+
+const THEME_DEFS: Record<ThemeId, ThemeDef> = {
+  // ——— "GOLD RUSH" — original high-octane Dhurandhar-STYLE anthem (no film audio used!) ———
+  anthem: {
+    bpm: 142,
+    chords: [
+      [50, 53, 57], // Dm
+      [51, 55, 58], // Eb (phrygian bII menace)
+      [50, 53, 57], // Dm
+      [48, 52, 55], // C
+    ],
+    bass: sixteenthBass([38, 38, 38, 41, 39, 38, 38, 36, 38, 38, 38, 41, 39, 38, 41, 36]),
+    lead: [
+      74, 0, 72, 0, 70, 0, 69, 0, 72, 0, 74, 0, 76, 0, 74, 0,
+      74, 0, 70, 0, 72, 0, 70, 0, 69, 0, 0, 0, 67, 0, 69, 0,
+      74, 0, 72, 0, 70, 0, 69, 0, 64, 0, 0, 0, 67, 0, 65, 0,
+      69, 0, 0, 0, 70, 0, 69, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    ],
+    kick: DHOL_PATTERN,
+    snare: BACKBEAT,
+    hat: EVEN_STEPS,
+    padOn: [],
+    stabOn: BACKBEAT,
+    padWave: 'sawtooth',
+    padCut: 900,
+    padVol: 0.0,
+    padDur: 0,
+    bassWave: 'square',
+    leadWave: 'sawtooth',
+    leadCut: 2300,
+    leadVol: 0.085,
+  },
+  // ——— "CITY OF GOLD FANFARE" — sweeping orchestral-gold arrival theme ———
+  fanfare: {
+    bpm: 96,
+    chords: [
+      [50, 54, 57], // D
+      [55, 59, 62], // G
+      [59, 62, 66], // Bm
+      [57, 61, 64], // A
+    ],
+    bass: bassFrom([38, 43, 47, 45], [0, 3, 6, 8, 11, 14], true),
+    lead: [
+      0, 0, 74, 0, 0, 0, 78, 0, 81, 0, 0, 0, 78, 0, 76, 0,
+      0, 0, 79, 0, 0, 0, 83, 0, 81, 0, 79, 0, 74, 0, 0, 0,
+      0, 0, 74, 0, 0, 0, 81, 0, 83, 0, 0, 0, 81, 0, 79, 0,
+      83, 0, 81, 0, 78, 0, 76, 0, 74, 0, 0, 0, 0, 0, 0, 0,
+    ],
+    kick: [0, 8, 16, 24, 32, 40, 48, 56],
+    snare: BACKBEAT,
+    hat: EVEN_STEPS,
+    padOn: LONG_NOTES,
+    stabOn: [],
+    padWave: 'sawtooth',
+    padCut: 950,
+    padVol: 0.055,
+    padDur: 4.6,
+    bassWave: 'triangle',
+    leadWave: 'sawtooth',
+    leadCut: 2500,
+    leadVol: 0.07,
+  },
+  // ——— "TOWER SHOWDOWN" — battle theme ———
+  battle: {
+    bpm: 132,
+    chords: [
+      [45, 52, 57], // Am
+      [41, 48, 53], // F
+      [43, 50, 55], // G
+      [40, 44, 47], // E
+    ],
+    bass: eighthBass([45, 41, 43, 40]),
+    lead: [
+      69, 0, 0, 72, 0, 74, 0, 0, 79, 0, 74, 0, 72, 0, 69, 0,
+      69, 0, 0, 72, 0, 76, 0, 0, 77, 0, 76, 0, 72, 0, 0, 0,
+      77, 0, 0, 74, 0, 72, 0, 0, 74, 0, 72, 0, 69, 0, 0, 0,
+      69, 0, 67, 0, 69, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    ],
+    kick: FOUR_ON_FLOOR,
+    snare: BACKBEAT,
+    hat: EVEN_STEPS,
+    padOn: LONG_NOTES,
+    stabOn: [8, 24, 40, 56],
+    padWave: 'sawtooth',
+    padCut: 700,
+    padVol: 0.05,
+    padDur: 2.2,
+    bassWave: 'triangle',
+    leadWave: 'sawtooth',
+    leadCut: 2000,
+    leadVol: 0.078,
+  },
+  // ——— "AURELIA CIRCUIT" — race theme ———
+  race: {
+    bpm: 148,
+    chords: [
+      [52, 55, 59], // Em
+      [48, 52, 55], // C
+      [50, 54, 57], // D
+      [52, 55, 59], // Em
+    ],
+    bass: bassFrom([40, 36, 38, 40], [0, 3, 6, 8, 11, 14], false),
+    lead: [
+      64, 0, 67, 0, 71, 0, 67, 0, 72, 0, 71, 0, 67, 0, 64, 0,
+      67, 0, 64, 0, 60, 0, 64, 0, 67, 0, 64, 0, 60, 0, 67, 0,
+      69, 0, 67, 0, 64, 0, 62, 0, 64, 0, 67, 0, 71, 0, 74, 0,
+      71, 0, 67, 0, 64, 0, 62, 0, 64, 0, 0, 0, 0, 0, 0, 0,
+    ],
+    kick: FOUR_ON_FLOOR,
+    snare: BACKBEAT,
+    hat: EVEN_STEPS,
+    padOn: LONG_NOTES,
+    stabOn: [],
+    padWave: 'square',
+    padCut: 800,
+    padVol: 0.042,
+    padDur: 1.8,
+    bassWave: 'sawtooth',
+    leadWave: 'square',
+    leadCut: 2600,
+    leadVol: 0.06,
+  },
+  // ——— "EL DORADO VELVET" — casino lounge groove ———
+  casino: {
+    bpm: 92,
+    chords: [
+      [51, 55, 58, 62], // Ebmaj7
+      [48, 51, 55, 58], // Cm7
+      [53, 56, 60, 63], // Fm7
+      [46, 50, 53, 56], // Bb7
+    ],
+    bass: bassFrom([39, 36, 41, 34], [0, 6, 8], false),
+    lead: [
+      0, 0, 0, 0, 63, 0, 0, 0, 65, 0, 63, 0, 0, 0, 58, 0,
+      0, 0, 0, 0, 58, 0, 0, 0, 60, 0, 63, 0, 0, 0, 0, 0,
+      0, 0, 0, 0, 65, 0, 0, 0, 63, 0, 60, 0, 0, 0, 58, 0,
+      0, 0, 56, 0, 58, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    ],
+    kick: [0, 8, 16, 24, 32, 40, 48, 56],
+    snare: BACKBEAT,
+    hat: [2, 6, 10, 14, 18, 22, 26, 30, 34, 38, 42, 46, 50, 54, 58, 62],
+    padOn: LONG_NOTES,
+    stabOn: [],
+    padWave: 'sine',
+    padCut: 1300,
+    padVol: 0.05,
+    padDur: 4.2,
+    bassWave: 'sine',
+    leadWave: 'sine',
+    leadCut: 1800,
+    leadVol: 0.09,
+  },
+};
+
 class SoundEngine {
   private ctx: AudioContext | null = null;
   private masterGain: GainNode | null = null;
@@ -11,6 +223,13 @@ class SoundEngine {
   private engineOsc: OscillatorNode | null = null;
   private engineGain: GainNode | null = null;
   private unlocked = false;
+  // ——— Theme music (original scores + optional licensed local file) ———
+  private theme: ThemeId | null = null;
+  private themeTimer: number | null = null;
+  private themeStep = 0;
+  private noiseBuffer: AudioBuffer | null = null;
+  private fileAudio: HTMLAudioElement | null = null;
+  private musicMuted = false;
 
   private ensureContext(): AudioContext | null {
     if (typeof window === 'undefined') return null;
@@ -39,7 +258,7 @@ class SoundEngine {
 
   public unlock() {
     this.ensureContext();
-    if (this.station !== 'off' && this.loopTimer === null) {
+    if (this.station !== 'off' && this.loopTimer === null && !this.theme && !this.fileAudio) {
       this.startRadioLoop();
     }
   }
@@ -50,7 +269,7 @@ class SoundEngine {
       window.clearInterval(this.loopTimer);
       this.loopTimer = null;
     }
-    if (station !== 'off' && this.unlocked) {
+    if (station !== 'off' && this.unlocked && !this.theme && !this.fileAudio) {
       this.ensureContext();
       this.startRadioLoop();
     }
@@ -405,6 +624,211 @@ class SoundEngine {
     const now = ctx.currentTime;
     this.playTone(392, 'sine', 0.16, 0.12, now, this.sfxGain);
     this.playTone(587.33, 'triangle', 0.24, 0.12, now + 0.06, this.sfxGain);
+  }
+
+  // ——— Theme music engine ———
+
+  public getTheme(): ThemeId | null {
+    return this.fileAudio ? 'anthem' : this.theme;
+  }
+
+  public isMusicMuted(): boolean {
+    return this.musicMuted;
+  }
+
+  public setMusicMuted(muted: boolean) {
+    this.musicMuted = muted;
+    if (this.musicGain && this.ctx) {
+      this.musicGain.gain.setTargetAtTime(muted ? 0.0001 : 0.2, this.ctx.currentTime, 0.08);
+    }
+    if (this.fileAudio) this.fileAudio.volume = muted ? 0 : 0.55;
+  }
+
+  /**
+   * Play an original game theme (or the user's own licensed local file when present).
+   * Pauses the radio while active; resumes it on stopTheme().
+   */
+  public playTheme(id: ThemeId) {
+    const ctx = this.ensureContext();
+    if (!ctx || !this.musicGain) return;
+    this.stopTheme(true);
+    const localFile = THEME_FILES[id];
+    if (localFile) {
+      this.probeLocalFile(localFile, () => this.startSynthTheme(id));
+      return;
+    }
+    this.startSynthTheme(id);
+  }
+
+  public stopTheme(keepRadioStopped = false) {
+    if (this.themeTimer !== null) {
+      window.clearInterval(this.themeTimer);
+      this.themeTimer = null;
+    }
+    this.theme = null;
+    this.themeStep = 0;
+    if (this.fileAudio) {
+      try {
+        this.fileAudio.pause();
+        this.fileAudio.src = '';
+      } catch {
+        // Ignore audio-element teardown errors
+      }
+      this.fileAudio = null;
+    }
+    if (!keepRadioStopped && this.station !== 'off' && this.unlocked && this.loopTimer === null) {
+      this.startRadioLoop();
+    }
+  }
+
+  private probeLocalFile(url: string, fallback: () => void) {
+    try {
+      fetch(url, { method: 'HEAD' })
+        .then((res) => {
+          if (res.ok) {
+            this.startFileAudio(url);
+          } else {
+            fallback();
+          }
+        })
+        .catch(() => fallback());
+    } catch {
+      fallback();
+    }
+  }
+
+  private startFileAudio(url: string) {
+    if (this.loopTimer !== null) {
+      window.clearInterval(this.loopTimer);
+      this.loopTimer = null;
+    }
+    try {
+      const audio = new Audio(url);
+      audio.loop = true;
+      audio.volume = this.musicMuted ? 0 : 0.55;
+      audio.addEventListener('error', () => {
+        this.fileAudio = null;
+        this.startSynthTheme('anthem');
+      });
+      void audio.play().catch(() => {
+        this.fileAudio = null;
+        this.startSynthTheme('anthem');
+      });
+      this.fileAudio = audio;
+    } catch {
+      this.startSynthTheme('anthem');
+    }
+  }
+
+  private startSynthTheme(id: ThemeId) {
+    if (this.loopTimer !== null) {
+      window.clearInterval(this.loopTimer);
+      this.loopTimer = null;
+    }
+    this.theme = id;
+    this.themeStep = 0;
+    const stepMs = (60 / THEME_DEFS[id].bpm / 4) * 1000; // 16th notes
+    this.themeTimer = window.setInterval(() => this.themeTick(), stepMs);
+  }
+
+  private getNoiseBuffer(): AudioBuffer | null {
+    if (!this.ctx) return null;
+    if (!this.noiseBuffer) {
+      const len = this.ctx.sampleRate;
+      this.noiseBuffer = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
+      const data = this.noiseBuffer.getChannelData(0);
+      for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+    }
+    return this.noiseBuffer;
+  }
+
+  private playKick(now: number, vol: number) {
+    if (!this.ctx || !this.musicGain) return;
+    const osc = this.ctx.createOscillator();
+    const g = this.ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(118, now);
+    osc.frequency.exponentialRampToValueAtTime(39, now + 0.13);
+    g.gain.setValueAtTime(vol, now);
+    g.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+    osc.connect(g);
+    g.connect(this.musicGain);
+    osc.start(now);
+    osc.stop(now + 0.18);
+  }
+
+  private playSnare(now: number, vol: number) {
+    if (!this.ctx || !this.musicGain) return;
+    const noise = this.getNoiseBuffer();
+    if (noise) {
+      const src = this.ctx.createBufferSource();
+      src.buffer = noise;
+      const bp = this.ctx.createBiquadFilter();
+      bp.type = 'bandpass';
+      bp.frequency.value = 1900;
+      bp.Q.value = 0.9;
+      const g = this.ctx.createGain();
+      g.gain.setValueAtTime(vol, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.13);
+      src.connect(bp);
+      bp.connect(g);
+      g.connect(this.musicGain);
+      src.start(now, Math.random() * 0.4, 0.14);
+    }
+    this.playTone(196, 'triangle', 0.08, vol * 0.5, now, this.musicGain, 900);
+  }
+
+  private playHat(now: number, vol: number) {
+    if (!this.ctx || !this.musicGain) return;
+    const noise = this.getNoiseBuffer();
+    if (!noise) return;
+    const src = this.ctx.createBufferSource();
+    src.buffer = noise;
+    const hp = this.ctx.createBiquadFilter();
+    hp.type = 'highpass';
+    hp.frequency.value = 7600;
+    const g = this.ctx.createGain();
+    g.gain.setValueAtTime(vol, now);
+    g.gain.exponentialRampToValueAtTime(0.001, now + 0.035);
+    src.connect(hp);
+    hp.connect(g);
+    g.connect(this.musicGain);
+    src.start(now, Math.random() * 0.5, 0.04);
+  }
+
+  private themeTick() {
+    if (!this.theme || !this.ctx || !this.musicGain) return;
+    if (this.ctx.state !== 'running') return; // wait for user gesture unlock
+    const now = this.ctx.currentTime;
+    const s = this.themeStep % 64;
+    const bar = Math.floor(s / 16);
+    const step = s % 16;
+    const def = THEME_DEFS[this.theme];
+
+    if (def.padOn.includes(step)) {
+      def.chords[bar].forEach((m, i) => {
+        this.playTone(this.midiToFreq(m), def.padWave, def.padDur, def.padVol - i * 0.011, now, this.musicGain!, def.padCut);
+        this.playTone(this.midiToFreq(m + 12), def.padWave, def.padDur * 0.96, (def.padVol - i * 0.011) * 0.5, now, this.musicGain!, def.padCut * 1.4);
+      });
+    }
+    if (def.stabOn.includes(step)) {
+      def.chords[bar].forEach((m) => {
+        this.playTone(this.midiToFreq(m + 12), 'sawtooth', 0.17, 0.048, now, this.musicGain!, 1500);
+      });
+    }
+    const b = def.bass[s];
+    if (b) {
+      this.playTone(this.midiToFreq(b), def.bassWave, 0.19, def.bassWave === 'sine' ? 0.15 : 0.115, now, this.musicGain!, 520);
+    }
+    const l = def.lead[s];
+    if (l) {
+      this.playTone(this.midiToFreq(l), def.leadWave, 0.24, def.leadVol, now, this.musicGain!, def.leadCut);
+    }
+    if (def.kick.includes(s)) this.playKick(now, this.theme === 'anthem' ? 0.44 : 0.3);
+    if (def.snare.includes(s)) this.playSnare(now, this.theme === 'anthem' ? 0.3 : 0.22);
+    if (def.hat.includes(s)) this.playHat(now, s % 4 === 2 ? 0.13 : 0.075);
+
+    this.themeStep += 1;
   }
 
   public updateCarEngine(active: boolean, speedRatio: number) {

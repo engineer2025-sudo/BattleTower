@@ -246,3 +246,28 @@ html, body, #root {
     inset 0 0 0 1px rgba(244, 207, 106, 0.22),
     inset 0 0 90px rgba(0, 0, 0, 0.55);
 }
+
+/* ——— "Dive into the City" transition ——— */
+@keyframes diveIn {
+  0% { opacity: 0; }
+  18% { opacity: 1; }
+  100% { opacity: 1; }
+}
+@keyframes diveOut {
+  0% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes diveZoomText {
+  0% { transform: scale(0.55); opacity: 0; filter: blur(14px); }
+  38% { opacity: 1; }
+  100% { transform: scale(1.62); opacity: 0.9; filter: blur(0); }
+}
+@keyframes diveLetterbox {
+  0% { transform: scaleY(0); }
+  100% { transform: scaleY(1); }
+}
+.dive-in { animation: diveIn 0.72s ease-in both; }
+.dive-out { animation: diveOut 0.66s ease 0.03s both; }
+.dive-text { animation: diveZoomText 1.28s cubic-bezier(0.2, 0.75, 0.25, 1) both; }
+.dive-bar { animation: diveLetterbox 0.34s ease-out both; transform-origin: top; }
+.dive-bar-bottom { transform-origin: bottom; }

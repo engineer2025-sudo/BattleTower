@@ -8,6 +8,7 @@ import UIKit
 ///  - Plays THE OWNER's bundled 6.42s `owner-recording.wav` natively via AVAudioPlayer
 ///    with live playback progress & real-time metering bars.
 ///  - Synthesizes crisp zero-latency game SFX via AVAudioEngine (PCM tones/sweeps)
+///  - Streams the original Heroic Gold title soundtrack — a synthesized 4-bar orchestral-gold loop
 ///    including Anika's "AKSHAJ!!" alert siren, fake-death oof, revive chime, and Owner chords.
 ///  - Drives crisp iPhone tactile haptics via UIImpactFeedbackGenerator / UINotificationFeedbackGenerator.
 @MainActor
@@ -214,6 +215,155 @@ public final class SoundManager: NSObject, ObservableObject {
     public func playOwnerVanish() {
         playToneSweep(startHz: 880, endHz: 220, duration: 0.50, gain: 0.40)
         hapticSuccess()
+    }
+
+
+    // MARK: - Heroic Gold Theme (original title soundtrack via AVAudioEngine)
+
+    private var themeNode: AVAudioPlayerNode?
+    @Published public var themePlaying: Bool = false
+
+    /// Plays the original sweeping "Heroic Gold" title theme, synthesized live on-device.
+    /// Runs on its own player node so SFX stay crisp on top of the score.
+    public func playHeroicGoldTheme() {
+        guard soundEnabled else { return }
+        stopHeroicGoldTheme()
+        if themeNode == nil {
+            guard let format = AVAudioFormat(standardFormatWithSampleRate: sampleRate, channels: 1) else { return }
+            let node = AVAudioPlayerNode()
+            engine.attach(node)
+            engine.connect(node, to: engine.mainMixerNode, format: format)
+            themeNode = node
+        }
+        guard let node = themeNode else { return }
+        if !engine.isRunning {
+            try? engine.start()
+        }
+        let buffer = makeHeroicGoldBuffer()
+        if !node.isPlaying { node.play() }
+        node.scheduleBuffer(buffer, at: nil, options: .loops, completionHandler: nil)
+        themePlaying = true
+    }
+
+    public func stopHeroicGoldTheme() {
+        themeNode?.stop()
+        themePlaying = false
+    }
+
+    private func heroicMidiToFreq(_ midi: Double) -> Double {
+        440.0 * pow(2.0, (midi - 69.0) / 12.0)
+    }
+
+    /// Renders a 4-bar original orchestral-gold loop (D - G - Bm - A, 96 BPM).
+    private func makeHeroicGoldBuffer() -> AVAudioPCMBuffer {
+        let bpm = 96.0
+        let secPerStep = 60.0 / bpm / 4.0 // 16th notes
+        let totalSeconds = 10.0 // 4 bars of 2.5s
+        let format = AVAudioFormat(standardFormatWithSampleRate: sampleRate, channels: 1)!
+        let frameCount = AVAudioFrameCount(totalSeconds * sampleRate)
+        let buffer = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: frameCount)!
+        buffer.frameLength = frameCount
+        let ch = buffer.floatChannelData![0]
+        memset(ch, 0, Int(frameCount) * MemoryLayout<Float>.size)
+
+        func tone(midi: Double, start: Double, duration: Double, wave: Int, gain: Float, sweepTo: Double? = nil) {
+            let f0 = heroicMidiToFreq(midi)
+            let startIdx = Int(start * sampleRate)
+            let endIdx = min(Int((start + duration) * sampleRate), Int(frameCount))
+            var phase = 0.0
+            for i in max(0, startIdx)..<endIdx {
+                let t = Double(i - startIdx) / sampleRate
+                let env = Float(min(1.0, t * 36.0) * pow(max(0.0, 1.0 - t / duration), 1.22))
+                let f = sweepTo.map { f0 + ($0 - f0) * (t / duration) } ?? f0
+                phase += 2.0 * Double.pi * f / sampleRate
+                let raw: Double
+                switch wave {
+                case 1: raw = (phase.truncatingRemainder(dividingBy: 2.0 * .pi) < .pi) ? 0.55 : -0.55
+                case 2: raw = 2.0 * abs(2.0 * ((phase / (2.0 * .pi)) - floor((phase / (2.0 * .pi)) + 0.5))) - 1.0
+                default: raw = sin(phase)
+                }
+                ch[i] += Float(raw) * env * gain
+            }
+        }
+
+        func drum(start: Double, kind: Int) {
+            let startIdx = Int(start * sampleRate)
+            switch kind {
+            case 0: // kick
+                var phase = 0.0
+                for i in startIdx..<min(startIdx + Int(0.17 * sampleRate), Int(frameCount)) {
+                    let t = Double(i - startIdx) / sampleRate
+                    let f = 112.0 + (40.0 - 112.0) * (t / 0.17)
+                    phase += 2.0 * Double.pi * f / sampleRate
+                    let env = Float(exp(-t * 26.0))
+                    ch[i] += Float(sin(phase)) * env * 0.85
+                }
+            case 1: // snare (noise burst + body tone)
+                var seed: UInt64 = UInt64(startIdx) &* 2654435761 &+ 1013904223
+                for i in startIdx..<min(startIdx + Int(0.13 * sampleRate), Int(frameCount)) {
+                    let t = Double(i - startIdx) / sampleRate
+                    seed ^= seed << 13; seed ^= seed >> 7; seed ^= seed << 17
+                    let noise = Float((seed % 100000) & 1) * 2.0 - 1.0
+                    let env = Float(exp(-t * 34.0))
+                    ch[i] += noise * env * 0.30
+                }
+                tone(midi: 57, start: start, duration: 0.09, wave: 0, gain: 0.22)
+            default: // hat
+                var seed: UInt64 = UInt64(startIdx) &* 1103515245 &+ 12345
+                for i in startIdx..<min(startIdx + Int(0.038 * sampleRate), Int(frameCount)) {
+                    let t = Double(i - startIdx) / sampleRate
+                    seed ^= seed << 13; seed ^= seed >> 7; seed ^= seed << 17
+                    let noise = Float((seed % 100000) & 1) * 2.0 - 1.0
+                    let env = Float(exp(-t * 120.0))
+                    ch[i] += noise * env * 0.11
+                }
+            }
+        }
+
+        let barChords: [[Double]] = [[50, 54, 57], [55, 59, 62], [59, 62, 66], [57, 61, 64]]
+        let barRoots: [Double] = [38, 43, 47, 45]
+        let bassOffsets = [0, 3, 6, 8, 11, 14]
+        let secPerBar = 16.0 * secPerStep
+
+        for bar in 0..<4 {
+            let barStart = Double(bar) * secPerBar
+            // Lush pad (triangle stack + octave shimmer)
+            for (idx, m) in barChords[bar].enumerated() {
+                tone(midi: m, start: barStart, duration: secPerBar * 0.92, wave: 2, gain: 0.16 - Float(idx) * 0.03)
+                tone(midi: m + 12, start: barStart, duration: secPerBar * 0.88, wave: 2, gain: 0.07)
+            }
+            // Syncopated bass pulse
+            for (i, off) in bassOffsets.enumerated() {
+                let lift: Double = i == 3 ? 12.0 : (i == bassOffsets.count - 1 ? 7.0 : 0.0)
+                tone(midi: barRoots[bar] + lift, start: barStart + Double(off) * secPerStep, duration: 0.34, wave: 0, gain: 0.42)
+            }
+        }
+
+        // Heroic lead motif (original phrase)
+        let lead: [(Int, Double)] = [
+            (2, 74), (6, 78), (8, 81), (12, 78), (14, 76),
+            (18, 79), (22, 83), (24, 81), (27, 79), (30, 74),
+            (34, 74), (38, 81), (40, 83), (44, 81), (46, 79),
+            (48, 83), (50, 81), (53, 78), (55, 76), (58, 74),
+        ]
+        for (step, midi) in lead {
+            tone(midi: midi, start: Double(step) * secPerStep, duration: 0.46, wave: 1, gain: 0.16)
+        }
+
+        // Drums: kick on halves, snare backbeat, hats on eighths
+        for s in stride(from: 0, to: 64, by: 8) { drum(start: Double(s) * secPerStep, kind: 0) }
+        for s in stride(from: 4, to: 64, by: 8) { drum(start: Double(s) * secPerStep, kind: 1) }
+        for s in stride(from: 0, to: 64, by: 2) { drum(start: Double(s) * secPerStep, kind: 2) }
+
+        // Gentle loop seam fades
+        let fadeIn = Int(0.06 * sampleRate)
+        let fadeOut = Int(0.5 * sampleRate)
+        for i in 0..<fadeIn { ch[i] *= Float(i) / Float(fadeIn) }
+        for i in 0..<fadeOut {
+            let idx = Int(frameCount) - 1 - i
+            if idx >= 0 { ch[idx] *= Float(i) / Float(fadeOut) }
+        }
+        return buffer
     }
 
     // MARK: - Tactile iPhone Haptics

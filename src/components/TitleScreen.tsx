@@ -1,5 +1,5 @@
-import { useEffect, useRef } from 'react';
-import { Crown, Gamepad2, Play, RotateCcw, Sparkles, Swords, Volume2 } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { Crown, Gamepad2, Play, RotateCcw, Sparkles, Swords, Volume2, VolumeX } from 'lucide-react';
 import { soundEngine } from '../audio/soundEngine';
 import type { GameSaveState } from '../types/game';
 import { VICE_SPECIES } from '../data/vices';
@@ -115,6 +115,7 @@ function EmberCanvas() {
 }
 
 export function TitleScreen({ existingSave, onNewGame, onContinue }: Props) {
+  const [musicMuted, setMusicMuted] = useState(() => soundEngine.isMusicMuted());
   const savedVice = existingSave ? existingSave.squad[existingSave.activeViceIndex] : null;
   const savedSpecies = savedVice ? VICE_SPECIES[savedVice.speciesId] : null;
 
@@ -202,9 +203,22 @@ export function TitleScreen({ existingSave, onNewGame, onContinue }: Props) {
           <span className="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/55 border border-gold-300/30 backdrop-blur-md text-[9px] uppercase tracking-[0.22em] text-gold-200/90">
             <Swords className="w-3 h-3" /> 3D PBR · HDR Bloom · 60 FPS
           </span>
-          <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/55 border border-white/12 backdrop-blur-md text-[9px] uppercase tracking-[0.22em] text-white/65">
-            <Volume2 className="w-3 h-3 text-gold-300" /> Sound On
-          </span>
+          <button
+            onClick={() => {
+              const next = !musicMuted;
+              setMusicMuted(next);
+              soundEngine.setMusicMuted(next);
+              if (!next) {
+                soundEngine.unlock();
+                soundEngine.playClick();
+              }
+            }}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/55 border border-gold-300/35 backdrop-blur-md text-[9px] uppercase tracking-[0.22em] text-gold-200/90 hover:border-gold-300/70 hover:text-gold-100 transition cursor-pointer"
+            title={musicMuted ? 'Music off — tap to unmute the anthem' : 'Music on — tap to mute the anthem'}
+          >
+            {musicMuted ? <VolumeX className="w-3 h-3 text-gold-300" /> : <Volume2 className="w-3 h-3 text-gold-300" />}
+            {musicMuted ? 'Score Off' : 'Score On'}
+          </button>
         </div>
       </header>
 
@@ -277,6 +291,10 @@ export function TitleScreen({ existingSave, onNewGame, onContinue }: Props) {
               <span className="animate-blink-soft">Press Enter</span>
             </div>
           </div>
+          <p className="mt-3 text-[8px] sm:text-[9px] text-white/40 tracking-wide">
+            Anthem: “Gold Rush” (original). Own the licensed track? Drop your copy at{' '}
+            <span className="text-gold-200/70 font-mono-num">/assets/music/dhurandhar.mp3</span> — it plays automatically.
+          </p>
         </div>
       </main>
 

@@ -118,3 +118,19 @@ See **`unreal/BattleTowerUE5/README_UE5.md`** for step-by-step setup in Unreal E
 
 ## Note on Scope ("1/5 of GTA 6")
 For transparency: a AAA open-world release like GTA 6 spans millions of lines of proprietary engine/gameplay code, thousands of person-years, and hundreds of gigabytes of photogrammetry, mocap, and licensed audio. Rather than generating fake or bloated filler files, this project focuses on **clean, working, hand-architected code** delivering every requested feature in an immediately playable 3D WebGL RPG — plus a modular UE5.4+ C++ & DataTable foundation ready to scale with Fab/Quixel Megascans and high-poly assets on a workstation GPU.
+
+## ♪ Original Soundtrack (v5.2)
+
+The game now ships with an **original procedurally composed score** — no licensed audio is bundled:
+
+| Track | Where it plays | Feel |
+|---|---|---|
+| **Gold Rush** | Title & Setup | Original high-octane "dhurandhar-style" anthem — dhol-pattern percussion, phrygian menace, saw lead |
+| **City of Gold Fanfare** | Arrival in the city | Sweeping orchestral-gold D–G–Bm–A progression with lush pads |
+| **Tower Showdown** | Battles | Four-on-the-floor Am–F–G–E drive |
+| **Aurelia Circuit** | Street races | 148 BPM nitro gallop |
+| **El Dorado Velvet** | Casino | 92 BPM smoky Ebmaj7 lounge |
+
+**Your own licensed Dhurandhar track:** drop your legally owned copy at `public/assets/music/dhurandhar.mp3` (gitignored, never committed) and the title screen plays *your* file instead of Gold Rush. Do not download copyrighted music from YouTube without a license.
+
+On **iOS**, the title screen plays the synthesized *Heroic Gold* loop rendered natively via `AVAudioEngine`.

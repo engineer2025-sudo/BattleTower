@@ -6,3 +6,10 @@ dist
 .env
 .env.*
 *.tsbuildinfo
+
+# Licensed music you own locally (never committed/pushed)
+public/assets/music/*.mp3
+public/assets/music/*.ogg
+public/assets/music/*.wav
+public/assets/music/*.flac
+public/assets/music/*.m4a

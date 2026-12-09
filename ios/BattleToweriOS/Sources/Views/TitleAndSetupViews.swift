@@ -320,6 +320,8 @@ public struct TitleScreenView: View {
             }
             .padding(.horizontal, 0)
         }
+        .onAppear { SoundManager.shared.playHeroicGoldTheme() }
+        .onDisappear { SoundManager.shared.stopHeroicGoldTheme() }
     }
 }
 

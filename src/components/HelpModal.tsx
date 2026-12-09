@@ -42,6 +42,7 @@ export function HelpModal({ onClose, onResetGame }: Props) {
             ['G', 'Open Graphics Studio (Exposure, Look Presets, Motion3D Mini Physics, Rain, Bloom)'],
             ['P', 'Toggle clean cinematic Photo Mode'],
             ['Esc', 'Close active window'],
+            ['♪ Score', 'Original themes play automatically: anthem on title · fanfare on arrival · Tower Showdown in battle · Aurelia Circuit while racing · El Dorado Velvet at the casino'],
           ].map(([key, desc]) => (
             <div key={key} className="flex items-center justify-between gap-4 py-1.5 border-b border-white/8 text-xs">
               <span className="font-mono-num font-bold text-gold-200 bg-black/50 px-2.5 py-1 rounded-lg border border-gold-300/30 shrink-0">

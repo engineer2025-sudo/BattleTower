@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { Crown } from 'lucide-react';
 import { CityEngine } from './engine/CityEngine';
 import { TitleScreen } from './components/TitleScreen';
 import { BootScreen } from './components/BootScreen';
@@ -378,6 +379,8 @@ function createInitialSave(cfg: {
 
 export default function App() {
   const [bootDone, setBootDone] = useState(false);
+  const [diveStage, setDiveStage] = useState<'idle' | 'in' | 'out'>('idle');
+  const [diveTarget, setDiveTarget] = useState<'title' | 'setup' | 'play'>('play');
   const [screen, setScreen] = useState<'title' | 'setup' | 'play'>('title');
   const [existingSave, setExistingSave] = useState<GameSaveState | null>(() => loadSavedGame());
   const [save, setSave] = useState<GameSaveState | null>(null);
@@ -429,6 +432,52 @@ export default function App() {
   const engineRef = useRef<CityEngine | null>(null);
   const saveRef = useRef<GameSaveState | null>(save);
   saveRef.current = save;
+
+  // Cinematic "Dive into the City" transition helper (title → setup → play)
+  const diveBusyRef = useRef(false);
+  const diveTo = useCallback((target: 'title' | 'setup' | 'play') => {
+    if (diveBusyRef.current) return;
+    diveBusyRef.current = true;
+    soundEngine.unlock();
+    soundEngine.playClick();
+    setDiveTarget(target);
+    setDiveStage('in');
+    window.setTimeout(() => {
+      setScreen(target);
+      setDiveStage('out');
+      window.setTimeout(() => {
+        setDiveStage('idle');
+        diveBusyRef.current = false;
+      }, 700);
+    }, 640);
+  }, []);
+
+  const diveOverlay =
+    diveStage === 'idle' ? null : (
+      <div
+        className={`fixed inset-0 z-[90] flex flex-col justify-between overflow-hidden ${
+          diveStage === 'in' ? 'dive-in' : 'dive-out'
+        }`}
+        style={{
+          background:
+            'radial-gradient(ellipse at 50% 56%, rgba(255,224,140,0.98) 0%, rgba(196,132,32,0.88) 24%, rgba(46,26,6,0.96) 62%, #050409 100%)',
+          pointerEvents: 'auto',
+        }}
+        aria-hidden="true"
+      >
+        <div className="dive-bar h-[12vh] bg-[#050409]" />
+        <div className="dive-text flex flex-col items-center justify-center gap-3 flex-1">
+          <Crown className="w-14 h-14 sm:w-16 sm:h-16 text-[#2e1f05] drop-shadow-[0_2px_18px_rgba(255,255,255,0.55)]" strokeWidth={1.5} />
+          <p className="font-display font-extrabold tracking-[0.14em] text-3xl sm:text-5xl text-[#1d1402]">
+            {diveTarget === 'setup' ? 'CHOOSE YOUR FATE' : diveTarget === 'title' ? 'GOLDEN HOUR' : 'CITY OF GOLD'}
+          </p>
+          <p className="text-[10px] sm:text-[11px] font-black uppercase tracking-[0.5em] text-[#3a2a06]">
+            {diveTarget === 'setup' ? 'The Registry Awaits' : diveTarget === 'title' ? 'Returning to the Title' : 'Diving Into the Golden Hour'}
+          </p>
+        </div>
+        <div className="dive-bar dive-bar-bottom h-[12vh] bg-[#050409]" />
+      </div>
+    );
 
   const cureAnikaVirus = useCallback((reason: string, consumeItem?: 'anti-anika-patch' | 'aura-tonic') => {
     setAnikaVirusActive(false);
@@ -936,6 +985,42 @@ export default function App() {
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [screen, activeModal, activeBattle, evolutionEvent, showRaceStart, raceResult, photoMode, telemetry.race?.active]);
+
+  // ——— Anthem on title/setup, fanfare on arrival into the city ———
+  useEffect(() => {
+    if (!bootDone) return;
+    if (screen === 'title' || screen === 'setup') {
+      soundEngine.playTheme('anthem');
+      return () => soundEngine.stopTheme();
+    }
+    soundEngine.playTheme('fanfare');
+  }, [screen, bootDone]);
+
+  // ——— Battle / Race / Casino contextual themes (replace the fanfare; radio resumes after) ———
+  useEffect(() => {
+    if (activeBattle) {
+      soundEngine.playTheme('battle');
+    } else if (soundEngine.getTheme() === 'battle') {
+      soundEngine.stopTheme();
+    }
+  }, [activeBattle]);
+
+  const raceActive = Boolean(telemetry.race?.active);
+  useEffect(() => {
+    if (raceActive) {
+      soundEngine.playTheme('race');
+    } else if (soundEngine.getTheme() === 'race') {
+      soundEngine.stopTheme();
+    }
+  }, [raceActive]);
+
+  useEffect(() => {
+    if (activeModal === 'casino') {
+      soundEngine.playTheme('casino');
+    } else if (soundEngine.getTheme() === 'casino') {
+      soundEngine.stopTheme();
+    }
+  }, [activeModal]);
 
   const handleOpenModal = (m: ActiveModal) => {
     setPhotoMode(false);
@@ -1580,34 +1665,40 @@ export default function App() {
 
   if (screen === 'title') {
     return (
-      <TitleScreen
-        existingSave={existingSave}
-        onNewGame={() => setScreen('setup')}
-        onContinue={() => {
-          if (existingSave) {
-            setSave(existingSave);
-            setScreen('play');
-          } else {
-            setScreen('setup');
-          }
-        }}
-      />
+      <>
+        <TitleScreen
+          existingSave={existingSave}
+          onNewGame={() => diveTo('setup')}
+          onContinue={() => {
+            if (existingSave) {
+              setSave(existingSave);
+              diveTo('play');
+            } else {
+              diveTo('setup');
+            }
+          }}
+        />
+        {diveOverlay}
+      </>
     );
   }
 
   if (screen === 'setup') {
     return (
-      <SetupWizard
-        onBack={() => setScreen('title')}
+      <>
+        <SetupWizard
+        onBack={() => diveTo('title')}
         onComplete={(cfg) => {
           const fresh = createInitialSave(cfg);
           setSave(fresh);
-          setScreen('play');
           showToast(
             `Welcome to the City of Gold, ${fresh.username}! Walk up to any door [E] to step inside, or race Carr's 12-checkpoint circuit!`
           );
+          diveTo('play');
         }}
       />
+        {diveOverlay}
+      </>
     );
   }
 
@@ -2143,6 +2234,9 @@ export default function App() {
           }}
         />
       )}
+
+      {/* Cinematic dive transition overlay (title → setup → play) */}
+      {diveOverlay}
     </div>
   );
 }
