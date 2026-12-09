@@ -121,15 +121,16 @@ For transparency: a AAA open-world release like GTA 6 spans millions of lines of
 
 ## ♪ Original Soundtrack (v5.2)
 
-The game now ships with an **original procedurally composed score** — no licensed audio is bundled:
+The game ships with **real CC0 (public-domain) music** from OpenGameArt plus an original procedurally composed score — see `CREDITS.md` for attribution:
 
-| Track | Where it plays | Feel |
+| Track | Where it plays | Source |
 |---|---|---|
-| **Gold Rush** | Title & Setup | Original high-octane "dhurandhar-style" anthem — dhol-pattern percussion, phrygian menace, saw lead |
-| **City of Gold Fanfare** | Arrival in the city | Sweeping orchestral-gold D–G–Bm–A progression with lush pads |
-| **Tower Showdown** | Battles | Four-on-the-floor Am–F–G–E drive |
-| **Aurelia Circuit** | Street races | 148 BPM nitro gallop |
-| **El Dorado Velvet** | Casino | 92 BPM smoky Ebmaj7 lounge |
+| **A Newcomer (Indian tense music)** — full | Title & Setup anthem | Emmntt · CC0 · OpenGameArt (tense sitar-driven action theme) |
+| **City of Gold Fanfare** | Arrival in the city | Original, synthesized in-code (orchestral-gold D–G–Bm–A) |
+| **8-bit Danger!! Strong Boss** | Battles | HydroGene · CC0 |
+| **8-bit Epic Space Shooter Music** | Street races | HydroGene · CC0 |
+| **A Chill Fever (Loopable)** | El Dorado Casino | Pro Sensory · CC0 |
+| **Tower Showdown / Aurelia Circuit / El Dorado Velvet / Gold Rush** | Fallback originals | Synthesized in-code (used if an audio file fails to load) |
 
 **Your own licensed Dhurandhar track:** drop your legally owned copy at `public/assets/music/dhurandhar.mp3` (gitignored, never committed) and the title screen plays *your* file instead of Gold Rush. Do not download copyrighted music from YouTube without a license.
 

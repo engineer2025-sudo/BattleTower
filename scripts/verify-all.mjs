@@ -199,6 +199,20 @@ try {
     assert.ok(fs.existsSync(path.join(assetDir, 'owner-recording.wav')), 'Missing owner-recording.wav');
   });
 
+  check('CC0 OpenGameArt score bundled (title/battle/race/casino)', () => {
+    const scoreDir = path.resolve('public/assets/score');
+    const expected = [
+      'a-newcomer-indian-tense-cc0.wav',
+      'danger-strong-boss-cc0.mp3',
+      '8bit-spaceshooter-cc0.mp3',
+      'a-chill-fever-loopable-cc0.mp3',
+    ];
+    for (const f of expected) {
+      assert.ok(fs.existsSync(path.join(scoreDir, f)), `Missing ${f}`);
+      assert.ok(fs.statSync(path.join(scoreDir, f)).size > 500_000, `${f} looks truncated`);
+    }
+  });
+
   console.log(`\nAll ${passed} verification checks PASSED.`);
 } finally {
   await server.close();

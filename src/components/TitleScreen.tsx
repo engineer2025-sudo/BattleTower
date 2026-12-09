@@ -292,8 +292,8 @@ export function TitleScreen({ existingSave, onNewGame, onContinue }: Props) {
             </div>
           </div>
           <p className="mt-3 text-[8px] sm:text-[9px] text-white/40 tracking-wide">
-            Anthem: “Gold Rush” (original). Own the licensed track? Drop your copy at{' '}
-            <span className="text-gold-200/70 font-mono-num">/assets/music/dhurandhar.mp3</span> — it plays automatically.
+            Anthem: “A Newcomer” by Emmntt · CC0 · OpenGameArt. Own a licensed copy? Drop it at{' '}
+            <span className="text-gold-200/70 font-mono-num">/assets/music/dhurandhar.mp3</span> to override.
           </p>
         </div>
       </main>

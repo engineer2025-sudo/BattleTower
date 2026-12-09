@@ -2,9 +2,18 @@ import type { RadioStation, ViceElement } from '../types/game';
 
 export type ThemeId = 'anthem' | 'fanfare' | 'battle' | 'race' | 'casino';
 
-/** Optional licensed local files (gitignored) — drop your own legally owned copy in /assets/music. */
-const THEME_FILES: Partial<Record<ThemeId, string>> = {
-  anthem: '/assets/music/dhurandhar.mp3',
+/**
+ *  Bundled CC0 (public-domain) OpenGameArt tracks — see CREDITS.md.
+ *  A user's own licensed copy at /assets/music (gitignored) always takes priority for the anthem.
+ */
+const THEME_FILES: Partial<Record<ThemeId, { user?: string; bundled?: string }>> = {
+  anthem: {
+    user: '/assets/music/dhurandhar.mp3',
+    bundled: '/assets/score/a-newcomer-indian-tense-cc0.wav',
+  },
+  battle: { bundled: '/assets/score/danger-strong-boss-cc0.mp3' },
+  race: { bundled: '/assets/score/8bit-spaceshooter-cc0.mp3' },
+  casino: { bundled: '/assets/score/a-chill-fever-loopable-cc0.mp3' },
 };
 
 interface ThemeDef {
@@ -652,9 +661,17 @@ class SoundEngine {
     const ctx = this.ensureContext();
     if (!ctx || !this.musicGain) return;
     this.stopTheme(true);
-    const localFile = THEME_FILES[id];
-    if (localFile) {
-      this.probeLocalFile(localFile, () => this.startSynthTheme(id));
+    const local = THEME_FILES[id];
+    if (local) {
+      const startBundled = () => {
+        if (local.bundled) this.startFileAudio(local.bundled, () => this.startSynthTheme(id));
+        else this.startSynthTheme(id);
+      };
+      if (local.user) {
+        this.probeLocalFile(local.user, startBundled);
+        return;
+      }
+      startBundled();
       return;
     }
     this.startSynthTheme(id);
@@ -697,26 +714,27 @@ class SoundEngine {
     }
   }
 
-  private startFileAudio(url: string) {
+  private startFileAudio(url: string, onFailure?: () => void) {
     if (this.loopTimer !== null) {
       window.clearInterval(this.loopTimer);
       this.loopTimer = null;
     }
+    const fallback = onFailure ?? (() => this.startSynthTheme('anthem'));
     try {
       const audio = new Audio(url);
       audio.loop = true;
       audio.volume = this.musicMuted ? 0 : 0.55;
       audio.addEventListener('error', () => {
         this.fileAudio = null;
-        this.startSynthTheme('anthem');
+        fallback();
       });
       void audio.play().catch(() => {
         this.fileAudio = null;
-        this.startSynthTheme('anthem');
+        fallback();
       });
       this.fileAudio = audio;
     } catch {
-      this.startSynthTheme('anthem');
+      fallback();
     }
   }
 

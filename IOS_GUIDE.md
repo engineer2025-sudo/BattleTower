@@ -70,3 +70,7 @@ Located in **`ios/BattleToweriOS/`** — a 100% native iOS 16+ Swift codebase wi
 ## ♪ Title Soundtrack (v5.2)
 
 The native app synthesizes *Heroic Gold* — an original 4-bar orchestral-gold loop (D–G–Bm–A, 96 BPM) rendered on-device via `AVAudioEngine` and looped with its own player node, so SFX stay crisp on top. It starts on the title screen and stops automatically when you launch a new game or continue. No audio files ship inside the app bundle.
+
+## ♪ Music on iOS vs Web (v5.2)
+
+The **web** build bundles real CC0 OpenGameArt tracks (see `CREDITS.md`): title anthem *A Newcomer*, battle/race/casino themes. The **iOS** app stays lean (~4.4 MB) and synthesizes the original *Heroic Gold* loop natively via `AVAudioEngine` instead of shipping 30 MB of bundled audio; drop your own licensed files into the web build for the same vibe.
