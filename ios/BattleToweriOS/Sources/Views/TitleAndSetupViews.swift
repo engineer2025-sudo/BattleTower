@@ -305,7 +305,7 @@ public struct TitleScreenView: View {
                 VStack(spacing: 0) {
                     GoldLiveWireTicker()
                     HStack {
-                        Text("v5.2 · BUILD 52")
+                        Text("v5.3 · BUILD 53")
                             .font(.system(size: 7, weight: .bold, design: .monospaced))
                             .foregroundColor(.white.opacity(0.4))
                         Spacer()
@@ -320,8 +320,8 @@ public struct TitleScreenView: View {
             }
             .padding(.horizontal, 0)
         }
-        .onAppear { SoundManager.shared.playHeroicGoldTheme() }
-        .onDisappear { SoundManager.shared.stopHeroicGoldTheme() }
+        .onAppear { SoundManager.shared.playBundledTheme(file: "score-a-newcomer", ext: "wav") }
+        .onDisappear { SoundManager.shared.stopBundledTheme() }
     }
 }
 

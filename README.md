@@ -119,7 +119,7 @@ See **`unreal/BattleTowerUE5/README_UE5.md`** for step-by-step setup in Unreal E
 ## Note on Scope ("1/5 of GTA 6")
 For transparency: a AAA open-world release like GTA 6 spans millions of lines of proprietary engine/gameplay code, thousands of person-years, and hundreds of gigabytes of photogrammetry, mocap, and licensed audio. Rather than generating fake or bloated filler files, this project focuses on **clean, working, hand-architected code** delivering every requested feature in an immediately playable 3D WebGL RPG — plus a modular UE5.4+ C++ & DataTable foundation ready to scale with Fab/Quixel Megascans and high-poly assets on a workstation GPU.
 
-## ♪ Original Soundtrack (v5.2)
+## ♪ Original Soundtrack (v5.3)
 
 The game ships with **real CC0 (public-domain) music** from OpenGameArt plus an original procedurally composed score — see `CREDITS.md` for attribution:
 
@@ -134,4 +134,4 @@ The game ships with **real CC0 (public-domain) music** from OpenGameArt plus an 
 
 **Your own licensed Dhurandhar track:** drop your legally owned copy at `public/assets/music/dhurandhar.mp3` (gitignored, never committed) and the title screen plays *your* file instead of Gold Rush. Do not download copyrighted music from YouTube without a license.
 
-On **iOS**, the title screen plays the synthesized *Heroic Gold* loop rendered natively via `AVAudioEngine`.
+On **iOS**, the same CC0 tracks are bundled in the app and loop via `AVAudioPlayer` (title/battle/race/casino, auto-switching), with the native *Heroic Gold* `AVAudioEngine` loop as built-in fallback.

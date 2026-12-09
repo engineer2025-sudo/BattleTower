@@ -37,6 +37,12 @@ public struct ActiveSheetRouter: View {
             }
         }
         .preferredColorScheme(.dark)
+        .onAppear {
+            if case .casino = sheet { SoundManager.shared.playBundledTheme(file: "score-a-chill-fever", ext: "mp3") }
+        }
+        .onDisappear {
+            if case .casino = sheet { SoundManager.shared.stopBundledTheme() }
+        }
     }
 }
 

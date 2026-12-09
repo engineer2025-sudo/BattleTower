@@ -250,6 +250,44 @@ public final class SoundManager: NSObject, ObservableObject {
         themePlaying = false
     }
 
+    // MARK: - Bundled CC0 OpenGameArt Score (see CREDITS.md)
+
+    private var bundledThemePlayer: AVAudioPlayer?
+
+    /// Loops a bundled CC0 track from the app bundle (falls back to the Heroic Gold synth if missing).
+    public func playBundledTheme(file: String, ext: String) {
+        stopBundledTheme()
+        guard let url = Bundle.main.url(forResource: file, withExtension: ext) else {
+            playHeroicGoldTheme()
+            return
+        }
+        #if os(iOS)
+        try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .default, options: [.mixWithOthers])
+        try? AVAudioSession.sharedInstance().setActive(true)
+        #endif
+        do {
+            let player = try AVAudioPlayer(contentsOf: url)
+            player.numberOfLoops = -1
+            player.volume = 0.55
+            player.prepareToPlay()
+            player.play()
+            bundledThemePlayer = player
+            themePlaying = true
+        } catch {
+            playHeroicGoldTheme()
+        }
+    }
+
+    public func stopBundledTheme() {
+        bundledThemePlayer?.stop()
+        bundledThemePlayer = nil
+        stopHeroicGoldTheme()
+        #if os(iOS)
+        try? AVAudioSession.sharedInstance().setCategory(.ambient, mode: .default, options: [.mixWithOthers])
+        try? AVAudioSession.sharedInstance().setActive(true)
+        #endif
+    }
+
     private func heroicMidiToFreq(_ midi: Double) -> Double {
         440.0 * pow(2.0, (midi - 69.0) / 12.0)
     }

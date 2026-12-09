@@ -32,6 +32,10 @@
 		39C2DCED9D97B994517FDBE9 /* portrait-radiance.jpg in Resources */ = {isa = PBXBuildFile; fileRef = CD40346F3C0355F14B59AE5C /* portrait-radiance.jpg */; };
 		7AB3919CB68F5A4CE41F1832 /* portrait-senior.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 2D190C18A618A013F3A43C3C /* portrait-senior.jpg */; };
 		380835E0EED4DABCBF2D9D5C /* portrait-the-owner.jpg in Resources */ = {isa = PBXBuildFile; fileRef = CB2AB2D2FC9136B309C8CE5A /* portrait-the-owner.jpg */; };
+		A17EC0000000000000000001 /* score-a-newcomer.wav in Resources */ = {isa = PBXBuildFile; fileRef = A17EC0000000000000000005 /* score-a-newcomer.wav */; };
+		A17EC0000000000000000002 /* score-danger-strong-boss.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = A17EC0000000000000000006 /* score-danger-strong-boss.mp3 */; };
+		A17EC0000000000000000003 /* score-8bit-spaceshooter.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = A17EC0000000000000000007 /* score-8bit-spaceshooter.mp3 */; };
+		A17EC0000000000000000004 /* score-a-chill-fever.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = A17EC0000000000000000008 /* score-a-chill-fever.mp3 */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -73,6 +77,10 @@
 		B2B4A2782B9353C2CEB825AA /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		68AFA5D44B1D3367664AD4F2 /* BattleTower.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = BattleTower.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A6CD41591D2039647A75E340 /* BattleTowerCoreTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = BattleTowerCoreTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		A17EC0000000000000000005 /* score-a-newcomer.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; name = "score-a-newcomer.wav"; path = "Resources/score-a-newcomer.wav"; sourceTree = "<group>"; };
+		A17EC0000000000000000006 /* score-danger-strong-boss.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; name = "score-danger-strong-boss.mp3"; path = "Resources/score-danger-strong-boss.mp3"; sourceTree = "<group>"; };
+		A17EC0000000000000000007 /* score-8bit-spaceshooter.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; name = "score-8bit-spaceshooter.mp3"; path = "Resources/score-8bit-spaceshooter.mp3"; sourceTree = "<group>"; };
+		A17EC0000000000000000008 /* score-a-chill-fever.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; name = "score-a-chill-fever.mp3"; path = "Resources/score-a-chill-fever.mp3"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -138,6 +146,10 @@
 				CD40346F3C0355F14B59AE5C /* portrait-radiance.jpg */,
 				2D190C18A618A013F3A43C3C /* portrait-senior.jpg */,
 				CB2AB2D2FC9136B309C8CE5A /* portrait-the-owner.jpg */,
+				A17EC0000000000000000005 /* score-a-newcomer.wav */,
+				A17EC0000000000000000006 /* score-danger-strong-boss.mp3 */,
+				A17EC0000000000000000007 /* score-8bit-spaceshooter.mp3 */,
+				A17EC0000000000000000008 /* score-a-chill-fever.mp3 */,
 			);
 			name = Resources;
 			sourceTree = "<group>";
@@ -250,6 +262,10 @@
 				39C2DCED9D97B994517FDBE9 /* portrait-radiance.jpg in Resources */,
 				7AB3919CB68F5A4CE41F1832 /* portrait-senior.jpg in Resources */,
 				380835E0EED4DABCBF2D9D5C /* portrait-the-owner.jpg in Resources */,
+				A17EC0000000000000000001 /* score-a-newcomer.wav in Resources */,
+				A17EC0000000000000000002 /* score-danger-strong-boss.mp3 in Resources */,
+				A17EC0000000000000000003 /* score-8bit-spaceshooter.mp3 in Resources */,
+				A17EC0000000000000000004 /* score-a-chill-fever.mp3 in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -353,14 +369,14 @@
 				ASSETCATALOG_COMPILER_ACCENT_COLOR_NAME = AccentColor;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 52;
+				CURRENT_PROJECT_VERSION = 53;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 5.2;
+				MARKETING_VERSION = 5.3;
 				PRODUCT_BUNDLE_IDENTIFIER = com.battletower.cityofgold;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -374,14 +390,14 @@
 				ASSETCATALOG_COMPILER_ACCENT_COLOR_NAME = AccentColor;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 52;
+				CURRENT_PROJECT_VERSION = 53;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 5.2;
+				MARKETING_VERSION = 5.3;
 				PRODUCT_BUNDLE_IDENTIFIER = com.battletower.cityofgold;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;

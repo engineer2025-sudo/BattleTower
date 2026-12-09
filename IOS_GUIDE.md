@@ -67,9 +67,9 @@ Located in **`ios/BattleToweriOS/`** — a 100% native iOS 16+ Swift codebase wi
   - **Live Auto-FPS Dynamic Resolution Scaler** + **⚡ 60 FPS Turbo** preset in Graphics Studio (`[G]`).
   - Existing saves with slow defaults are automatically tuned once on first load.
 
-## ♪ Title Soundtrack (v5.2)
+## ♪ Title Soundtrack (v5.3)
 
-The native app synthesizes *Heroic Gold* — an original 4-bar orchestral-gold loop (D–G–Bm–A, 96 BPM) rendered on-device via `AVAudioEngine` and looped with its own player node, so SFX stay crisp on top. It starts on the title screen and stops automatically when you launch a new game or continue. No audio files ship inside the app bundle.
+The native app bundles the same CC0 OpenGameArt tracks as the web build (see `CREDITS.md`): title anthem *A Newcomer*, *Danger!! Strong Boss* in battle, *8-bit Epic Space Shooter* during street races, and *A Chill Fever* at the casino. They loop via `AVAudioPlayer` with a `.playback` session and stop/swap automatically with game state. If any file is missing from the bundle, the app falls back to *Heroic Gold* — an original 4-bar orchestral-gold loop synthesized live via `AVAudioEngine` on its own player node.
 
 ## ♪ Music on iOS vs Web (v5.2)
 

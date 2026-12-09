@@ -48,6 +48,8 @@ struct RootGameView: View {
 
                 if store.battle != nil {
                     BattleOverlayView(store: store)
+                        .onAppear { SoundManager.shared.playBundledTheme(file: "score-danger-strong-boss", ext: "mp3") }
+                        .onDisappear { SoundManager.shared.stopBundledTheme() }
                 }
 
                 if store.showOwnerEncounter {
@@ -69,6 +71,13 @@ struct RootGameView: View {
                 if let s = store.save { store.syncAllToScene(s) }
             }
             updateSceneMode()
+        }
+        .onChange(of: store.telemetry.raceActive) { active in
+            if active {
+                SoundManager.shared.playBundledTheme(file: "score-8bit-spaceshooter", ext: "mp3")
+            } else {
+                SoundManager.shared.stopBundledTheme()
+            }
         }
         .onChange(of: store.screen) { _ in updateSceneMode() }
         .onChange(of: store.activeSheet) { _ in updateSceneMode() }
