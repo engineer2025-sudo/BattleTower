@@ -7,13 +7,23 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="Battle Tower" />
+    <meta name="description" content="Battle Tower: City of Gold — a 3D open-world Pokémon-style RPG. Bond with your Vice, cruise supercars, outrun Anika, and ascend 10 floors of the Battle Tower in a golden-hour GTA-inspired metropolis." />
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="icon" type="image/png" href="/assets/app-icon.png" />
     <link rel="apple-touch-icon" href="/assets/app-icon.png" />
     <title>BATTLE TOWER · City of Gold</title>
   </head>
   <body class="bg-[#09080c] text-[#f8f3e8] overflow-hidden select-none antialiased">
-    <div id="root"></div>
+    <div id="root">
+      <!-- Pre-paint splash: replaced by React on mount -->
+      <div style="position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#07060a;font-family:Georgia,serif">
+        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="margin-bottom:18px;filter:drop-shadow(0 0 18px rgba(244,207,106,.45))">
+          <path d="M3 8.5l4.5 3.5L12 4.5l4.5 7.5L21 8.5l-1.8 9.5H4.8L3 8.5z" fill="#f4cf6a" stroke="#fff3c4" stroke-width="1.1" stroke-linejoin="round"/>
+        </svg>
+        <div style="font-size:44px;font-weight:800;letter-spacing:.06em;line-height:.92;text-align:center;background:linear-gradient(180deg,#fff6d6,#f4cf6a 45%,#c99124 88%,#ffdf89);-webkit-background-clip:text;background-clip:text;color:transparent">BATTLE<br>TOWER</div>
+        <div style="margin-top:10px;font-size:10px;letter-spacing:.5em;color:rgba(255,255,255,.72);font-family:Arial,sans-serif">CITY OF GOLD</div>
+      </div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

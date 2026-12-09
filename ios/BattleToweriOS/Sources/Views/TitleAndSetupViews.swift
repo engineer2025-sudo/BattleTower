@@ -348,7 +348,12 @@ public struct SetupWizardView: View {
                 // Header
                 HStack {
                     Button {
-                        if step > 1 { step -= 1 } else { store.screen = .title }
+                        if step > 1 {
+                            SoundManager.shared.playClick()
+                            withAnimation(.spring(response: 0.42, dampingFraction: 0.8)) { step -= 1 }
+                        } else {
+                            store.screen = .title
+                        }
                     } label: {
                         Image(systemName: "chevron.left")
                             .font(.headline)
@@ -366,6 +371,44 @@ public struct SetupWizardView: View {
                 }
                 .padding(.horizontal, 16)
                 .padding(.top, 10)
+
+                // Animated 3-phase progress rail
+                HStack(spacing: 6) {
+                    ForEach(["IDENTITY", "VICE", "POWER"], id: \.self) { label in
+                        let index = ["IDENTITY", "VICE", "POWER"].firstIndex(of: label)! + 1
+                        let reached = step >= index
+                        let cleared = step > index
+                        Button {
+                            if index <= step {
+                                SoundManager.shared.playClick()
+                                withAnimation(.spring(response: 0.42, dampingFraction: 0.8)) { step = index }
+                            }
+                        } label: {
+                            VStack(spacing: 4) {
+                                HStack(spacing: 5) {
+                                    Image(systemName: cleared ? "checkmark.circle.fill" : (reached ? "circle.inset.filled" : "circle"))
+                                        .font(.system(size: 10, weight: .bold))
+                                    Text(label)
+                                        .font(.system(size: 8, weight: .black, design: .monospaced))
+                                        .tracking(1.4)
+                                }
+                                .foregroundColor(reached ? .towerGold : .white.opacity(0.35))
+                                GeometryReader { g in
+                                    ZStack(alignment: .leading) {
+                                        Capsule().fill(Color.white.opacity(0.12)).frame(height: 3)
+                                        Capsule().fill(LinearGradient(colors: [Color(hex: 0xFFE69A), Color.towerGold], startPoint: .leading, endPoint: .trailing))
+                                            .frame(width: reached ? g.size.width : 0, height: 3)
+                                    }
+                                }
+                                .frame(height: 3)
+                            }
+                            .frame(maxWidth: .infinity)
+                        }
+                        .disabled(index > step)
+                    }
+                }
+                .padding(.horizontal, 18)
+                .animation(.spring(response: 0.42, dampingFraction: 0.8), value: step)
 
                 ScrollView {
                     VStack(spacing: 16) {
@@ -387,11 +430,12 @@ public struct SetupWizardView: View {
                     if step < 3 {
                         Button("Next Step →") {
                             SoundManager.shared.playClick()
-                            step += 1
+                            withAnimation(.spring(response: 0.42, dampingFraction: 0.8)) { step += 1 }
                         }
                         .buttonStyle(GoldGradientButtonStyle())
                     } else {
                         Button("🚀 Launch Into City of Gold") {
+                            SoundManager.shared.playJackpot()
                             let method = levelMode == 0 ? "Random Roll (Lv.\(rolledLevel))" : "Form \(chosenForm)/10 (Lv.\(finalLevel))"
                             store.startNewGame(
                                 username: username,

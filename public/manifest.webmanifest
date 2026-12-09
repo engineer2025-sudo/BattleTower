@@ -1,12 +1,24 @@
 {
   "name": "Battle Tower: City of Gold",
   "short_name": "Battle Tower",
-  "description": "3D open-world Battle T.O.W.E.R. companion RPG set in the City of Gold.",
+  "description": "3D open-world Battle T.O.W.E.R. companion RPG set in the golden-hour City of Gold. Bond with your Vice, cruise supercars, and ascend 10 floors of the Battle Tower.",
+  "id": "/",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#09080f",
+  "background_color": "#07060a",
   "theme_color": "#f4cf6a",
   "orientation": "landscape",
+  "lang": "en",
+  "dir": "ltr",
+  "categories": ["games", "entertainment", "role-playing"],
+  "shortcuts": [
+    {
+      "name": "Enter the City",
+      "short_name": "Play",
+      "description": "Launch straight into the City of Gold",
+      "url": "/"
+    }
+  ],
   "icons": [
     {
       "src": "/assets/app-icon.png",

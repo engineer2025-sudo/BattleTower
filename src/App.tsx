@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { CityEngine } from './engine/CityEngine';
 import { TitleScreen } from './components/TitleScreen';
+import { BootScreen } from './components/BootScreen';
 import { SetupWizard } from './components/SetupWizard';
 import { GameHUD } from './components/GameHUD';
 import { DialogueModal } from './components/DialogueModal';
@@ -376,6 +377,7 @@ function createInitialSave(cfg: {
 }
 
 export default function App() {
+  const [bootDone, setBootDone] = useState(false);
   const [screen, setScreen] = useState<'title' | 'setup' | 'play'>('title');
   const [existingSave, setExistingSave] = useState<GameSaveState | null>(() => loadSavedGame());
   const [save, setSave] = useState<GameSaveState | null>(null);
@@ -1571,6 +1573,10 @@ export default function App() {
     setActiveNpcId(null);
     engineRef.current?.startStreetRace(laps, save?.timeOfDay ?? 'golden');
   };
+
+  if (!bootDone) {
+    return <BootScreen onDone={() => setBootDone(true)} />;
+  }
 
   if (screen === 'title') {
     return (
