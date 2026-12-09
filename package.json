@@ -1,7 +1,7 @@
 {
   "name": "battletower",
   "private": true,
-  "version": "1.0.0",
+  "version": "5.2.0",
   "type": "module",
   "description": "Battle Tower: City of Gold — 3D Luxury Monster-Battler RPG",
   "scripts": {

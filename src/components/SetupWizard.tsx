@@ -123,7 +123,7 @@ export function SetupWizard({ onBack, onComplete }: Props) {
       />
 
       {/* Header & Progress */}
-      <header className="relative z-10 w-full max-w-6xl mx-auto px-5 sm:px-8 pt-6 pb-4 flex flex-wrap items-center justify-between gap-4">
+      <header className="relative z-10 w-full max-w-6xl mx-auto px-5 sm:px-8 pt-6 pb-4 flex flex-wrap items-center justify-between gap-4 animate-rise-in">
         <button
           onClick={() => {
             soundEngine.playClick();
@@ -177,7 +177,7 @@ export function SetupWizard({ onBack, onComplete }: Props) {
       </header>
 
       {/* Step Content */}
-      <main className="relative z-10 flex-1 w-full max-w-6xl mx-auto px-5 sm:px-8 pb-8 flex items-center justify-center">
+      <main className="relative z-10 flex-1 w-full max-w-6xl mx-auto px-5 sm:px-8 pb-8 flex items-center justify-center animate-rise-in rise-d2">
         {/* === STEP 1: USERNAME === */}
         {step === 1 && (
           <div className="w-full max-w-xl glass-gold rounded-3xl p-7 sm:p-10 text-center">
