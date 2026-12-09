@@ -71,6 +71,6 @@ Located in **`ios/BattleToweriOS/`** — a 100% native iOS 16+ Swift codebase wi
 
 The native app bundles the same CC0 OpenGameArt tracks as the web build (see `CREDITS.md`): title anthem *A Newcomer*, *Danger!! Strong Boss* in battle, *8-bit Epic Space Shooter* during street races, and *A Chill Fever* at the casino. They loop via `AVAudioPlayer` with a `.playback` session and stop/swap automatically with game state. If any file is missing from the bundle, the app falls back to *Heroic Gold* — an original 4-bar orchestral-gold loop synthesized live via `AVAudioEngine` on its own player node.
 
-## ♪ Music on iOS vs Web (v5.2)
+## ♪ Music on iOS vs Web (v5.3)
 
-The **web** build bundles real CC0 OpenGameArt tracks (see `CREDITS.md`): title anthem *A Newcomer*, battle/race/casino themes. The **iOS** app stays lean (~4.4 MB) and synthesizes the original *Heroic Gold* loop natively via `AVAudioEngine` instead of shipping 30 MB of bundled audio; drop your own licensed files into the web build for the same vibe.
+Both builds bundle the same CC0 OpenGameArt tracks (see `CREDITS.md`). iOS plays them via `AVAudioPlayer` with a `.playback` session (straight over silent mode) and swaps themes with game state — title anthem on launch, battle track in fights, race track on Carr's circuit, lounge track at the casino. The native *Heroic Gold* `AVAudioEngine` loop remains as a zero-file fallback. Note the iOS app is now ~30 MB heavier because the audio ships inside the bundle.
