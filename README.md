@@ -119,7 +119,17 @@ See **`unreal/BattleTowerUE5/README_UE5.md`** for step-by-step setup in Unreal E
 ## Note on Scope ("1/5 of GTA 6")
 For transparency: a AAA open-world release like GTA 6 spans millions of lines of proprietary engine/gameplay code, thousands of person-years, and hundreds of gigabytes of photogrammetry, mocap, and licensed audio. Rather than generating fake or bloated filler files, this project focuses on **clean, working, hand-architected code** delivering every requested feature in an immediately playable 3D WebGL RPG — plus a modular UE5.4+ C++ & DataTable foundation ready to scale with Fab/Quixel Megascans and high-poly assets on a workstation GPU.
 
-## ♪ Original Soundtrack (v5.3)
+## 🌍 The Doubled City of Gold (v5.4 · native iOS)
+
+The native iPhone app's world is now **2× on each axis — roughly 4× the playable area** — the biggest City of Gold ever shipped. New districts ring the original downtown (golden-hour boulevard, marina boardwalk, casinos and boutique untouched):
+
+- **North Meridian Terraces** — the golden Meridian Obelisk anchors the north approach, flanked by twin Meridian high-rises (`WEST MERIDIAN TERRACES` / `EAST MERIDIAN TERRACES` on the HUD).
+- **Harbor Loop** — a south-edge promenade with a white-and-gold **Lighthouse**, marble breakwaters with teal/orange beacon lights, and twin **Harbor Loop** towers (`WEST HARBOR LOOP` / `EAST HARBOR LOOP`).
+- **Neon Outskirts** (west ring, `NEON OUTSKIRTS` EXIT 9) and **Aurelia Extension** (east ring, `AURELIA EXTENSION` MILE 4) mid-ring neon slabs.
+
+Graphics upgrades: cool ocean-bounce fill light, 2048 shadow map on Ultra Metal, richer HDR bloom, emission-lit ocean shader, building-mounted neon signage, and a new drivable **Meridian Phantom S** supercar hidden in the West Harbor Loop. Sound: nitro whoosh on flame boost, engine ignition rumble, and a two-tone checkpoint chime from the race gates.
+
+## ♪ Original Soundtrack (v5.4)
 
 The game ships with **real CC0 (public-domain) music** from OpenGameArt plus an original procedurally composed score — see `CREDITS.md` for attribution:
 

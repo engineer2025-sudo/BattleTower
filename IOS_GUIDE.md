@@ -67,10 +67,14 @@ Located in **`ios/BattleToweriOS/`** — a 100% native iOS 16+ Swift codebase wi
   - **Live Auto-FPS Dynamic Resolution Scaler** + **⚡ 60 FPS Turbo** preset in Graphics Studio (`[G]`).
   - Existing saves with slow defaults are automatically tuned once on first load.
 
-## ♪ Title Soundtrack (v5.3)
+## 🌍 v5.4 — The Doubled City of Gold (iOS)
+
+The iPhone world is now **2× each axis (~4× the area)**. Downtown (Battle Tower Plaza, La Boutique, El Dorado Casino, Vice Mart, Fountain, Marina Boardwalk) is unchanged, but everything beyond it is brand-new: **North Meridian Terraces** (Obelisk landmark, twin high-rises), **Harbor Loop** (south promenade, Lighthouse, breakwater beacons, Marble rail), **Neon Outskirts** (west ring) and **Aurelia Extension** (east ring), plus 14 extra skyline towers, an outer ring road with gold dashes, outer palm rows, ring streetlamps, a cool fill light, 2048 shadow maps on Ultra Metal, and a hidden drivable **Meridian Phantom S** in the West Harbor Loop. Sound additions: nitro whoosh, engine ignition rumble, race-gate checkpoint chime. Playable bounds are now `±106` / `z -110…100`.
+
+## ♪ Title Soundtrack (v5.4)
 
 The native app bundles the same CC0 OpenGameArt tracks as the web build (see `CREDITS.md`): title anthem *A Newcomer*, *Danger!! Strong Boss* in battle, *8-bit Epic Space Shooter* during street races, and *A Chill Fever* at the casino. They loop via `AVAudioPlayer` with a `.playback` session and stop/swap automatically with game state. If any file is missing from the bundle, the app falls back to *Heroic Gold* — an original 4-bar orchestral-gold loop synthesized live via `AVAudioEngine` on its own player node.
 
-## ♪ Music on iOS vs Web (v5.3)
+## ♪ Music on iOS vs Web (v5.4)
 
 Both builds bundle the same CC0 OpenGameArt tracks (see `CREDITS.md`). iOS plays them via `AVAudioPlayer` with a `.playback` session (straight over silent mode) and swaps themes with game state — title anthem on launch, battle track in fights, race track on Car's circuit, lounge track at the casino. The native *Heroic Gold* `AVAudioEngine` loop remains as a zero-file fallback. Note the iOS app is now ~30 MB heavier because the audio ships inside the bundle.

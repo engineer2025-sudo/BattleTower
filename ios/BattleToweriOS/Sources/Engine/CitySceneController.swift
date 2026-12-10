@@ -186,6 +186,7 @@ public final class CitySceneController: NSObject, SCNSceneRendererDelegate {
     private var camCurrent = SCNVector3(0, 8, 30)
     private var drivingCarIndex: Int? = nil
     private var nitro: Float = 100
+    private var nitroWasActive: Bool = false
     private var isFakeDead: Bool = false
 
     // THE OWNER state
@@ -220,7 +221,30 @@ public final class CitySceneController: NSObject, SCNSceneRendererDelegate {
         (-10, 10, -52, -35),   // Battle Tower
         (-36, -21, -16, 4),    // La Boutique
         (21, 37, -15, 6),      // El Dorado Casino
-        (-34, -20, -39, -27)   // Lord Context Vice Mart
+        (-34, -20, -39, -27),  // Lord Context Vice Mart
+        (-7, 7, -88, -68),     // North Meridian Obelisk
+        (-84, -72, -90, -78),  // West Meridian high-rise (-78, -84)
+        (72, 84, -90, -78),    // East Meridian high-rise (78, -84)
+        (-31.5, -20.5, -93.5, -82.5), // North Terrace west tower
+        (22.5, 33.5, -93.5, -82.5),   // North Terrace east tower
+        (-87, -77, 61, 71),    // West Harbor Loop tower
+        (77, 87, 61, 71),      // East Harbor Loop tower
+        (-3.5, 3.5, 94.8, 99.2), // Harbor Loop Lighthouse
+        (-101, -91, -57, -47), // North-west Meridian slab
+        (-88.5, -79.5, -34.5, -25.5), // West Meridian slab (Neon Outskirts sign tower)
+        (91, 101, -57, -47),   // North-east Meridian slab
+        (79.5, 88.5, -32.5, -23.5),   // East Meridian slab (Aurelia Extension sign tower)
+        (-102.5, -93.5, 25.5, 34.5),  // West Harbor far slab
+        (93.5, 102.5, 25.5, 34.5),    // East Harbor far slab
+        (-34, -26, 72, 80),    // Harbor west approach block
+        (26, 34, 72, 80),      // Harbor east approach block
+        (-70, -62, -6, 2),     // Neon Outskirts mid-ring slab
+        (62, 70, -6, 2),       // Aurelia Extension mid-ring slab
+        (-47, -37, -50, -40),  // Original west flank tower
+        (37, 47, -50, -40),    // Original east flank tower
+        (24.5, 35.5, -43.5, -32.5), // Original north-east tower
+        (-50.5, -41.5, 9.5, 18.5),  // Original south-west flank tower
+        (41.5, 50.5, 11.5, 20.5)   // Original south-east flank tower
     ]
 
     public init(store: GameStore) {
@@ -323,6 +347,7 @@ public final class CitySceneController: NSObject, SCNSceneRendererDelegate {
         drivingCarIndex = bestIdx
         playerNode.isHidden = true
         companionNode.isHidden = true
+        Task { @MainActor in SoundManager.shared.playEngineIgnite() }
     }
 
     public func startRace() {
@@ -422,8 +447,8 @@ public final class CitySceneController: NSObject, SCNSceneRendererDelegate {
         let wantShadow = cfg.shadowsEnabled && cfg.preset != .turbo60
         sunLightNode.light?.castsShadow = wantShadow
         sunLightNode.light?.shadowMapSize = cfg.preset == .ultraMetal
-            ? CGSize(width: 1536, height: 1536)
-            : CGSize(width: 1024, height: 1024)
+            ? CGSize(width: 2048, height: 2048)
+            : CGSize(width: 1536, height: 1536)
         sunLightNode.light?.shadowSampleCount = cfg.preset == .ultraMetal ? 4 : 2
         fountainParticles?.isHidden = !cfg.particlesEnabled
 
@@ -452,19 +477,19 @@ public final class CitySceneController: NSObject, SCNSceneRendererDelegate {
     }
 
     private func buildWorld() {
-        scene.fogStartDistance = 95
-        scene.fogEndDistance = 260
-        scene.fogDensityExponent = 1.2
+        scene.fogStartDistance = 150
+        scene.fogEndDistance = 430
+        scene.fogDensityExponent = 1.15
 
         // Camera
         let cam = SCNCamera()
         cam.fieldOfView = 54
         cam.zNear = 0.3
-        cam.zFar = 320
+        cam.zFar = 520
         cam.wantsHDR = true
-        cam.exposureOffset = -0.15
-        cam.bloomIntensity = 0.18
-        cam.bloomThreshold = 1.4
+        cam.exposureOffset = -0.10
+        cam.bloomIntensity = 0.26
+        cam.bloomThreshold = 1.25
         cam.bloomBlurRadius = 6.0
         cameraNode.camera = cam
         cameraNode.position = camCurrent
@@ -475,15 +500,16 @@ public final class CitySceneController: NSObject, SCNSceneRendererDelegate {
         sun.type = .directional
         sun.castsShadow = true
         sun.shadowMode = .forward
-        sun.shadowRadius = 2.0
+        sun.shadowRadius = 2.4
         sun.shadowBias = 0.002
-        sun.orthographicScale = 52
+        sun.orthographicScale = 118
         sun.zNear = 10
-        sun.zFar = 190
+        sun.zFar = 280
+        sun.shadowMapSize = CGSize(width: 2048, height: 2048)
         sun.shadowColor = UIColor(red: 0.06, green: 0.04, blue: 0.12, alpha: 0.48)
         sunLightNode.light = sun
-        sunLightNode.position = SCNVector3(-45, 58, -65)
-        sunLightNode.look(at: SCNVector3(0, 0, -5))
+        sunLightNode.position = SCNVector3(-72, 74, -96)
+        sunLightNode.look(at: SCNVector3(0, 0, -6))
         scene.rootNode.addChildNode(sunLightNode)
 
         let amb = SCNLight()
@@ -491,18 +517,30 @@ public final class CitySceneController: NSObject, SCNSceneRendererDelegate {
         ambientLightNode.light = amb
         scene.rootNode.addChildNode(ambientLightNode)
 
+        // Cool fill light from the ocean side — adds depth on Metal without a second shadow pass
+        let fill = SCNLight()
+        fill.type = .directional
+        fill.castsShadow = false
+        fill.color = UIColor(hex: 0x8FB4FF)
+        fill.intensity = 230
+        let fillNode = SCNNode()
+        fillNode.light = fill
+        fillNode.position = SCNVector3(58, 40, 74)
+        fillNode.look(at: SCNVector3(0, 0, -6))
+        scene.rootNode.addChildNode(fillNode)
+
         // Glowing Sunset Sun Disc
         let sunDisc = SCNNode(geometry: SCNSphere(radius: 14))
         let sunMat = SCNMaterial()
         sunMat.lightingModel = .constant
         sunMat.diffuse.contents = UIColor(hex: 0xFFDF96)
         sunDisc.geometry?.materials = [sunMat]
-        sunDisc.position = SCNVector3(-75, 42, -185)
+        sunDisc.position = SCNVector3(-152, 58, -348)
         scene.rootNode.addChildNode(sunDisc)
 
         // Animated Coastal Ocean (lightweight 2-term Metal surface shader modifier — almost 0 GPU cost!)
-        let oceanGeo = SCNPlane(width: 600, height: 600)
-        oceanGeo.firstMaterial = pbrMat(hex: 0x0C354A, metalness: 0.28, roughness: 0.18)
+        let oceanGeo = SCNPlane(width: 1080, height: 1080)
+        oceanGeo.firstMaterial = pbrMat(hex: 0x0C354A, metalness: 0.28, roughness: 0.18, emission: 0x062A3E)
         oceanGeo.firstMaterial?.shaderModifiers = [
             .surface: """
             vec2 wp = _surface.position.xz * 0.15;
@@ -530,12 +568,12 @@ public final class CitySceneController: NSObject, SCNSceneRendererDelegate {
         let staticCity = SCNNode()
 
         // Island deck + glossy boulevard asphalt + South Marina Boardwalk
-        let island = SCNNode(geometry: SCNBox(width: 112, height: 2.2, length: 112, chamferRadius: 0))
+        let island = SCNNode(geometry: SCNBox(width: 224, height: 2.2, length: 224, chamferRadius: 0))
         island.geometry?.materials = [darkMarbleMat]
         island.position = SCNVector3(0, -1.1, -4)
         staticCity.addChildNode(island)
 
-        let road = SCNNode(geometry: SCNBox(width: 108, height: 0.08, length: 108, chamferRadius: 0))
+        let road = SCNNode(geometry: SCNBox(width: 220, height: 0.08, length: 220, chamferRadius: 0))
         road.geometry?.materials = [asphaltMat]
         road.position = SCNVector3(0, 0.0, -4)
         staticCity.addChildNode(road)
@@ -557,6 +595,36 @@ public final class CitySceneController: NSObject, SCNSceneRendererDelegate {
             staticCity.addChildNode(post)
         }
 
+        // OUTER HARBOR LOOP promenade — the doubled world's southern edge (2x map, 4x area)
+        let outerBoardwalk = SCNNode(geometry: SCNBox(width: 216, height: 0.2, length: 15, chamferRadius: 0))
+        outerBoardwalk.geometry?.materials = [marbleMat]
+        outerBoardwalk.position = SCNVector3(0, 0.08, 97)
+        staticCity.addChildNode(outerBoardwalk)
+        let outerRail = SCNNode(geometry: SCNBox(width: 216, height: 0.14, length: 0.3, chamferRadius: 0))
+        outerRail.geometry?.materials = [goldMat]
+        outerRail.position = SCNVector3(0, 1.1, 103.5)
+        staticCity.addChildNode(outerRail)
+        for x in stride(from: -102, through: 102, by: 12) {
+            let post = SCNNode(geometry: SCNBox(width: 0.35, height: 1.0, length: 0.35, chamferRadius: 0))
+            post.geometry?.materials = [marbleMat]
+            post.position = SCNVector3(Float(x), 0.6, 103.5)
+            staticCity.addChildNode(post)
+        }
+        // Twin harbour breakwaters poking into the sunset ocean
+        for sign in [-1, 1] as [Int] {
+            let breakwater = SCNNode(geometry: SCNBox(width: 30, height: 1.6, length: 6, chamferRadius: 0))
+            breakwater.geometry?.materials = [darkMarbleMat]
+            breakwater.position = SCNVector3(Float(sign) * 118, -0.2, 111)
+            staticCity.addChildNode(breakwater)
+            let beacon = SCNNode(geometry: SCNSphere(radius: 0.7))
+            let beaconMat = SCNMaterial()
+            beaconMat.lightingModel = .constant
+            beaconMat.diffuse.contents = UIColor(hex: sign < 0 ? 0x2DD4BF : 0xFB923C)
+            beacon.geometry?.materials = [beaconMat]
+            beacon.position = SCNVector3(Float(sign) * 118, 1.6, 111)
+            staticCity.addChildNode(beacon)
+        }
+
         // Golden boulevard center dashes
         for z in stride(from: -28, through: 32, by: 6) where abs(z) > 10 {
             let dash = SCNNode(geometry: SCNBox(width: 0.32, height: 0.02, length: 2.8, chamferRadius: 0))
@@ -569,6 +637,20 @@ public final class CitySceneController: NSObject, SCNSceneRendererDelegate {
             dash.geometry?.materials = [glowGoldMat]
             dash.position = SCNVector3(Float(x), 0.05, 19)
             staticCity.addChildNode(dash)
+        }
+        for x in stride(from: -105, through: 105, by: 8) where abs(x) > 10 {
+            let dash = SCNNode(geometry: SCNBox(width: 2.6, height: 0.02, length: 0.3, chamferRadius: 0))
+            dash.geometry?.materials = [glowGoldMat]
+            dash.position = SCNVector3(Float(x), 0.05, -99)
+            staticCity.addChildNode(dash)
+        }
+        for z in stride(from: -104, through: 100, by: 8) where abs(z + 4) > 12 {
+            for side in [-1, 1] as [Int] {
+                let dash = SCNNode(geometry: SCNBox(width: 0.3, height: 0.02, length: 2.6, chamferRadius: 0))
+                dash.geometry?.materials = [glowGoldMat]
+                dash.position = SCNVector3(Float(side) * 103, 0.05, Float(z))
+                staticCity.addChildNode(dash)
+            }
         }
 
         // Central Golden Sun Fountain Plaza
@@ -653,7 +735,21 @@ public final class CitySceneController: NSObject, SCNSceneRendererDelegate {
         // Background Golden-Hour Skyline Towers
         let skyline: [(Float, Float, Float, Float)] = [
             (-42, -45, 36, 10), (42, -45, 42, 10), (30, -38, 30, 11),
-            (-46, 14, 24, 9), (46, 16, 28, 9)
+            (-46, 14, 24, 9), (46, 16, 28, 9),
+            // WEST MERIDIAN TERRACES (NW quadrant)
+            (-78, -84, 46, 12), (-96, -52, 38, 10), (-84, -30, 30, 9),
+            // NORTH MERIDIAN TERRACES (north approach)
+            (-26, -88, 40, 11), (28, -88, 40, 11),
+            // EAST MERIDIAN TERRACES (NE quadrant)
+            (78, -84, 50, 12), (96, -52, 36, 10), (84, -28, 32, 9),
+            // WEST HARBOR LOOP (SW quadrant)
+            (-82, 66, 26, 10), (-98, 30, 22, 9),
+            // EAST HARBOR LOOP (SE quadrant)
+            (82, 66, 26, 10), (98, 30, 22, 9),
+            // HARBOR LOOP approach blocks
+            (-30, 76, 18, 8), (30, 76, 18, 8),
+            // NEON OUTSKIRTS / AURELIA EXTENSION mid-ring slabs
+            (-66, -2, 20, 8), (66, -2, 20, 8)
         ]
         for (sx, sz, sh, sw) in skyline {
             let b = SCNNode(geometry: SCNBox(width: CGFloat(sw), height: CGFloat(sh), length: CGFloat(sw), chamferRadius: 0.2))
@@ -666,11 +762,59 @@ public final class CitySceneController: NSObject, SCNSceneRendererDelegate {
             staticCity.addChildNode(cap)
         }
 
+        // NORTH MERIDIAN OBELISK — glowing spire anchoring the doubled world's north quarter
+        let obBase = SCNNode(geometry: SCNBox(width: 11, height: 3.5, length: 11, chamferRadius: 0.3))
+        obBase.geometry?.materials = [darkMarbleMat]
+        obBase.position = SCNVector3(0, 1.75, -78)
+        staticCity.addChildNode(obBase)
+        let obMid = SCNNode(geometry: SCNBox(width: 7, height: 6.5, length: 7, chamferRadius: 0.3))
+        obMid.geometry?.materials = [glassBlueMat]
+        obMid.position = SCNVector3(0, 6.75, -78)
+        staticCity.addChildNode(obMid)
+        let obCone = SCNNode(geometry: SCNCone(topRadius: 0.15, bottomRadius: 2.6, height: 21))
+        obCone.geometry?.materials = [glowGoldMat]
+        obCone.position = SCNVector3(0, 20.5, -78)
+        staticCity.addChildNode(obCone)
+        for hy in [11, 15] {
+            let ring = SCNNode(geometry: SCNTorus(ringRadius: 4.6, pipeRadius: 0.3))
+            ring.geometry?.materials = [glowGoldMat]
+            ring.position = SCNVector3(0, Float(hy), -78)
+            staticCity.addChildNode(ring)
+        }
+
+        // HARBOR LOOP LIGHTHOUSE — sentinel on the southern promenade
+        let lhTower = SCNNode(geometry: SCNCylinder(radius: 2.15, height: 14.5))
+        lhTower.geometry?.materials = [pbrMat(hex: 0xE8E2D0, metalness: 0.05, roughness: 0.55)]
+        lhTower.position = SCNVector3(0, 7.25, 97)
+        staticCity.addChildNode(lhTower)
+        let lhBand = SCNNode(geometry: SCNCylinder(radius: 2.25, height: 2.1))
+        lhBand.geometry?.materials = [pbrMat(hex: 0xBE123C, metalness: 0.2, roughness: 0.4, emission: 0x4C0519)]
+        lhBand.position = SCNVector3(0, 9.4, 97)
+        staticCity.addChildNode(lhBand)
+        let lhLamp = SCNNode(geometry: SCNSphere(radius: 1.5))
+        let lhLampMat = SCNMaterial()
+        lhLampMat.lightingModel = .constant
+        lhLampMat.diffuse.contents = UIColor(hex: 0xFFE9A8)
+        lhLamp.geometry?.materials = [lhLampMat]
+        lhLamp.position = SCNVector3(0, 15.6, 97)
+        staticCity.addChildNode(lhLamp)
+        let lhCap = SCNNode(geometry: SCNCone(topRadius: 0.1, bottomRadius: 1.6, height: 2.4))
+        lhCap.geometry?.materials = [goldMat]
+        lhCap.position = SCNVector3(0, 17.4, 97)
+        staticCity.addChildNode(lhCap)
+
         // 14 Coastal Palm Trees (merged into flattened staticCity!)
         let palmCoords: [(Float, Float)] = [
             (-18, 37), (-7, 37), (7, 37), (18, 37), (-34, 37), (34, 37),
             (-16, 11), (16, 11), (-16, -2), (16, -2), (-16, -18), (16, -18),
-            (-13, -30), (13, -30)
+            (-13, -30), (13, -30),
+            // OUTER HARBOR LOOP promenade (doubled south edge)
+            (-88, 88), (-66, 88), (-44, 88), (-22, 88), (0, 88), (22, 88),
+            (44, 88), (66, 88), (88, 88),
+            // Meridian Terraces approach palms (doubled north edge)
+            (-60, -96), (-36, -96), (36, -96), (60, -96),
+            // Mid-ring corner sentries
+            (-92, -60), (92, -60), (-92, 58), (92, 58)
         ]
         for (px, pz) in palmCoords {
             let trunk = SCNNode(geometry: SCNCylinder(radius: 0.24, height: 8.6))
@@ -688,6 +832,16 @@ public final class CitySceneController: NSObject, SCNSceneRendererDelegate {
         }
 
         // Streetlamps
+        for (lx, lz) in [(-52, -52), (52, -52), (-52, 28), (52, 28), (-100, -20), (100, -20), (-56, -110 + 14), (56, -110 + 14)] as [(Float, Float)] {
+            let pole = SCNNode(geometry: SCNCylinder(radius: 0.1, height: 5.0))
+            pole.geometry?.materials = [goldMat]
+            pole.position = SCNVector3(lx, 2.5, lz)
+            staticCity.addChildNode(pole)
+            let bulb = SCNNode(geometry: SCNSphere(radius: 0.34))
+            bulb.geometry?.materials = [glowGoldMat]
+            bulb.position = SCNVector3(lx, 5.15, lz)
+            staticCity.addChildNode(bulb)
+        }
         for (lx, lz) in [(-14, 24), (14, 24), (-14, 4), (14, 4), (-14, -14), (14, -14)] as [(Float, Float)] {
             let pole = SCNNode(geometry: SCNCylinder(radius: 0.1, height: 5.0))
             pole.geometry?.materials = [goldMat]
@@ -708,6 +862,10 @@ public final class CitySceneController: NSObject, SCNSceneRendererDelegate {
         addSign("LA BOUTIQUE", "RADIANCE · 5 CANON T-SHIRTS", bg: 0x2E0F24, border: 0xF472B6, pos: SCNVector3(-21.2, 8.6, -6), rotY: .pi / 2, w: 10, h: 2.5)
         addSign("EL DORADO CASINO", "GENTLEMAN FABIAN · VIP FLOOR", bg: 0x2B0C14, border: 0xFFD86B, pos: SCNVector3(21.2, 9.6, -4.5), rotY: -.pi / 2, w: 11, h: 2.7)
         addSign("VICE MART & ARMORY", "LORD CONTEXT (L) · 1TB RAM SWORD", bg: 0x06211A, border: 0x34D399, pos: SCNVector3(-27, 7.2, -26.7), rotY: 0, w: 9.5, h: 2.4)
+        addSign("MERIDIAN TERRACES", "NORTH CANYON · OBELISK ROW", bg: 0x0E1A2E, border: 0x38BDF8, pos: SCNVector3(0, 8.4, -74.4), rotY: 0, w: 6.4, h: 1.7)
+        addSign("HARBOR LOOP", "SOUTH PROMENADE · PIER 1", bg: 0x0A2626, border: 0x2DD4BF, pos: SCNVector3(0, 5.6, 94.55), rotY: .pi, w: 4.6, h: 1.3)
+        addSign("NEON OUTSKIRTS", "WEST RING · EXIT 9", bg: 0x220E22, border: 0xE879F9, pos: SCNVector3(-79.4, 16.5, -30), rotY: .pi / 2, w: 8, h: 2.0)
+        addSign("AURELIA EXTENSION", "EAST RING · MILE 4", bg: 0x241206, border: 0xFB923C, pos: SCNVector3(79.4, 16.5, -28), rotY: -.pi / 2, w: 8, h: 2.0)
 
         // Fountain Spray Particles (low birth rate = buttery smooth 60 FPS)
         let fNode = SCNNode()
@@ -729,6 +887,7 @@ public final class CitySceneController: NSObject, SCNSceneRendererDelegate {
         spawnSupercar(name: "Car's 24K V12", bodyHex: 0xD4AF37, trimHex: 0x111827, x: 7.5, z: 22, yaw: -.pi / 2)
         spawnSupercar(name: "El Dorado Crimson GT", bodyHex: 0xBE123C, trimHex: 0xFFD86B, x: 16, z: 12, yaw: 0)
         spawnSupercar(name: "Marina Emerald Spyder", bodyHex: 0x059669, trimHex: 0xE2E8F0, x: -16, z: 14, yaw: .pi)
+        spawnSupercar(name: "Meridian Phantom S", bodyHex: 0x38BDF8, trimHex: 0x0B1220, x: -78, z: -62, yaw: .pi / 4)
 
         // 12 Glowing Race Checkpoint Rings (hidden until race starts)
         for cp in CanonicalData.raceCheckpoints {
@@ -1035,8 +1194,8 @@ public final class CitySceneController: NSObject, SCNSceneRendererDelegate {
     }
 
     private func clampedPosition(x: Float, z: Float) -> SCNVector3 {
-        var nx = max(-50, min(50, x))
-        var nz = max(-54, min(46, z))
+        var nx = max(-106, min(106, x))
+        var nz = max(-110, min(100, z))
         for (minX, maxX, minZ, maxZ) in colliders {
             if nx > minX && nx < maxX && nz > minZ && nz < maxZ {
                 let dLeft = abs(nx - minX)
@@ -1145,8 +1304,12 @@ public final class CitySceneController: NSObject, SCNSceneRendererDelegate {
             let throttle = blocked ? Float(0) : sy
             let steer = blocked ? Float(0) : -sx
             let isBoosting = boost && throttle > 0.1 && nitro > 2
-            let topSpeed: Float = isBoosting ? 36 : 24
-            let accel: Float = isBoosting ? 28 : 17
+            if isBoosting && !nitroWasActive {
+                Task { @MainActor in SoundManager.shared.playNitro() }
+            }
+            nitroWasActive = isBoosting
+            let topSpeed: Float = isBoosting ? 40 : 27
+            let accel: Float = isBoosting ? 31 : 19
             if abs(throttle) > 0.05 {
                 car.speed += throttle * accel * fdt
                 car.speed = max(-10, min(topSpeed, car.speed))
@@ -1249,7 +1412,7 @@ public final class CitySceneController: NSObject, SCNSceneRendererDelegate {
                             self?.store?.handleRaceCompleted(seconds: finishSec)
                         }
                     } else {
-                        Task { @MainActor in SoundManager.shared.playClick() }
+                        Task { @MainActor in SoundManager.shared.playCheckpoint() }
                     }
                 }
             }
@@ -1374,6 +1537,18 @@ public final class CitySceneController: NSObject, SCNSceneRendererDelegate {
     }
 
     private func districtName(x: Float, z: Float) -> String {
+        if z < -56 {
+            if x < -28 { return "WEST MERIDIAN TERRACES" }
+            if x > 28 { return "EAST MERIDIAN TERRACES" }
+            return "NORTH MERIDIAN TERRACES"
+        }
+        if z > 52 {
+            if x < -28 { return "WEST HARBOR LOOP" }
+            if x > 28 { return "EAST HARBOR LOOP" }
+            return "HARBOR LOOP"
+        }
+        if x < -52 { return "NEON OUTSKIRTS" }
+        if x > 52 { return "AURELIA EXTENSION" }
         if z < -28 { return "BATTLE TOWER PLAZA" }
         if z > 32 { return "MARINA BOARDWALK" }
         if x < -17 { return "LA BOUTIQUE AVENUE" }

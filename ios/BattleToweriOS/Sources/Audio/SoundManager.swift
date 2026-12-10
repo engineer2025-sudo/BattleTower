@@ -207,6 +207,25 @@ public final class SoundManager: NSObject, ObservableObject {
         hapticLight()
     }
 
+    /// Turbo whoosh for the V12 nitro flame — square riser + low cone-roar stack.
+    public func playNitro() {
+        playToneSweep(startHz: 160, endHz: 690, duration: 0.34, gain: 0.46, waveform: 1)
+        playToneSweep(startHz: 82, endHz: 196, duration: 0.30, gain: 0.34)
+        hapticMedium()
+    }
+
+    /// Low ignition rumble when the supercar rouses.
+    public func playEngineIgnite() {
+        playToneSweep(startHz: 52, endHz: 158, duration: 0.28, gain: 0.50, waveform: 1)
+        hapticHeavy()
+    }
+
+    /// Bright two-tone gate chime for Clearing a race checkpoint.
+    public func playCheckpoint() {
+        playToneSweep(startHz: 784, endHz: 1175, duration: 0.15, gain: 0.36, waveform: 2)
+        hapticSuccess()
+    }
+
     public func playOwnerAppear() {
         playToneSweep(startHz: 261, endHz: 523, duration: 0.55, gain: 0.45, waveform: 2)
         hapticMedium()
