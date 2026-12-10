@@ -41,7 +41,7 @@ public final class SoundManager: NSObject, ObservableObject {
     private func configureSession() {
         #if os(iOS)
         let session = AVAudioSession.sharedInstance()
-        try? session.setCategory(.ambient, mode: .default, options: [.mixWithOthers])
+        try? session.setCategory(.playback, mode: .default, options: [.mixWithOthers])
         try? session.setActive(true)
         #endif
     }
@@ -126,7 +126,7 @@ public final class SoundManager: NSObject, ObservableObject {
         ownerIsPlaying = false
         ownerMeterLevel = 0
         #if os(iOS)
-        try? AVAudioSession.sharedInstance().setCategory(.ambient, mode: .default, options: [.mixWithOthers])
+        try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .default, options: [.mixWithOthers])
         #endif
     }
 
@@ -283,7 +283,7 @@ public final class SoundManager: NSObject, ObservableObject {
         bundledThemePlayer = nil
         stopHeroicGoldTheme()
         #if os(iOS)
-        try? AVAudioSession.sharedInstance().setCategory(.ambient, mode: .default, options: [.mixWithOthers])
+        try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .default, options: [.mixWithOthers])
         try? AVAudioSession.sharedInstance().setActive(true)
         #endif
     }
