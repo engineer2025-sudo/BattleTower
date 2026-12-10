@@ -1,6 +1,6 @@
 # GAME_COMPARISON.md — Battle Tower: City of Gold vs. Other Game Types
 
-An honest, grounded comparison: what Battle Tower is, what it shares with bigger games, where it legitimately competes, and where it can't (yet). Comparison basis: shipped v5.4 build (web/macOS + native iOS).
+An honest, grounded comparison: what Battle Tower is, what it shares with bigger games, where it legitimately competes, and where it can't (yet). Comparison basis: shipped v5.5 build (web/macOS + native iOS).
 
 ## 1 · What Battle Tower actually is
 

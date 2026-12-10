@@ -119,7 +119,7 @@ See **`unreal/BattleTowerUE5/README_UE5.md`** for step-by-step setup in Unreal E
 ## Note on Scope ("1/5 of GTA 6")
 For transparency: a AAA open-world release like GTA 6 spans millions of lines of proprietary engine/gameplay code, thousands of person-years, and hundreds of gigabytes of photogrammetry, mocap, and licensed audio. Rather than generating fake or bloated filler files, this project focuses on **clean, working, hand-architected code** delivering every requested feature in an immediately playable 3D WebGL RPG — plus a modular UE5.4+ C++ & DataTable foundation ready to scale with Fab/Quixel Megascans and high-poly assets on a workstation GPU.
 
-## 🌍 The Doubled City of Gold (v5.4 · native iOS)
+## 🌍 The Doubled City of Gold (v5.5 · native iOS)
 
 The native iPhone app's world is now **2× on each axis — roughly 4× the playable area** — the biggest City of Gold ever shipped. New districts ring the original downtown (golden-hour boulevard, marina boardwalk, casinos and boutique untouched):
 
@@ -128,6 +128,8 @@ The native iPhone app's world is now **2× on each axis — roughly 4× the play
 - **Neon Outskirts** (west ring, `NEON OUTSKIRTS` EXIT 9) and **Aurelia Extension** (east ring, `AURELIA EXTENSION` MILE 4) mid-ring neon slabs.
 
 Graphics upgrades: cool ocean-bounce fill light, 2048 shadow map on Ultra Metal, richer HDR bloom, emission-lit ocean shader, building-mounted neon signage, and a new drivable **Meridian Phantom S** supercar hidden in the West Harbor Loop. Sound: nitro whoosh on flame boost, engine ignition rumble, and a two-tone checkpoint chime from the race gates.
+
+**v5.5 — GTA III-style cell streaming:** the static city is now partitioned into a 7×7 grid of separately-flattened cells (32 units each). Only cells within 155 units of the player are submitted to Metal; the rest cost zero draw calls. Ground slabs, rails and breakwaters span cells on an always-visible base layer, and fog is tuned (120→380) to swallow the cell boundary. Same trick GTA III used to cram a whole city onto a PS2 — here it keeps the doubled world buttery on iPhone GPUs.
 
 ## ♪ Original Soundtrack (v5.4)
 

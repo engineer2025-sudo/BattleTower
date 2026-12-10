@@ -360,7 +360,7 @@ export function TitleScreen({ existingSave, onNewGame, onContinue }: Props) {
         </div>
         <div className="hidden sm:flex items-center px-4 shrink-0 border-l border-gold-300/25">
           <span className="text-[8px] uppercase tracking-[0.24em] text-white/45 whitespace-nowrap">
-            v5.4 · Build 54 · WebGL Metal
+            v5.5 · Build 55 · WebGL Metal
           </span>
         </div>
       </div>

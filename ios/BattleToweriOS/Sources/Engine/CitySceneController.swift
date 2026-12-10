@@ -187,6 +187,8 @@ public final class CitySceneController: NSObject, SCNSceneRendererDelegate {
     private var drivingCarIndex: Int? = nil
     private var nitro: Float = 100
     private var nitroWasActive: Bool = false
+    private var cellNodes: [(node: SCNNode, center: SCNVector3)] = []
+    private let streamRadius: Float = 155
     private var isFakeDead: Bool = false
 
     // THE OWNER state
@@ -477,9 +479,9 @@ public final class CitySceneController: NSObject, SCNSceneRendererDelegate {
     }
 
     private func buildWorld() {
-        scene.fogStartDistance = 150
-        scene.fogEndDistance = 430
-        scene.fogDensityExponent = 1.15
+        scene.fogStartDistance = 120
+        scene.fogEndDistance = 380
+        scene.fogDensityExponent = 1.2
 
         // Camera
         let cam = SCNCamera()
@@ -853,9 +855,48 @@ public final class CitySceneController: NSObject, SCNSceneRendererDelegate {
             staticCity.addChildNode(bulb)
         }
 
-        // Flatten entire static skyline into minimal Metal draw calls!
-        let flattened = staticCity.flattenedClone()
-        scene.rootNode.addChildNode(flattened)
+        // GTA III-STYLE CELL STREAMING: partition the static city into a 7x7 grid
+        // (32u cells). Every cell is flattened separately and submitted only while the
+        // player is near it — far districts cost ZERO Metal draw calls. Ground slabs,
+        // boardwalks, rails and breakwaters span multiple cells, so they live on an
+        // always-visible base layer. Fog absorbs the boundary so nothing visibly pops.
+        let cellSize: Float = 32
+        let worldMinX: Float = -112
+        let worldMinZ: Float = -116
+        let baseLayer = SCNNode()
+        var cellBuckets: [Int: SCNNode] = [:]
+        for child in staticCity.childNodes {
+            let (bmin, bmax) = child.boundingBox
+            let spanX = bmax.x - bmin.x
+            let spanZ = bmax.z - bmin.z
+            if max(spanX, spanZ) > cellSize * 0.9 {
+                baseLayer.addChildNode(child) // mega-slab: spans cells, always drawn
+                continue
+            }
+            let gx = max(0, min(6, Int(floor((child.position.x - worldMinX) / cellSize))))
+            let gz = max(0, min(6, Int(floor((child.position.z - worldMinZ) / cellSize))))
+            let key = gz * 7 + gx
+            let bucket: SCNNode
+            if let existing = cellBuckets[key] {
+                bucket = existing
+            } else {
+                bucket = SCNNode()
+                cellBuckets[key] = bucket
+            }
+            bucket.addChildNode(child)
+        }
+        if !baseLayer.childNodes.isEmpty {
+            scene.rootNode.addChildNode(baseLayer.flattenedClone())
+        }
+        for (key, bucket) in cellBuckets {
+            let cell = bucket.flattenedClone()
+            let gx = key % 7
+            let gz = key / 7
+            let cx = worldMinX + (Float(gx) + 0.5) * cellSize
+            let cz = worldMinZ + (Float(gz) + 0.5) * cellSize
+            scene.rootNode.addChildNode(cell)
+            cellNodes.append((node: cell, center: SCNVector3(cx, 0, cz)))
+        }
 
         // Crisp illuminated building signage
         addSign("BATTLE TOWER", "10 FLOORS · SENIOR (L) & THE OWNER", bg: 0x160F24, border: 0xFFD86B, pos: SCNVector3(0, 14, -34.7), rotY: 0, w: 12, h: 3)
@@ -1227,6 +1268,16 @@ public final class CitySceneController: NSObject, SCNSceneRendererDelegate {
         lastUpdateTime = time
         elapsed += dt
         let fdt = Float(dt)
+
+        // Stream cells in/out with distance (squared distances, zero allocs)
+        if !cellNodes.isEmpty {
+            let rr = streamRadius * streamRadius
+            for cell in cellNodes {
+                let dx = cell.center.x - playerPos.x
+                let dz = cell.center.z - playerPos.z
+                cell.node.isHidden = (dx * dx + dz * dz) > rr
+            }
+        }
 
         // FPS measurement
         fpsFrames += 1

@@ -67,9 +67,11 @@ Located in **`ios/BattleToweriOS/`** — a 100% native iOS 16+ Swift codebase wi
   - **Live Auto-FPS Dynamic Resolution Scaler** + **⚡ 60 FPS Turbo** preset in Graphics Studio (`[G]`).
   - Existing saves with slow defaults are automatically tuned once on first load.
 
-## 🌍 v5.4 — The Doubled City of Gold (iOS)
+## 🌍 v5.5 — The Doubled City of Gold (iOS)
 
 The iPhone world is now **2× each axis (~4× the area)**. Downtown (Battle Tower Plaza, La Boutique, El Dorado Casino, Vice Mart, Fountain, Marina Boardwalk) is unchanged, but everything beyond it is brand-new: **North Meridian Terraces** (Obelisk landmark, twin high-rises), **Harbor Loop** (south promenade, Lighthouse, breakwater beacons, Marble rail), **Neon Outskirts** (west ring) and **Aurelia Extension** (east ring), plus 14 extra skyline towers, an outer ring road with gold dashes, outer palm rows, ring streetlamps, a cool fill light, 2048 shadow maps on Ultra Metal, and a hidden drivable **Meridian Phantom S** in the West Harbor Loop. Sound additions: nitro whoosh, engine ignition rumble, race-gate checkpoint chime. Playable bounds are now `±106` / `z -110…100`.
+
+**v5.5 — GTA III-style cell streaming:** the static city is partitioned into a 7×7 grid of separately-flattened cells (32 units each). Only cells within 155 units of the player are drawn; far districts cost zero Metal draw calls. Multi-cell mega-slabs (island, road, boardwalks, rails, breakwaters) live on an always-visible base layer, and fog is tuned (120→380) to hide the boundary.
 
 ## ♪ Title Soundtrack (v5.4)
 
