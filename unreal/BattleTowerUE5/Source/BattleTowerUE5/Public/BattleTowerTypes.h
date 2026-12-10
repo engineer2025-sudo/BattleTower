@@ -58,7 +58,7 @@ enum class ERaceMedal : uint8
     Bronze,
     Silver,
     Gold,
-    CarrRecord UMETA(DisplayName = "Carr's Record")
+    CarRecord UMETA(DisplayName = "Car's Record")
 };
 
 /** DataTable Row: DT_Vices & DT_Fakemons_Tower (6 Core Vices + 23 Real-Time Fakémon) */
@@ -138,7 +138,7 @@ struct FWardrobeItemRow : public FTableRowBase
     UPROPERTY(EditAnywhere, BlueprintReadWrite) FString Description;
 };
 
-/** DataTable Row: DT_StreetRaceCircuit (Carr's 12 Checkpoints — scaled 100cm = 1m) */
+/** DataTable Row: DT_StreetRaceCircuit (Car's 12 Checkpoints — scaled 100cm = 1m) */
 USTRUCT(BlueprintType)
 struct FRaceCheckpointRow : public FTableRowBase
 {

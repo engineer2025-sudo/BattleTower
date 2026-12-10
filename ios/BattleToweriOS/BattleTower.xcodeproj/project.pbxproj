@@ -26,7 +26,7 @@
 		E2F0CE3027F396C9E1CEB4E2 /* hero-city-of-gold.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 94DD3B925E9EBDAAD65A22A6 /* hero-city-of-gold.jpg */; };
 		00532B0083899F91908CE1AD /* owner-recording.wav in Resources */ = {isa = PBXBuildFile; fileRef = 045561FE1DFC9A61B62364CF /* owner-recording.wav */; };
 		5D63DFA72697608F30B26949 /* portrait-anika.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 797A6C12C5145D807A26A96C /* portrait-anika.jpg */; };
-		D294A157618DA42EEFEAE049 /* portrait-carr.jpg in Resources */ = {isa = PBXBuildFile; fileRef = F8270A86247CF7B8BE929B3A /* portrait-carr.jpg */; };
+		D294A157618DA42EEFEAE049 /* portrait-car.jpg in Resources */ = {isa = PBXBuildFile; fileRef = F8270A86247CF7B8BE929B3A /* portrait-car.jpg */; };
 		FA7471426221A09027A28873 /* portrait-fabian.jpg in Resources */ = {isa = PBXBuildFile; fileRef = E0EA63BBACE9CBC4D09AE6CD /* portrait-fabian.jpg */; };
 		651306C600D6316AD27B6221 /* portrait-lord-context.jpg in Resources */ = {isa = PBXBuildFile; fileRef = A8AEC8F5EC35F9DE52257034 /* portrait-lord-context.jpg */; };
 		39C2DCED9D97B994517FDBE9 /* portrait-radiance.jpg in Resources */ = {isa = PBXBuildFile; fileRef = CD40346F3C0355F14B59AE5C /* portrait-radiance.jpg */; };
@@ -68,7 +68,7 @@
 		94DD3B925E9EBDAAD65A22A6 /* hero-city-of-gold.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; name = "hero-city-of-gold.jpg"; path = "Resources/hero-city-of-gold.jpg"; sourceTree = "<group>"; };
 		045561FE1DFC9A61B62364CF /* owner-recording.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; name = "owner-recording.wav"; path = "Resources/owner-recording.wav"; sourceTree = "<group>"; };
 		797A6C12C5145D807A26A96C /* portrait-anika.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; name = "portrait-anika.jpg"; path = "Resources/portrait-anika.jpg"; sourceTree = "<group>"; };
-		F8270A86247CF7B8BE929B3A /* portrait-carr.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; name = "portrait-carr.jpg"; path = "Resources/portrait-carr.jpg"; sourceTree = "<group>"; };
+		F8270A86247CF7B8BE929B3A /* portrait-car.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; name = "portrait-car.jpg"; path = "Resources/portrait-car.jpg"; sourceTree = "<group>"; };
 		E0EA63BBACE9CBC4D09AE6CD /* portrait-fabian.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; name = "portrait-fabian.jpg"; path = "Resources/portrait-fabian.jpg"; sourceTree = "<group>"; };
 		A8AEC8F5EC35F9DE52257034 /* portrait-lord-context.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; name = "portrait-lord-context.jpg"; path = "Resources/portrait-lord-context.jpg"; sourceTree = "<group>"; };
 		CD40346F3C0355F14B59AE5C /* portrait-radiance.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; name = "portrait-radiance.jpg"; path = "Resources/portrait-radiance.jpg"; sourceTree = "<group>"; };
@@ -140,7 +140,7 @@
 				94DD3B925E9EBDAAD65A22A6 /* hero-city-of-gold.jpg */,
 				045561FE1DFC9A61B62364CF /* owner-recording.wav */,
 				797A6C12C5145D807A26A96C /* portrait-anika.jpg */,
-				F8270A86247CF7B8BE929B3A /* portrait-carr.jpg */,
+				F8270A86247CF7B8BE929B3A /* portrait-car.jpg */,
 				E0EA63BBACE9CBC4D09AE6CD /* portrait-fabian.jpg */,
 				A8AEC8F5EC35F9DE52257034 /* portrait-lord-context.jpg */,
 				CD40346F3C0355F14B59AE5C /* portrait-radiance.jpg */,
@@ -256,7 +256,7 @@
 				E2F0CE3027F396C9E1CEB4E2 /* hero-city-of-gold.jpg in Resources */,
 				00532B0083899F91908CE1AD /* owner-recording.wav in Resources */,
 				5D63DFA72697608F30B26949 /* portrait-anika.jpg in Resources */,
-				D294A157618DA42EEFEAE049 /* portrait-carr.jpg in Resources */,
+				D294A157618DA42EEFEAE049 /* portrait-car.jpg in Resources */,
 				FA7471426221A09027A28873 /* portrait-fabian.jpg in Resources */,
 				651306C600D6316AD27B6221 /* portrait-lord-context.jpg in Resources */,
 				39C2DCED9D97B994517FDBE9 /* portrait-radiance.jpg in Resources */,

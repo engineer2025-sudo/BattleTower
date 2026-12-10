@@ -125,7 +125,7 @@ export const MAP_POIS: MapPOI[] = [
 
 export const SUPERCAR_SPAWNS: { x: number; z: number; yaw: number; color: string; accent: string; name: string }[] = [
   { x: 16, z: 22, yaw: -Math.PI / 2, color: '#c49d45', accent: '#121016', name: 'Aurelia V12 Matte Gold' },
-  { x: 18, z: 12, yaw: 0.25, color: '#181720', accent: '#f4cf6a', name: "Carr's Carbon GT" },
+  { x: 18, z: 12, yaw: 0.25, color: '#181720', accent: '#f4cf6a', name: "Car's Carbon GT" },
   { x: -16, z: 24, yaw: Math.PI / 2, color: '#e6dfd0', accent: '#d9a132', name: 'Riviera Pearl Spyder' },
 ];
 

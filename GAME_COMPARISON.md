@@ -7,7 +7,7 @@ An honest, grounded comparison: what Battle Tower is, what it shares with bigger
 A **single-player, single-codebase hybrid** of five genres:
 
 - **Monster-collecting RPG** — 23 canonical Fakémon, 18×18 type chart, 3-stage evolutions, Ace LOCKED-IN (2.25× STAB), XP/level/stat math
-- **Open-world driving** — drivable supercars, 12-checkpoint Carr's circuit, stunt ramps, drift, heat system
+- **Open-world driving** — drivable supercars, 12-checkpoint Car's circuit, stunt ramps, drift, heat system
 - **Casino simulation** — Slots/Blackjack/Roulette with in-game Pokédollars (not real money)
 - **Satire open world** — GTA-style third person in a golden-hour art-deco metropolis
 - **Management light-RPG** — squad of 6, PC storage vault, wardrobe, garage tuning, trophies (36), dailies/contracts

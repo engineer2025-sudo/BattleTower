@@ -53,7 +53,7 @@ export function DialogueModal({
     } else {
       speechText = `Good evening, ${save.username}! ${npc.greeting} (Reach 55% Elegance at Radiance's La Boutique for a ₽3,500,000 Pokédollar gift — currently ${elegance}%!)`;
     }
-  } else if (npcId === 'carr' && save.quests.beatCarr) {
+  } else if (npcId === 'car' && save.quests.beatCar) {
     speechText = `Yo ${save.username}! Still recovering from you gap-camming my V12. Grab a matte-gold coupe anytime, hit my 12-gate race strip, or outrun Anika at 220 MPH!`;
   }
 
@@ -194,7 +194,7 @@ export function DialogueModal({
                 className="px-4 py-3 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/32 border border-cyan-400/55 text-cyan-100 font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition cursor-pointer"
               >
                 <Flag className="w-4 h-4 text-cyan-300" />
-                Enter Carr&apos;s 12-Checkpoint Street Race (Up to ₽2,688)
+                Enter Car&apos;s 12-Checkpoint Street Race (Up to ₽2,688)
               </button>
             )}
 

@@ -1,17 +1,17 @@
 [
   {
-    "Name": "carr",
-    "Id": "carr",
-    "DisplayName": "Carr",
+    "Name": "car",
+    "Id": "car",
+    "DisplayName": "Car",
     "Role": "Midnight Street Rival · Garage Boss",
     "District": "Golden Boulevard",
     "WorldX_cm": 1300,
     "WorldY_cm": 1400,
     "bCanBattle": true,
     "RewardAurels": 1250000,
-    "PortraitAsset": "/assets/portrait-carr.jpg",
+    "PortraitAsset": "/assets/portrait-car.jpg",
     "ActionShortcut": "race",
-    "Greeting": "Yo! Yes, my name is literally Carr and yes, I drive a twin-turbo V12 coupe. My parents knew what they were doing. Anyway, gas costs ₽4,200,000 Pokédollars a gallon now (that's like $420? No wait, $4.20... math is hard when currency is this weak). Also if Anika yells 'AKSHAJ', DO NOT STOP — press F and floor it!"
+    "Greeting": "Yo! Yes, my name is literally Car and yes, I drive a twin-turbo V12 coupe. My parents knew what they were doing. Anyway, gas costs ₽4,200,000 Pokédollars a gallon now (that's like $420? No wait, $4.20... math is hard when currency is this weak). Also if Anika yells 'AKSHAJ', DO NOT STOP — press F and floor it!"
   },
   {
     "Name": "fabian",

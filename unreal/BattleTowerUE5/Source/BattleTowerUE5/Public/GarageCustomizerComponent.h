@@ -30,7 +30,7 @@ struct FGarageUpgradeConfig
 };
 
 /**
- * Carr's Custom Garage component synced with AurumOS Phone (src/data/openWorldExtras.ts).
+ * Car's Custom Garage component synced with AurumOS Phone (src/data/openWorldExtras.ts).
  * Drives dynamic material instance paint/underglow parameters & Tier 1-3 vehicle tuning multipliers.
  */
 UCLASS(ClassGroup = (BattleTower), meta = (BlueprintSpawnableComponent))

@@ -93,7 +93,7 @@
     "RecommendedWeapon": "greatsword",
     "OptimalDistance": "close",
     "SignatureTip": "Use lifesteal sustain to stabilize while baiting resisted moves into high-power counters.",
-    "ArchiveEntry": "Sheds scarred metallic scales after every tenth duel, replacing them with keener edges."
+    "ArchiveEntry": "Sheds scared metallic scales after every tenth duel, replacing them with keener edges."
   },
   {
     "Name": "magistreel",
@@ -135,7 +135,7 @@
     "Name": "raikitsu",
     "SpeciesId": "raikitsu",
     "Classification": "Real-Time Fakémon",
-    "Habitat": "Carr’s Strip Neon Rift",
+    "Habitat": "Car’s Strip Neon Rift",
     "CombatRole": "Hyper-Offense Blitz Fox",
     "RecommendedClass": "ace",
     "RecommendedWeapon": "shuriken",

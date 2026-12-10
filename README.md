@@ -6,7 +6,7 @@ A playable **3D luxury monster-battler RPG** inspired by Pokémon companions and
 
 ## v5.0 Highlights (Overhaul)
 - **GTA 6-Vibe Golden-Hour Graphics**: Dual-layer GLSL volumetric drifting cloud sky, 4-octave animated coastal ocean shader with specular sun path & shoreline foam, grounded radial AO contact shadows under characters & Fakémon, THE OWNER volumetric golden sky-beam & rotating outer rune ring, Anika pulsing magenta alert ring, and properly calibrated HDR exposure.
-- **Zero Invented Names / 100% Canonical Cast**: All AI-invented Vices (`Solflare`..`Ferrumax`), invented NPCs, and invented starter names removed. Play with **ONLY** the **23 canonical Real-Time Battle T.O.W.E.R. Fakémon** and **7 user-given characters**: `Carr`, `Gentleman Fabian`, `Radiance`, `Lord Context (L)`, `Senior (L)`, `Anika`, and `THE OWNER`.
+- **Zero Invented Names / 100% Canonical Cast**: All AI-invented Vices (`Solflare`..`Ferrumax`), invented NPCs, and invented starter names removed. Play with **ONLY** the **23 canonical Real-Time Battle T.O.W.E.R. Fakémon** and **7 user-given characters**: `Car`, `Gentleman Fabian`, `Radiance`, `Lord Context (L)`, `Senior (L)`, `Anika`, and `THE OWNER`.
 - **Weak Pokédollars (`₽`) & Live USD Comparison**: `$1.00 USD = ₽10,000 Pokédollars` — every wallet badge, shop item, weapon, casino chip, race, tower floor, and contract shows ultra-weak `₽` alongside `≈ $USD`.
 - **Ancient Relic Weapons Series**: `Ancient Shards` (`₽4.5M` / `$450`), `Ancient-Switchblade` (`₽18M` / `$1,800`), **`Ancient Sword`** priced to **1 TB DDR5 ECC server RAM (`$8,500 USD` = `₽85,000,000`)**, and `Ancient Greatsword` (`₽125M` / `$12,500`) — all with bespoke 3D meshes!
 - **Anika Chase, Anika Virus & The Anika Series (`[K]`)**: Anika yells `"AKSHAJ!!"`, chases you across the City of Gold (8m proximity trigger / dialogue / phone), and inflicts the comedic **Anika Virus** (6-cycle fake-death/revive ragdoll loop — **never deducts your 3 canonical lives!** Cure via Anti-Anika Patch, Aura Tonic, or Golden Sun Fountain). Plus 6 playable comedy episodes (`₽54,000,000` payout).
@@ -78,13 +78,13 @@ npm run test:cpp     # Compile & run standalone C++20 BattleTowerCore tests
 - **El Dorado Grand Casino** (Viktor Vance) — Playable **Slots**, **Blackjack**, and **Roulette**.
 - **Aurum Vice Mart** (Dr. Maris) — Free squad heals, potions, evolution stones (`Ascendancy Stone`, `Sovereign Catalyst`), class-switching items, and Vice adoption.
 - **Battle Tower (10 Floors)** — Escalating PvE battles up to **Floor 10 (Gentleman Fabian)**.
-- **Carr's 12-Checkpoint Street Race Strip** — Drivable supercars with 1-lap & 2-lap time trials, nitro refills (`+22%`/gate), live split HUD, cyan map markers, and medal payouts (`Carr's Record`, `Gold`, `Silver`, `Bronze`).
-- **Cast** — `Carr`, `Gentleman Fabian`, `Madame Camille`, `Viktor Vance`, `Elena Sol`, `DJ Sol`, and `Dr. Maris` (all 7 NPCs & 6 core Vices include bespoke generated portrait art in `public/assets/`).
+- **Car's 12-Checkpoint Street Race Strip** — Drivable supercars with 1-lap & 2-lap time trials, nitro refills (`+22%`/gate), live split HUD, cyan map markers, and medal payouts (`Car's Record`, `Gold`, `Silver`, `Bronze`).
+- **Cast** — `Car`, `Gentleman Fabian`, `Madame Camille`, `Viktor Vance`, `Elena Sol`, `DJ Sol`, and `Dr. Maris` (all 7 NPCs & 6 core Vices include bespoke generated portrait art in `public/assets/`).
 
 ### 4. Visual Engine, Motion3D Mini Engine & Controls
 - **Calibrated WebGL2 HDR PBR Pipeline**: Custom twilight-to-amber golden-hour PMREM IBL (`src/engine/hdrHelpers.ts`), physically clamped linear `Reflector` planar mirrors (`createLinearReflectorShader()`), MSAA `HalfFloatType` `EffectComposer`, selective `UnrealBloomPass` (`threshold: 1.55`, `strength: 0.14`), single `OutputPass` (ACES Filmic + sRGB), clamped LDR `CinematicLensShader`, `8×` anisotropic procedural PBR textures, landmark ambient-occlusion contact shadows, Art-Deco crosswalks & brass-trimmed granite curbs, animated shoreline surf foam, and **Graphics Studio (`[G]`)** with live FPS, **ACES Exposure** (`0.55–1.25`), and 1-click **Visual Look Presets** (`Cinematic`, `Moody Noir`, `Vivid Vice`, `Crisp Raw`).
 - **Motion3D Mini Engine (`src/engine/motion3d.ts` + `src/components/MotionProvider.tsx`)**: Compact **59.9 kB gzipped** bundle combining **`cannon-es`** (`SAPBroadphase` + body sleeping, 24 knockable interactive street props — gold apex cones, champagne crates, velvet stanchions, and marina beach balls), second-order damped 3D spring kinematics (`Spring1D` / `Spring3D`, 4-channel supercar suspension pitch/roll/heave + dynamic speed FOV, character turn banking, battle squash-and-stretch + impact hit-stop), and tree-shaken **`motion/react`** (`LazyMotion` + `domAnimation`) spring UI animations.
-- **Open-World Systems**: **AurumOS Smartphone (`[Tab]`)** (Carr's Custom Garage, 8 Daily Contracts, 4-station FM Radio, Snapmatic photo filters, Secret Stats), **6 Wild Dimensional Rifts** (catch Vices/Fakémon with Aurel & Sovereign Orbs), **4 Neon Stunt Jump Ramps**, **12 Golden Vault Stashes**, **5-Star City Spotlight Heat**, rotating **5 Battle Dimensions**, **Distance × Weapon range synergy**, and **full 18×18 Pokémon Type Chart**.
+- **Open-World Systems**: **AurumOS Smartphone (`[Tab]`)** (Car's Custom Garage, 8 Daily Contracts, 4-station FM Radio, Snapmatic photo filters, Secret Stats), **6 Wild Dimensional Rifts** (catch Vices/Fakémon with Aurel & Sovereign Orbs), **4 Neon Stunt Jump Ramps**, **12 Golden Vault Stashes**, **5-Star City Spotlight Heat**, rotating **5 Battle Dimensions**, **Distance × Weapon range synergy**, and **full 18×18 Pokémon Type Chart**.
 - **3-Stage Vice Evolutions**: Stage I (Lv. 1, `1.0×`), Stage II (Lv. 30 / Ascendancy Stone, `1.22×`), Stage III (Lv. 65 / Sovereign Catalyst, `1.48×`) with dedicated 3D evolution visuals and celebration overlay.
 
 | Key | Action |
@@ -95,7 +95,7 @@ npm run test:cpp     # Compile & run standalone C++20 BattleTowerCore tests
 | `Tab` | Open **AurumOS Smartphone** (Garage, Contracts, Radio, Snapmatic, Stats) |
 | `Mouse Drag` / `Q` / `C` | Orbit third-person camera left / right |
 | `Mouse Wheel` | Zoom camera in & out |
-| `E` | Interact (talk to NPCs, enter 3D interiors, Wild Rifts, Carr's Race) |
+| `E` | Interact (talk to NPCs, enter 3D interiors, Wild Rifts, Car's Race) |
 | `F` | Enter / Exit nearest supercar |
 | `B` | Open **Battle T.O.W.E.R. Codex** (Exams, 23 Fakémon, 6 Classes, 17 Weapons, 18×18 Types) |
 | `V` | Squad & Storage Box, Inventory, Evolutions & Quests |

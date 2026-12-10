@@ -17,7 +17,7 @@ import { animateVice, buildViceModel, type AnimatedViceHandle } from './viceMode
 import { BUILDING_COLLIDERS, WORLD_BOUNDS } from '../data/world';
 import { NPC_LIST, NPCS } from '../data/npcs';
 import { ANIKA_CHASE_LINES } from '../data/anikaSeries';
-import { CARR_RACE_START, RACE_CHECKPOINTS, evaluateRaceMedal } from '../data/raceCircuit';
+import { CAR_RACE_START, RACE_CHECKPOINTS, evaluateRaceMedal } from '../data/raceCircuit';
 import { WILD_RIFTS, type CollectibleStash } from '../data/openWorldExtras';
 import { soundEngine } from '../audio/soundEngine';
 import type {
@@ -284,7 +284,7 @@ export class CityEngine {
   private baseTodExposure = 0.86;
   private currentTod: TimeOfDay = 'golden';
 
-  // Street Race state machine (Carr's 12-Checkpoint Grand Prix)
+  // Street Race state machine (Car's 12-Checkpoint Grand Prix)
   private raceState: 'idle' | 'countdown' | 'racing' = 'idle';
   private raceCountdown = 0;
   private lastCountdownInt = 4;
@@ -463,12 +463,12 @@ export class CityEngine {
         radius: 5.2,
       },
       {
-        id: 'carr-race-start',
+        id: 'car-race-start',
         type: 'race_start',
-        label: "Carr's Grand Prix Circuit",
+        label: "Car's Grand Prix Circuit",
         sublabel: '12-Checkpoint Supercar Time Trial',
         keyHint: 'E',
-        position: [CARR_RACE_START.padX, 0, CARR_RACE_START.padZ],
+        position: [CAR_RACE_START.padX, 0, CAR_RACE_START.padZ],
         radius: 4.8,
       },
       {
@@ -726,7 +726,7 @@ export class CityEngine {
       if (this.anikaLineIndex % 2 === 0) soundEngine.playAnikaScream(false);
     }
 
-    // Escaped! (Outran Anika past 52 meters — easiest in Carr's supercar w/ Nitro!)
+    // Escaped! (Outran Anika past 52 meters — easiest in Car's supercar w/ Nitro!)
     if (dist > 52) {
       this.stopAnikaChase(true);
       this.callbacks.onAnikaEscaped?.();
@@ -1055,7 +1055,7 @@ export class CityEngine {
     this.companionGroup.visible = true;
   }
 
-  // === CARR'S 12-CHECKPOINT STREET RACING CONTROLLER ===
+  // === CAR'S 12-CHECKPOINT STREET RACING CONTROLLER ===
   public startStreetRace(laps = 1, tod: TimeOfDay = 'golden') {
     if (this.activeInterior) {
       this.activeInterior = null;
@@ -1066,12 +1066,12 @@ export class CityEngine {
       this.callbacks.onInteriorChange?.(null);
     }
     this.mode = 'explore';
-    // Put player inside Carr's V12 Coupe (supercar index 0) at the Grand Prix starting line!
+    // Put player inside Car's V12 Coupe (supercar index 0) at the Grand Prix starting line!
     const carIdx = this.drivingCarIdx ?? 0;
     const car = this.city.supercars[carIdx];
     this.drivingCarIdx = carIdx;
-    car.group.position.set(CARR_RACE_START.x, 0, CARR_RACE_START.z);
-    car.yaw = CARR_RACE_START.yaw;
+    car.group.position.set(CAR_RACE_START.x, 0, CAR_RACE_START.z);
+    car.yaw = CAR_RACE_START.yaw;
     car.group.rotation.y = car.yaw;
     car.speed = 0;
 

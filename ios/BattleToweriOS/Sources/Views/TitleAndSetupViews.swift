@@ -70,7 +70,7 @@ public struct GoldEmberField: View {
 public struct GoldLiveWireTicker: View {
     public init() {}
 
-    private let unit = "✦ 23 REAL-TIME FAKÉMON  ✦ CARR'S 12-CHECKPOINT STREET CIRCUIT  ✦ EL DORADO GRAND CASINO  ✦ LA BOUTIQUE COUTURE  ✦ THE ANIKA SERIES · 6 EPISODES  ✦ ANCIENT SWORD = 1 TB RAM  ✦ ₽10,000 = $1  ✦ 10-FLOOR BATTLE TOWER  ✦ 3 LIVES · LEVEL 0 = BAN  "
+    private let unit = "✦ 23 REAL-TIME FAKÉMON  ✦ CAR'S 12-CHECKPOINT STREET CIRCUIT  ✦ EL DORADO GRAND CASINO  ✦ LA BOUTIQUE COUTURE  ✦ THE ANIKA SERIES · 6 EPISODES  ✦ ANCIENT SWORD = 1 TB RAM  ✦ ₽10,000 = $1  ✦ 10-FLOOR BATTLE TOWER  ✦ 3 LIVES · LEVEL 0 = BAN  "
     @State private var unitWidth: CGFloat = 0
 
     public var body: some View {

@@ -7,7 +7,7 @@
 
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_ThreeParams(FOnRaceFinishedSignature, float, TimeSeconds, ERaceMedal, Medal, int32, RewardAurels);
 
-/** Manages Carr's 12-Checkpoint City of Gold Grand Prix circuit */
+/** Manages Car's 12-Checkpoint City of Gold Grand Prix circuit */
 UCLASS()
 class BATTLETOWERUE5_API AStreetRaceManager : public AActor
 {

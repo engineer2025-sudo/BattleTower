@@ -37,7 +37,7 @@ describe('Battle T.O.W.E.R. Canonical Integrity', () => {
   it('contains strictly the 7 user-given NPCs (ZERO invented characters)', () => {
     expect(NPC_LIST).toHaveLength(7);
     const names = NPC_LIST.map((n) => n.name);
-    expect(names).toContain('Carr');
+    expect(names).toContain('Car');
     expect(names).toContain('Gentleman Fabian');
     expect(names).toContain('Radiance');
     expect(names).toContain('Lord Context (L)');

@@ -14,7 +14,7 @@ import { buildCharacterModel } from './characterModels';
 import { buildSupercarModel, type SupercarHandle } from './supercarModel';
 import { NPC_LIST } from '../data/npcs';
 import { SUPERCAR_SPAWNS } from '../data/world';
-import { CARR_RACE_START } from '../data/raceCircuit';
+import { CAR_RACE_START } from '../data/raceCircuit';
 import type { NpcId, TimeOfDay, WeatherMode } from '../types/game';
 
 export interface CityHandles {
@@ -1236,7 +1236,7 @@ export function buildCityOfGold(scene: THREE.Scene, renderer: THREE.WebGLRendere
   const loader = new THREE.TextureLoader();
   const billboardDefs: { x: number; y: number; z: number; ry: number; img: string; border: THREE.Material }[] = [
     { x: -30.5, y: 17, z: 23, ry: Math.PI / 2, img: '/assets/portrait-radiance.jpg', border: glowGoldMat },
-    { x: 31.2, y: 17, z: 25, ry: -Math.PI / 2, img: '/assets/portrait-carr.jpg', border: glowCyanMat },
+    { x: 31.2, y: 17, z: 25, ry: -Math.PI / 2, img: '/assets/portrait-car.jpg', border: glowCyanMat },
     { x: 28.4, y: 16.5, z: -35, ry: -Math.PI / 2, img: '/assets/portrait-fabian.jpg', border: glowCyanMat },
     { x: -27.4, y: 15, z: -35, ry: Math.PI / 2, img: '/assets/portrait-lord-context.jpg', border: glowGoldMat },
     { x: -41, y: 26, z: 12.2, ry: Math.PI, img: '/assets/portrait-anika.jpg', border: glowMagentaMat },
@@ -1379,7 +1379,7 @@ export function buildCityOfGold(scene: THREE.Scene, renderer: THREE.WebGLRendere
     return car;
   });
 
-  // === 17. ICONIC USER-GIVEN NPCs (Carr, Gentleman Fabian, Radiance, Lord Context (L), Senior (L), Anika, THE OWNER) ===
+  // === 17. ICONIC USER-GIVEN NPCs (Car, Gentleman Fabian, Radiance, Lord Context (L), Senior (L), Anika, THE OWNER) ===
   const npcAnimHandles: { torso: THREE.Object3D; halo?: THREE.Object3D; phase: number }[] = [];
   NPC_LIST.forEach((npc, idx) => {
     const handle = buildCharacterModel(npc.outfit);
@@ -1459,13 +1459,13 @@ export function buildCityOfGold(scene: THREE.Scene, renderer: THREE.WebGLRendere
     npcGroups.set(npc.id, handle.group);
   });
 
-  // === 18. DOORWAY WALK-IN INTERACTION PADS + CARR'S RACE START GANTRY ===
+  // === 18. DOORWAY WALK-IN INTERACTION PADS + CAR'S RACE START GANTRY ===
   const doorPads: [number, number, string, string, string][] = [
     [-28.5, -10, '#f4cf6a', 'LA BOUTIQUE', 'WALK INSIDE [E]'],
     [28.5, -9, '#ff4d94', 'EL DORADO CASINO', 'WALK INSIDE [E]'],
     [-26.2, -35, '#52e594', 'AURUM VICE MART', 'WALK INSIDE [E]'],
     [0, -38.2, '#ffd86b', 'BATTLE TOWER', 'ENTER ATRIUM [E]'],
-    [CARR_RACE_START.padX, CARR_RACE_START.padZ, '#38e8ff', "CARR'S GRAND PRIX", 'START STREET RACE [E]'],
+    [CAR_RACE_START.padX, CAR_RACE_START.padZ, '#38e8ff', "CAR'S GRAND PRIX", 'START STREET RACE [E]'],
   ];
   doorPads.forEach(([x, z, col, title, sub]) => {
     const ring = new THREE.Mesh(
@@ -1488,16 +1488,16 @@ export function buildCityOfGold(scene: THREE.Scene, renderer: THREE.WebGLRendere
     root.add(sprite);
   });
 
-  // Glowing decorative checkered gantry over Carr's Street Race starting line
+  // Glowing decorative checkered gantry over Car's Street Race starting line
   const raceGantry = new THREE.Group();
-  raceGantry.position.set(CARR_RACE_START.x - 1.5, 0, CARR_RACE_START.z);
+  raceGantry.position.set(CAR_RACE_START.x - 1.5, 0, CAR_RACE_START.z);
   raceGantry.rotation.y = Math.PI / 2;
   [-4.4, 4.4].forEach((gx) => {
     const post = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.22, 5.2, 8), goldMat);
     post.position.set(gx, 2.6, 0);
     raceGantry.add(post);
   });
-  const bannerTex = createSignTexture("CARR'S CIRCUIT", '12 CHECKPOINTS · V12 TIME TRIAL', '#0c1624', '#38e8ff', '#ffd86b', 1024, 180);
+  const bannerTex = createSignTexture("CAR'S CIRCUIT", '12 CHECKPOINTS · V12 TIME TRIAL', '#0c1624', '#38e8ff', '#ffd86b', 1024, 180);
   const banner = new THREE.Mesh(
     new THREE.PlaneGeometry(8.8, 1.45),
     new THREE.MeshBasicMaterial({ map: bannerTex, color: '#d4cfc4', side: THREE.DoubleSide })

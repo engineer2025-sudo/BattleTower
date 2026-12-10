@@ -326,10 +326,10 @@ export const GARAGE_UPGRADE_COSTS = {
 /** Repeatable / milestone Daily Contracts issued strictly by the 7 user-given characters. */
 export const DAILY_CONTRACTS: DailyContractDef[] = [
   {
-    id: 'contract-carr-stunt',
+    id: 'contract-car-stunt',
     title: 'Airborne on the Strip',
-    issuerNpcId: 'carr',
-    issuerName: 'Carr',
+    issuerNpcId: 'car',
+    issuerName: 'Car',
     description: 'Launch a supercar off 2 Neon Stunt Jump Ramps anywhere in the City of Gold.',
     target: 2,
     rewardAurels: 1_500_000,
@@ -338,10 +338,10 @@ export const DAILY_CONTRACTS: DailyContractDef[] = [
     metric: 'completedStunts',
   },
   {
-    id: 'contract-carr-race',
+    id: 'contract-car-race',
     title: 'Boulevard Time Trial',
-    issuerNpcId: 'carr',
-    issuerName: 'Carr',
+    issuerNpcId: 'car',
+    issuerName: 'Car',
     description: 'Finish at least 1 official 12-checkpoint Street Race.',
     target: 1,
     rewardAurels: 2_000_000,

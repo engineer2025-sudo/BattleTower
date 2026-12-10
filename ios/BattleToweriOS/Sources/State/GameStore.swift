@@ -238,7 +238,7 @@ public final class GameStore: ObservableObject {
             healSquadAndCure(source: "Golden Sun Fountain")
         case .raceStart:
             onSceneStartRace?()
-            showToast("🏁 Carr's 12-Gate Grand Prix STARTED! Hit every gold ring!")
+            showToast("🏁 Car's 12-Gate Grand Prix STARTED! Hit every gold ring!")
         case .car:
             onSceneSummonCar?()
         }

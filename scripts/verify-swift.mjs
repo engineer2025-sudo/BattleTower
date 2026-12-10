@@ -181,7 +181,7 @@ const missingFakemon = expectedFakemon.filter(n => !canonSrc.includes(`"${n}"`))
 check('All 23 canonical Real-Time Fakémon present verbatim', missingFakemon.length === 0, `missing: ${missingFakemon.join(', ')}`);
 
 const expectedNPCs = [
-  'Carr', 'Gentleman Fabian', 'Radiance', 'Lord Context (L)', 'Senior (L)', 'Anika', 'THE OWNER',
+  'Car', 'Gentleman Fabian', 'Radiance', 'Lord Context (L)', 'Senior (L)', 'Anika', 'THE OWNER',
 ];
 const missingNPCs = expectedNPCs.filter(n => !canonSrc.includes(`"${n}"`));
 check('All 7 user-given NPCs present verbatim', missingNPCs.length === 0, `missing: ${missingNPCs.join(', ')}`);
@@ -211,7 +211,7 @@ check('Anika Series 6 episodes + THE OWNER owner-recording.wav wired',
 // 3. Resources exist
 const requiredResources = [
   'hero-city-of-gold.jpg',
-  'portrait-carr.jpg',
+  'portrait-car.jpg',
   'portrait-fabian.jpg',
   'portrait-radiance.jpg',
   'portrait-lord-context.jpg',
@@ -265,7 +265,7 @@ if (fs.existsSync(pbxPath)) {
   // Verify every core resource is listed in project.pbxproj
   const topResources = [
     'Assets.xcassets', 'hero-city-of-gold.jpg', 'owner-recording.wav',
-    'portrait-carr.jpg', 'portrait-fabian.jpg', 'portrait-radiance.jpg',
+    'portrait-car.jpg', 'portrait-fabian.jpg', 'portrait-radiance.jpg',
     'portrait-lord-context.jpg', 'portrait-senior.jpg', 'portrait-anika.jpg', 'portrait-the-owner.jpg',
   ];
   const missingResInPbx = topResources.filter(r => !pbx.includes(r));

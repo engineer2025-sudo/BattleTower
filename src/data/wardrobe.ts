@@ -29,8 +29,8 @@ export const WARDROBE_ITEMS: ClothingItem[] = [
     modelVariant: 'bomber',
   },
   {
-    id: 'jacket-carr-carbon',
-    name: "Carr's Carbon Bomber",
+    id: 'jacket-car-carbon',
+    name: "Car's Carbon Bomber",
     slot: 'jacket',
     price: 680_000,
     elegance: 5,

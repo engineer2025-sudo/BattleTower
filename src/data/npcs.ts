@@ -2,7 +2,7 @@ import type { NpcDefinition, NpcId } from '../types/game';
 
 /**
  * STRICTLY the 7 user-given City of Gold characters (ZERO AI-invented names):
- *   1. Carr
+ *   1. Car
  *   2. Gentleman Fabian
  *   3. Radiance
  *   4. Lord Context (L)
@@ -11,17 +11,17 @@ import type { NpcDefinition, NpcId } from '../types/game';
  *   7. THE OWNER
  */
 export const NPCS: Record<NpcId, NpcDefinition> = {
-  carr: {
-    id: 'carr',
-    name: 'Carr',
+  car: {
+    id: 'car',
+    name: 'Car',
     role: 'Midnight Street Rival · Garage Boss',
     district: 'Golden Boulevard',
-    portrait: '/assets/portrait-carr.jpg',
+    portrait: '/assets/portrait-car.jpg',
     accentColor: '#f59e0b',
     position: [13, 0, 14],
     rotationY: -0.9,
     outfit: {
-      jacket: 'jacket-carr-carbon',
+      jacket: 'jacket-car-carbon',
       trousers: 'trousers-noir-slim',
       headwear: 'hat-aviators',
       accessory: 'acc-gold-chain',
@@ -30,7 +30,7 @@ export const NPCS: Record<NpcId, NpcDefinition> = {
       sunglasses: true,
     },
     greeting:
-      "Yo! Yes, my name is literally Carr and yes, I drive a twin-turbo V12 coupe. My parents knew what they were doing. Anyway, gas costs ₽4,200,000 Pokédollars a gallon now (that's like $420? No wait, $4.20... math is hard when currency is this weak). Also if Anika yells 'AKSHAJ', DO NOT STOP — press F and floor it!",
+      "Yo! Yes, my name is literally Car and yes, I drive a twin-turbo V12 coupe. My parents knew what they were doing. Anyway, gas costs ₽4,200,000 Pokédollars a gallon now (that's like $420? No wait, $4.20... math is hard when currency is this weak). Also if Anika yells 'AKSHAJ', DO NOT STOP — press F and floor it!",
     funnyQuips: [
       'I put a spoiler on my Taybel. It added +0 speed and +1000 aura.',
       'Someone offered me ₽50,000 Pokédollars for my supercar. Bro that is literally FIVE DOLLARS.',
@@ -41,7 +41,7 @@ export const NPCS: Record<NpcId, NpcDefinition> = {
     victoryLine:
       "Bro you actually smoked me?! Respect. Take this wheelbarrow of Pokédollars (don't spend all twelve dollars in one place) and go run my 12-gate race strip!",
     defeatLine:
-      "Too slow! You got gap-cammed by a guy named Carr. Hit the Golden Fountain to heal up and try again.",
+      "Too slow! You got gap-cammed by a guy named Car. Hit the Golden Fountain to heal up and try again.",
     tips: [
       'Walk up to any parked supercar and press F to drive — Shift triggers Nitro (essential for escaping Anika!).',
       '1 USD = ₽10,000 Pokédollars, so payouts look HUGE while buying snacks costs six figures.',

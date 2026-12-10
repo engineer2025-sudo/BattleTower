@@ -104,7 +104,7 @@ export const SPECIES_FIELD_NOTES: Record<ViceId, SpeciesFieldNote> = {
     recommendedWeapon: 'greatsword',
     optimalDistance: 'close',
     signatureTip: 'Use lifesteal sustain to stabilize while baiting resisted moves into high-power counters.',
-    archiveEntry: 'Sheds scarred metallic scales after every tenth duel, replacing them with keener edges.',
+    archiveEntry: 'Sheds scared metallic scales after every tenth duel, replacing them with keener edges.',
   },
   magistreel: {
     speciesId: 'magistreel',
@@ -142,7 +142,7 @@ export const SPECIES_FIELD_NOTES: Record<ViceId, SpeciesFieldNote> = {
   raikitsu: {
     speciesId: 'raikitsu',
     classification: 'Real-Time Fakémon',
-    habitat: 'Carr’s Strip Neon Rift',
+    habitat: 'Car’s Strip Neon Rift',
     combatRole: 'Hyper-Offense Blitz Fox',
     recommendedClass: 'ace',
     recommendedWeapon: 'shuriken',

@@ -1,10 +1,10 @@
 import type { RaceCheckpoint } from '../types/game';
 
 /**
- * Carr's "City of Gold Grand Prix" — 12-Checkpoint Supercar Street Racing Circuit.
+ * Car's "City of Gold Grand Prix" — 12-Checkpoint Supercar Street Racing Circuit.
  * Carefully routed clear of every building collider and the central Golden Sun Fountain.
  */
-export const CARR_RACE_START = {
+export const CAR_RACE_START = {
   x: 11,
   z: 22,
   yaw: -Math.PI / 2, // Faces West down the Marina cross-boulevard for a fast launch!
@@ -32,7 +32,7 @@ export function evaluateRaceMedal(timeSeconds: number, laps: number) {
   if (timeSeconds <= 34 * mult) {
     return {
       medal: 'record' as const,
-      medalLabel: "CARR'S RECORD BEATEN",
+      medalLabel: "CAR'S RECORD BEATEN",
       rewardAurels: Math.round(1400 * mult),
     };
   }

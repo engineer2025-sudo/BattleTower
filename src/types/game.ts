@@ -253,7 +253,7 @@ export interface Inventory {
 
 /** Strictly the 7 user-given City of Gold characters (zero AI-invented NPCs). */
 export type NpcId =
-  | 'carr'
+  | 'car'
   | 'fabian'
   | 'radiance'
   | 'lord_context'
@@ -425,10 +425,10 @@ export interface StuntJumpEvent {
 }
 
 export interface QuestFlags {
-  metCarr: boolean;
-  beatCarr: boolean;
+  metCar: boolean;
+  beatCar: boolean;
   completedRace: boolean;
-  beatCarrRaceRecord: boolean;
+  beatCarRaceRecord: boolean;
   metFabian: boolean;
   impressedFabian: boolean;
   beatFabian: boolean;

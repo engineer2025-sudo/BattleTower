@@ -709,7 +709,7 @@ export function CasinoModal({ save, initialTab = 'slots', onClose, onDeltaAurels
 
           {save.aurels < 50_000 && !spinning && !rSpinning && bjPhase !== 'play' && (
             <div className="text-center text-xs text-amber-200/80 bg-amber-500/10 border border-amber-400/30 rounded-xl p-2.5">
-              Low on Pokédollars? Win battles at the Battle Tower or challenge Carr &amp; Gentleman Fabian — or take a complimentary VIP house refill!
+              Low on Pokédollars? Win battles at the Battle Tower or challenge Car &amp; Gentleman Fabian — or take a complimentary VIP house refill!
               <button
                 onClick={() => {
                   soundEngine.playCash();

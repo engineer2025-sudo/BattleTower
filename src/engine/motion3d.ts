@@ -426,7 +426,7 @@ export class Motion3DWorld {
       });
     };
 
-    // 8 golden luxury apex cones along Carr's East-West speed strip (fun to blast through!)
+    // 8 golden luxury apex cones along Car's East-West speed strip (fun to blast through!)
     [-26, -18, 18, 26].forEach((cx) => {
       addProp('cone', cx, 0.4, 15.6);
       addProp('cone', cx, 0.4, 28.4);

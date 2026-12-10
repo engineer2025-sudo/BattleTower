@@ -1,11 +1,11 @@
 [
   {
-    "Name": "contract-carr-stunt",
-    "Id": "contract-carr-stunt",
+    "Name": "contract-car-stunt",
+    "Id": "contract-car-stunt",
     "Title": "Airborne on the Strip",
     "Description": "Launch a supercar off 2 Neon Stunt Jump Ramps anywhere in the City of Gold.",
-    "IssuerNpcId": "carr",
-    "IssuerName": "Carr",
+    "IssuerNpcId": "car",
+    "IssuerName": "Car",
     "Metric": "completedStunts",
     "Target": 2,
     "RewardAurels": 1500000,
@@ -13,12 +13,12 @@
     "RewardItemQty": 1
   },
   {
-    "Name": "contract-carr-race",
-    "Id": "contract-carr-race",
+    "Name": "contract-car-race",
+    "Id": "contract-car-race",
     "Title": "Boulevard Time Trial",
     "Description": "Finish at least 1 official 12-checkpoint Street Race.",
-    "IssuerNpcId": "carr",
-    "IssuerName": "Carr",
+    "IssuerNpcId": "car",
+    "IssuerName": "Car",
     "Metric": "racesCompleted",
     "Target": 1,
     "RewardAurels": 2000000,

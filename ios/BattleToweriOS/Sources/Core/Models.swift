@@ -316,7 +316,7 @@ public struct WeaponDef: Codable, Sendable, Identifiable {
 // MARK: - 7 User-Given NPCs ONLY (ZERO invented characters)
 
 public enum NpcID: String, CaseIterable, Codable, Sendable, Identifiable {
-    case carr
+    case car
     case fabian
     case radiance
     case lordContext = "lord_context"

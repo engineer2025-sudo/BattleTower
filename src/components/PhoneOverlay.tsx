@@ -178,7 +178,7 @@ export function PhoneOverlay({
             </button>
             <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-white/85">
               {app === 'garage'
-                ? 'Carr’s Custom Garage'
+                ? 'Car’s Custom Garage'
                 : app === 'contracts'
                 ? 'City Contracts'
                 : app === 'radio'

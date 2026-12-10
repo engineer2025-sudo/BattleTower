@@ -105,19 +105,19 @@ export const CITY_LANDMARKS: CityLandmarkGuide[] = [
       'Use [Q] and [C] or mouse drag in Photo Mode [P] to frame the Battle Tower spire reflected in the rain-slick boulevard puddles.',
   },
   {
-    id: 'carr-strip',
-    name: 'Carr’s V12 Speed Strip',
+    id: 'car-strip',
+    name: 'Car’s V12 Speed Strip',
     district: 'Pokédollaria Crosstown Strip',
     coords: [12, 22],
     architectureStyle: 'Rain-Slick Asphalt Dragway & Neon Checkpoints',
-    residentNpcId: 'carr',
+    residentNpcId: 'car',
     hasWalkInInterior: false,
     bestTimeOfDay: 'sunset',
     recommendedFilter: 'vivid',
     summary:
-      'Starting line of Carr’s 12-Checkpoint Street Race, lined with interactive Motion3D golden apex cones you can scatter with your supercar.',
+      'Starting line of Car’s 12-Checkpoint Street Race, lined with interactive Motion3D golden apex cones you can scatter with your supercar.',
     insiderTip:
-      'Upgrade Engine, Nitro, Handling & Armor to Tier 3 inside your AurumOS Phone [Tab] before hunting Carr’s official lap record.',
+      'Upgrade Engine, Nitro, Handling & Armor to Tier 3 inside your AurumOS Phone [Tab] before hunting Car’s official lap record.',
   },
   {
     id: 'sunset-marina',
@@ -176,8 +176,8 @@ export const SNAPMATIC_CHALLENGES: SnapmaticChallenge[] = [
   {
     id: 'snap-cone-scatter',
     title: 'Apex Chaos',
-    landmarkId: 'carr-strip',
-    hint: 'Blast through Carr’s golden traffic cones in a supercar with nitro flames lit.',
+    landmarkId: 'car-strip',
+    hint: 'Blast through Car’s golden traffic cones in a supercar with nitro flames lit.',
     recommendedTod: 'sunset',
     recommendedFilter: 'vivid',
     rewardNote: 'Showcases real-time cannon-es rigid-body motion.',

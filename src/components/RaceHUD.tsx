@@ -25,7 +25,7 @@ export const RaceHUD: React.FC<RaceHUDProps> = ({ race, bestTimeSec, onCancel })
         <div className="glass-gold pointer-events-auto flex items-center gap-5 rounded-2xl px-5 py-3 border border-[#38e8ff]/45">
           <div>
             <div className="text-[9px] font-bold uppercase tracking-[0.24em] text-[#7efaff]">
-              Carr&apos;s Grand Prix
+              Car&apos;s Grand Prix
             </div>
             <div className="font-mono-num text-2xl sm:text-3xl font-black text-white leading-none mt-0.5">
               {formatRaceTime(race.elapsedSeconds)}
@@ -132,8 +132,8 @@ export const RaceStartModal: React.FC<RaceStartModalProps> = ({
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-3">
             <img
-              src="/assets/portrait-carr.jpg"
-              alt="Carr"
+              src="/assets/portrait-car.jpg"
+              alt="Car"
               className="h-14 w-14 rounded-2xl object-cover object-top border border-[#ffd86b]/55"
             />
             <div>
@@ -141,7 +141,7 @@ export const RaceStartModal: React.FC<RaceStartModalProps> = ({
                 12-Checkpoint Street Circuit
               </div>
               <h2 className="font-display text-2xl font-black text-gold-gradient">
-                CARR&apos;S GRAND PRIX
+                CAR&apos;S GRAND PRIX
               </h2>
             </div>
           </div>
@@ -165,7 +165,7 @@ export const RaceStartModal: React.FC<RaceStartModalProps> = ({
                 <Timer className="h-4 w-4 text-[#ffd86b]" />
               </div>
               <div className="mt-2 space-y-1 text-xs text-white/75 font-mono-num">
-                <div className="flex justify-between"><span>Carr&apos;s Record:</span><span className="text-fuchsia-300">&le; 00:34.00 (₽1,400)</span></div>
+                <div className="flex justify-between"><span>Car&apos;s Record:</span><span className="text-fuchsia-300">&le; 00:34.00 (₽1,400)</span></div>
                 <div className="flex justify-between"><span>Gold Trophy:</span><span className="text-[#ffd86b]">&le; 00:42.00 (₽950)</span></div>
                 <div className="flex justify-between"><span>Silver Trophy:</span><span className="text-slate-200">&le; 00:54.00 (₽600)</span></div>
               </div>
@@ -190,7 +190,7 @@ export const RaceStartModal: React.FC<RaceStartModalProps> = ({
                 <Trophy className="h-4 w-4 text-[#38e8ff]" />
               </div>
               <div className="mt-2 space-y-1 text-xs text-white/75 font-mono-num">
-                <div className="flex justify-between"><span>Carr&apos;s Record:</span><span className="text-fuchsia-300">&le; 01:05.28 (₽2,688)</span></div>
+                <div className="flex justify-between"><span>Car&apos;s Record:</span><span className="text-fuchsia-300">&le; 01:05.28 (₽2,688)</span></div>
                 <div className="flex justify-between"><span>Gold Trophy:</span><span className="text-[#ffd86b]">&le; 01:20.64 (₽1,824)</span></div>
                 <div className="flex justify-between"><span>Silver Trophy:</span><span className="text-slate-200">&le; 01:43.68 (₽1,152)</span></div>
               </div>

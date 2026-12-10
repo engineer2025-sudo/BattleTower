@@ -25,7 +25,7 @@ interface Props {
   }) => void;
 }
 
-const SUGGESTED_NAMES = ['Akshaj', 'Carr', 'Fabian', 'Radiance', 'Senior', 'Noob'];
+const SUGGESTED_NAMES = ['Akshaj', 'Car', 'Fabian', 'Radiance', 'Senior', 'Noob'];
 
 export function SetupWizard({ onBack, onComplete }: Props) {
   const [step, setStep] = useState<1 | 2 | 3>(1);

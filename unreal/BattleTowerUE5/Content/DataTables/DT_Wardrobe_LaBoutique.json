@@ -24,9 +24,9 @@
     "Description": "Satin-finished sunset coral blouson favored along the neon palm boardwalk."
   },
   {
-    "Name": "jacket-carr-carbon",
-    "Id": "jacket-carr-carbon",
-    "DisplayName": "Carr's Carbon Bomber",
+    "Name": "jacket-car-carbon",
+    "Id": "jacket-car-carbon",
+    "DisplayName": "Car's Carbon Bomber",
     "Slot": "jacket",
     "ModelVariant": "bomber",
     "Price": 680000,

@@ -194,7 +194,7 @@ try {
   }));
   writeJson('DT_TowerFloors.json', floorRows);
 
-  // 8. Carr's 12-Checkpoint Street Race Circuit (scaled 100cm = 1m)
+  // 8. Car's 12-Checkpoint Street Race Circuit (scaled 100cm = 1m)
   const raceRows = raceMod.RACE_CHECKPOINTS.map((cp) => ({
     Name: `cp_${String(cp.index + 1).padStart(2, '0')}`,
     Index: cp.index,
@@ -287,7 +287,7 @@ try {
   }));
   writeJson('DT_DailyContracts.json', contractRows);
 
-  // 16. Carr's Garage Paints & Underglows
+  // 16. Car's Garage Paints & Underglows
   writeJson('DT_GaragePaints.json', {
     paints: openWorldMod.GARAGE_PAINTS,
     underglows: openWorldMod.GARAGE_UNDERGLOWS,

@@ -35,7 +35,7 @@ try {
     assert.equal(npcsMod.NPC_LIST.length, 7);
     const names = new Set(npcsMod.NPC_LIST.map((n) => n.name));
     for (const exact of [
-      'Carr',
+      'Car',
       'Gentleman Fabian',
       'Radiance',
       'Lord Context (L)',
@@ -184,7 +184,7 @@ try {
     const assetDir = path.resolve('public/assets');
     const expectedJpgs = [
       'hero-city-of-gold.jpg',
-      'portrait-carr.jpg',
+      'portrait-car.jpg',
       'portrait-fabian.jpg',
       'portrait-radiance.jpg',
       'portrait-lord-context.jpg',

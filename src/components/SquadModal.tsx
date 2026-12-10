@@ -45,9 +45,9 @@ export function SquadModal({
 
   const questList = [
     { label: 'Walk inside a 3D building interior (Boutique, Casino, Mart, or Tower)', done: Boolean(save.quests.enteredInterior), reward: 'Explorable Rooms' },
-    { label: 'Challenge rival Carr on Aurelia Boulevard', done: save.quests.beatCarr, reward: '₽550 + Respect' },
-    { label: "Finish Carr's 12-Checkpoint Supercar Street Race", done: Boolean(save.quests.completedRace), reward: 'Up to ₽2,688' },
-    { label: "Beat Carr's Grand Prix Record Time", done: Boolean(save.quests.beatCarrRaceRecord), reward: 'Apex Driver' },
+    { label: 'Challenge rival Car on Aurelia Boulevard', done: save.quests.beatCar, reward: '₽550 + Respect' },
+    { label: "Finish Car's 12-Checkpoint Supercar Street Race", done: Boolean(save.quests.completedRace), reward: 'Up to ₽2,688' },
+    { label: "Beat Car's Grand Prix Record Time", done: Boolean(save.quests.beatCarRaceRecord), reward: 'Apex Driver' },
     { label: 'Evolve a Vice to Ascended (Stage II) or Sovereign (Stage III)', done: Boolean(save.quests.evolvedVice), reward: '3D Aura & +48% Stats' },
     { label: 'Browse bespoke drip inside La Boutique', done: save.quests.visitedBoutique, reward: 'Live 3D Outfits' },
     { label: 'Reach 55% Elegance & impress Gentleman Fabian', done: save.quests.impressedFabian, reward: '₽750 Gift' },

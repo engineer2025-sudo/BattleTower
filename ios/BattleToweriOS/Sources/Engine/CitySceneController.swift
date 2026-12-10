@@ -726,7 +726,7 @@ public final class CitySceneController: NSObject, SCNSceneRendererDelegate {
         fountainParticles = fNode
 
         // 3 Drivable Luxury Supercars
-        spawnSupercar(name: "Carr's 24K V12", bodyHex: 0xD4AF37, trimHex: 0x111827, x: 7.5, z: 22, yaw: -.pi / 2)
+        spawnSupercar(name: "Car's 24K V12", bodyHex: 0xD4AF37, trimHex: 0x111827, x: 7.5, z: 22, yaw: -.pi / 2)
         spawnSupercar(name: "El Dorado Crimson GT", bodyHex: 0xBE123C, trimHex: 0xFFD86B, x: 16, z: 12, yaw: 0)
         spawnSupercar(name: "Marina Emerald Spyder", bodyHex: 0x059669, trimHex: 0xE2E8F0, x: -16, z: 14, yaw: .pi)
 
@@ -1369,7 +1369,7 @@ public final class CitySceneController: NSObject, SCNSceneRendererDelegate {
         consider(hypot(playerPos.x - 20.5, playerPos.z - (-4.5)), 5.2, WorldPrompt(kind: .casino, title: "El Dorado Casino", subtitle: "Slots · Blackjack · Roulette"))
         consider(hypot(playerPos.x - (-27), playerPos.z - (-25)), 5.0, WorldPrompt(kind: .mart, title: "Vice Mart & Armory", subtitle: "Ancient Sword (1TB RAM)"))
         consider(hypot(playerPos.x, playerPos.z - (-33)), 5.6, WorldPrompt(kind: .tower, title: "Battle Tower (10F)", subtitle: "Challenge Floors 1–10"))
-        consider(hypot(playerPos.x - 5.0, playerPos.z - 22.0), 4.2, WorldPrompt(kind: .raceStart, title: "Carr's Grand Prix", subtitle: "12-Gate Supercar Race"))
+        consider(hypot(playerPos.x - 5.0, playerPos.z - 22.0), 4.2, WorldPrompt(kind: .raceStart, title: "Car's Grand Prix", subtitle: "12-Gate Supercar Race"))
         return best?.1
     }
 

@@ -10,7 +10,7 @@ final class BattleTowerCoreTests: XCTestCase {
     func testExactly7UserGivenNPCsAndZeroInventedNames() {
         XCTAssertEqual(CanonicalData.npcs.count, 7)
         let names = Set(CanonicalData.npcs.map(\.name))
-        for exact in ["Carr", "Gentleman Fabian", "Radiance", "Lord Context (L)", "Senior (L)", "Anika", "THE OWNER"] {
+        for exact in ["Car", "Gentleman Fabian", "Radiance", "Lord Context (L)", "Senior (L)", "Anika", "THE OWNER"] {
             XCTAssertTrue(names.contains(exact), "Missing NPC: \(exact)")
         }
         for banned in ["Madame Camille", "Viktor \"Ace\" Vance", "Elena Sol", "DJ Sol", "Dr. Maris"] {

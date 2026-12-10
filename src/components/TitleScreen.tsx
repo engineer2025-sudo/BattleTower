@@ -12,7 +12,7 @@ interface Props {
 
 const TICKER_ITEMS = [
   '23 REAL-TIME FAKÉMON',
-  "CARR'S 12-CHECKPOINT STREET CIRCUIT",
+  "CAR'S 12-CHECKPOINT STREET CIRCUIT",
   'EL DORADO GRAND CASINO',
   'LA BOUTIQUE COUTURE',
   'THE ANIKA SERIES · 6 EPISODES',
@@ -25,7 +25,7 @@ const TICKER_ITEMS = [
 
 const CAMEOS = [
   { name: 'THE OWNER', src: '/assets/portrait-the-owner.jpg' },
-  { name: 'Carr', src: '/assets/portrait-carr.jpg' },
+  { name: 'Car', src: '/assets/portrait-car.jpg' },
   { name: 'Fabian', src: '/assets/portrait-fabian.jpg' },
   { name: 'Radiance', src: '/assets/portrait-radiance.jpg' },
   { name: 'Context (L)', src: '/assets/portrait-lord-context.jpg' },

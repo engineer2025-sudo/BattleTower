@@ -239,10 +239,10 @@ function migrateSave(raw: Partial<GameSaveState>): GameSaveState | null {
     },
     photoFilter: raw.photoFilter ?? 'none',
     quests: {
-      metCarr: Boolean(raw.quests?.metCarr),
-      beatCarr: Boolean(raw.quests?.beatCarr),
+      metCar: Boolean(raw.quests?.metCar),
+      beatCar: Boolean(raw.quests?.beatCar),
       completedRace: Boolean(raw.quests?.completedRace),
-      beatCarrRaceRecord: Boolean(raw.quests?.beatCarrRaceRecord),
+      beatCarRaceRecord: Boolean(raw.quests?.beatCarRaceRecord),
       metFabian: Boolean(raw.quests?.metFabian),
       impressedFabian: Boolean(raw.quests?.impressedFabian),
       beatFabian: Boolean(raw.quests?.beatFabian),
@@ -349,10 +349,10 @@ function createInitialSave(cfg: {
     secretStats: { resolve: 18, luck: 18, auraSync: 18, bond: 24 },
     photoFilter: 'none',
     quests: {
-      metCarr: false,
-      beatCarr: false,
+      metCar: false,
+      beatCar: false,
       completedRace: false,
-      beatCarrRaceRecord: false,
+      beatCarRaceRecord: false,
       metFabian: false,
       impressedFabian: false,
       beatFabian: false,
@@ -690,8 +690,8 @@ export default function App() {
         }
         setActiveNpcId(inter.npcId);
         setActiveModal('dialogue');
-        if (inter.npcId === 'carr') {
-          setSave((p) => (p ? { ...p, quests: { ...p.quests, metCarr: true } } : p));
+        if (inter.npcId === 'car') {
+          setSave((p) => (p ? { ...p, quests: { ...p.quests, metCar: true } } : p));
         } else if (inter.npcId === 'fabian') {
           setSave((p) => (p ? { ...p, quests: { ...p.quests, metFabian: true } } : p));
         }
@@ -722,7 +722,7 @@ export default function App() {
           quests: {
             ...prev.quests,
             completedRace: true,
-            beatCarrRaceRecord: prev.quests.beatCarrRaceRecord || res.medal === 'record',
+            beatCarRaceRecord: prev.quests.beatCarRaceRecord || res.medal === 'record',
           },
         };
       });
@@ -1175,7 +1175,7 @@ export default function App() {
     setSave((prev) => {
       if (!prev) return prev;
       const nextQuests = { ...prev.quests };
-      if (result.won && finishedBattle.npcId === 'carr') nextQuests.beatCarr = true;
+      if (result.won && finishedBattle.npcId === 'car') nextQuests.beatCar = true;
       if (result.won && finishedBattle.npcId === 'fabian') nextQuests.beatFabian = true;
       if (caught) {
         nextQuests.caughtWildRift = true;
@@ -1413,7 +1413,7 @@ export default function App() {
       if (!prev || prev.aurels < cost) return prev;
       return { ...prev, aurels: prev.aurels - cost, garage: next };
     });
-    showToast(`Carr’s Garage installed: ${label}!`);
+    showToast(`Car’s Garage installed: ${label}!`);
   };
 
   const handleClaimContract = (c: DailyContractDef) => {
@@ -1692,7 +1692,7 @@ export default function App() {
           const fresh = createInitialSave(cfg);
           setSave(fresh);
           showToast(
-            `Welcome to the City of Gold, ${fresh.username}! Walk up to any door [E] to step inside, or race Carr's 12-checkpoint circuit!`
+            `Welcome to the City of Gold, ${fresh.username}! Walk up to any door [E] to step inside, or race Car's 12-checkpoint circuit!`
           );
           diveTo('play');
         }}
@@ -1728,7 +1728,7 @@ export default function App() {
         />
       )}
 
-      {/* Live Carr's 12-Checkpoint Street Race HUD */}
+      {/* Live Car's 12-Checkpoint Street Race HUD */}
       {!activeBattle && isRacing && telemetry.race && (
         <RaceHUD
           race={telemetry.race}

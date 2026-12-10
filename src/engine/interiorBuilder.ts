@@ -248,7 +248,7 @@ export function buildAllInteriors(): InteriorsHandle {
   const boutiqueOutfits = [
     { pos: [-7.5, -5.8], jacket: 'jacket-fabian-tailcoat', trousers: 'trousers-velvet-navy', headwear: 'hat-tophat', accessory: 'acc-silk-scarf' },
     { pos: [7.5, -5.8], jacket: 'jacket-aurelia-gold', trousers: 'trousers-ivory-linen', headwear: 'hat-crown', accessory: 'acc-gold-halo' },
-    { pos: [-7.5, 2.6], jacket: 'jacket-carr-carbon', trousers: 'trousers-noir-slim', headwear: 'hat-aviators', accessory: 'acc-gold-chain' },
+    { pos: [-7.5, 2.6], jacket: 'jacket-car-carbon', trousers: 'trousers-noir-slim', headwear: 'hat-aviators', accessory: 'acc-gold-chain' },
     { pos: [7.5, 2.6], jacket: 'jacket-gilded-tux', trousers: 'trousers-gold-stripe', headwear: 'hat-fedora', accessory: 'acc-capelet' },
   ];
   boutiqueOutfits.forEach((bo, i) => {

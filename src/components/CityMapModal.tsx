@@ -68,7 +68,7 @@ export function CityMapModal({ telemetry, collectedStashes = [], onClose, onFast
               Sunset Marina Ocean
             </div>
 
-            {/* Carr's 12-Checkpoint Street Race Circuit Markers */}
+            {/* Car's 12-Checkpoint Street Race Circuit Markers */}
             {RACE_CHECKPOINTS.map((cp) => {
               const p = toPct(cp.x, cp.z);
               return (

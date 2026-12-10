@@ -412,7 +412,7 @@ export function buildCharacterModel(
     return pivot;
   };
 
-  const goldSleeves = jacket?.id === 'jacket-carr-carbon';
+  const goldSleeves = jacket?.id === 'jacket-car-carbon';
   const leftArm = makeArm(-0.33, goldSleeves);
   const rightArm = makeArm(0.33, goldSleeves);
 

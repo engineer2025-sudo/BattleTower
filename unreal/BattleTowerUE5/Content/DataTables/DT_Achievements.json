@@ -66,10 +66,10 @@
     "Target": 10
   },
   {
-    "Name": "ach-beat-carr",
-    "Id": "ach-beat-carr",
+    "Name": "ach-beat-car",
+    "Id": "ach-beat-car",
     "Title": "Dethroned the Strip Boss",
-    "Description": "Defeat Carr in a direct companion duel.",
+    "Description": "Defeat Car in a direct companion duel.",
     "Category": "combat",
     "Rarity": "silver",
     "Points": 30,
@@ -179,7 +179,7 @@
     "Name": "ach-finish-race",
     "Id": "ach-finish-race",
     "Title": "Checkered Flag on Pokédollaria",
-    "Description": "Complete Carr’s 12-Checkpoint Street Race circuit.",
+    "Description": "Complete Car’s 12-Checkpoint Street Race circuit.",
     "Category": "racing",
     "Rarity": "silver",
     "Points": 30,
@@ -187,10 +187,10 @@
     "Target": 1
   },
   {
-    "Name": "ach-beat-carr-record",
-    "Id": "ach-beat-carr-record",
-    "Title": "Faster Than Carr",
-    "Description": "Break Carr’s official street race lap record.",
+    "Name": "ach-beat-car-record",
+    "Id": "ach-beat-car-record",
+    "Title": "Faster Than Car",
+    "Description": "Break Car’s official street race lap record.",
     "Category": "racing",
     "Rarity": "sovereign",
     "Points": 65,

@@ -31,7 +31,7 @@ export function HelpModal({ onClose, onResetGame }: Props) {
             ['Tab', 'Open AurumOS Smartphone (Garage, Contracts, Radio, Snapmatic, Stats)'],
             ['Mouse Drag / Q & C', 'Orbit third-person camera freely'],
             ['Mouse Wheel', 'Zoom camera in & out'],
-            ['E (or click prompt)', 'Talk to NPCs, enter 3D interiors, Wild Rifts & Carr’s Race'],
+            ['E (or click prompt)', 'Talk to NPCs, enter 3D interiors, Wild Rifts & Car’s Race'],
             ['F', 'Enter / Exit any parked luxury supercar'],
             ['B', 'Open Battle T.O.W.E.R. Codex (Classes, 17 Weapons, 23 Fakémon, 18×18 Types, Exams)'],
             ['V', 'Open Vice Squad & Storage Box'],

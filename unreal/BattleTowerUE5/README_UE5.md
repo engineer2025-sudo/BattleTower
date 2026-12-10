@@ -9,7 +9,7 @@ This directory contains a clean, genuine **Unreal Engine 5.4+ C++ project scaffo
 - `BattleArenaSubsystem.{h,cpp}` — Implements **Ace `LOCKED-IN`** (`+18%` omni-boost, `16%` dodge, `1-HP` fatal tough-out, **stacked `2.25×` S.T.A.B.** = `1.5×` base × `1.5×` Ace bonus!), class passives, evolution ultimate bonuses, and weapon stats.
 - `BattleTowerPlayerCharacter.{h,cpp}` — Third-person camera boom + dynamic La Boutique material / short-sleeve T-shirt mask support.
 - `ViceCompanionCharacter.{h,cpp}` — Smooth shoulder-following 3D companion with Stage I / II / III evolution scale & Niagara aura hooks.
-- `StreetRaceManager.{h,cpp}` — Carr's 12-checkpoint time trial timer, +22% nitro refills, and medal/payout evaluation (`Carr's Record` / `Gold` / `Silver` / `Bronze`).
+- `StreetRaceManager.{h,cpp}` — Car's 12-checkpoint time trial timer, +22% nitro refills, and medal/payout evaluation (`Car's Record` / `Gold` / `Silver` / `Bronze`).
 - `InteriorPortalActor.{h,cpp}` — Walk-in transition portal for La Boutique, El Dorado Casino, Aurum Vice Mart, and Battle Tower Grand Atrium.
 - `DimensionDistanceRules.h` — Zero-dependency pure **C++20** canonical rules kernel (18×18 Pokémon type matrix, stacked `2.25×` Ace S.T.A.B., Distance × Weapon synergy, 5 Battle Dimensions, 3-Lives / Level-0 ban check, capture probability, heat stars, stunt jump payouts, deterministic damage). Directly unit-tested via `npm run test:cpp` alongside `StatusEffectSystem.h` (`65/65` passing under `g++` or macOS Xcode `clang++` with `-std=c++20 -O2 -Wall -Wextra -Werror`).
 - `StatusEffectSystem.h` — Zero-dependency pure **C++20** status effect (`Burn`, `Static`, `Frostbite`, `Hex`, `Aegis`), 8-tier Prestige Rank resolver, and tactical AI move-scoring kernel synced with `src/engine/battleEngine.ts`.
@@ -18,7 +18,7 @@ This directory contains a clean, genuine **Unreal Engine 5.4+ C++ project scaffo
 - `MotionPhysicsPropActor.{h,cpp}` — UE5 Chaos Physics twin of the WebGL `cannon-es` Motion3D boulevard props with sleep optimization, scatter impulse, and 22-second auto-respawn.
 - `PhotoModeComponent.{h,cpp}` — Snapmatic Photo Mode actor component syncing the 5 AurumOS color-grade presets (`None`, `Golden`, `Neon`, `Noir`, `Vivid`).
 - `PokemonTypeChartSubsystem.{h,cpp}` — Blueprint-callable `UGameInstanceSubsystem` wrapping the full 18×18 Gen VI–IX type chart.
-- `GarageCustomizerComponent.{h,cpp}` — Carr's Custom Garage dynamic material tint/underglow & Tier 1–3 tuning multipliers (`Engine`, `Nitro`, `Handling`, `Armor`).
+- `GarageCustomizerComponent.{h,cpp}` — Car's Custom Garage dynamic material tint/underglow & Tier 1–3 tuning multipliers (`Engine`, `Nitro`, `Handling`, `Armor`).
 - `WildRiftEncounterActor.{h,cpp}` — Placeable Wild Dimensional Rift encounter spawner with Aurel (`1.0×`) & Sovereign (`1.85×`) Orb capture evaluation.
 - `LivingCityTrafficSubsystem.{h,cpp}` — World subsystem tracking anonymous ambient traffic/crowds, 0–5 City Spotlight Heat stars & decay, and stunt-jump payouts.
 
@@ -37,14 +37,14 @@ Exports:
 - `DT_WorldStashes.json` (12 Golden Aurel Vault Stashes scaled to Unreal `cm`)
 - `DT_WildRifts.json` (6 Wild Dimensional Rifts & species pools)
 - `DT_DailyContracts.json` (8 Daily City Contracts from existing canonical NPCs)
-- `DT_GaragePaints.json` (Carr's Garage paints, underglows & Tier 2–3 costs)
+- `DT_GaragePaints.json` (Car's Garage paints, underglows & Tier 2–3 costs)
 - `DT_Achievements.json` (**36 canonical achievements** & rewards synced with `TrophiesModal`)
 - `DT_SpeciesLore.json` (Archival field notes & recommended loadouts for all **29 canonical species**)
 - `DT_CityLandmarks.json` (Architectural landmark guide & Snapmatic photo challenges scaled to Unreal `cm`)
 - `DT_Wardrobe_LaBoutique.json` (27 outfits including **5 La Boutique T-Shirts**)
 - `DT_NPCs.json` (7 City of Gold NPCs)
 - `DT_TowerFloors.json` (10 Battle Tower floors)
-- `DT_StreetRaceCircuit.json` (Carr's 12 checkpoints scaled to Unreal `cm`)
+- `DT_StreetRaceCircuit.json` (Car's 12 checkpoints scaled to Unreal `cm`)
 - `DT_PokemonTypes.json` (all 18 Pokémon types + official Pokédex counts: 1,025 / 94 Legendary / 23 Mythical)
 - `DT_StudyGuide_Exams.json` (Assessment I & Final Exam answer keys)
 - `DT_CustomCharacters_Template.json` (empty slot ready for your next character list)

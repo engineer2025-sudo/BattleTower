@@ -53,7 +53,7 @@ void AStreetRaceManager::NotifyCheckpointCrossed(int32 CheckpointIndex)
 void AStreetRaceManager::EvaluateMedal(float InTimeSeconds, int32 InLaps, ERaceMedal& OutMedal, int32& OutReward)
 {
     const float Mult = (InLaps == 2) ? 1.92f : 1.0f;
-    if (InTimeSeconds <= 34.0f * Mult)      { OutMedal = ERaceMedal::CarrRecord; OutReward = FMath::RoundToInt(1400 * Mult); }
+    if (InTimeSeconds <= 34.0f * Mult)      { OutMedal = ERaceMedal::CarRecord; OutReward = FMath::RoundToInt(1400 * Mult); }
     else if (InTimeSeconds <= 42.0f * Mult) { OutMedal = ERaceMedal::Gold;       OutReward = FMath::RoundToInt(950 * Mult); }
     else if (InTimeSeconds <= 54.0f * Mult) { OutMedal = ERaceMedal::Silver;     OutReward = FMath::RoundToInt(600 * Mult); }
     else                                    { OutMedal = ERaceMedal::Bronze;     OutReward = FMath::RoundToInt(320 * Mult); }

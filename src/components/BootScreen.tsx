@@ -8,7 +8,7 @@ interface Props {
 const PRELOAD_ASSETS = [
   '/assets/hero-city-of-gold.jpg',
   '/assets/portrait-the-owner.jpg',
-  '/assets/portrait-carr.jpg',
+  '/assets/portrait-car.jpg',
   '/assets/portrait-fabian.jpg',
   '/assets/portrait-radiance.jpg',
   '/assets/portrait-lord-context.jpg',
@@ -20,7 +20,7 @@ const TIPS = [
   'Tip: Your sole ACE deals 2.25× STAB damage when LOCKED-IN.',
   'Tip: Level 0 or 0/3 Lives means a permanent Battle T.O.W.E.R. ban.',
   'Tip: Anika screams AKSHAJ — sprint or press F to drive away.',
-  "Tip: The Ancient Sword carries 1 TB of RAM. Yours could too.",
+  "Tip: The Ancient Sword caries 1 TB of RAM. Yours could too.",
   'Tip: $1 equals ₽10,000 Pokédollars. The city is expensive.',
   'Tip: Watch THE OWNER — he glitters, then he is gone.',
 ];

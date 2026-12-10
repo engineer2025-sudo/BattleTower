@@ -33,7 +33,7 @@ export interface PrestigeRank {
 
 export const PRESTIGE_RANKS: PrestigeRank[] = [
   { rank: 1, title: 'Marina Newcomer', minPoints: 0, badgeHex: '#94a3b8', tagline: 'Just stepped off the yacht onto Pokédollaria Boulevard.' },
-  { rank: 2, title: 'Boulevard Cruiser', minPoints: 80, badgeHex: '#38bdf8', tagline: 'Known along Carr’s speed strip and the Fountain Plaza.' },
+  { rank: 2, title: 'Boulevard Cruiser', minPoints: 80, badgeHex: '#38bdf8', tagline: 'Known along Car’s speed strip and the Fountain Plaza.' },
   { rank: 3, title: 'Gilded Challenger', minPoints: 180, badgeHex: '#34d399', tagline: 'Holding your own inside Battle T.O.W.E.R. lobbies.' },
   { rank: 4, title: 'High-Roller Tactician', minPoints: 300, badgeHex: '#f59e0b', tagline: 'Feared at El Dorado tables and rooftop arenas alike.' },
   { rank: 5, title: 'Couture Duelist', minPoints: 450, badgeHex: '#ec4899', tagline: 'Tailored by Radiance, respected by the skyline.' },
@@ -59,7 +59,7 @@ const ownedTshirtsCount = (save: GameSaveState) =>
 
 /**
  * 36 canonical City of Gold achievements spanning Combat, Exploration, Racing, Casino, Style, and Canon.
- * Uses strictly existing characters (Carr, Gentleman Fabian, Radiance, Gentleman Fabian, etc.).
+ * Uses strictly existing characters (Car, Gentleman Fabian, Radiance, Gentleman Fabian, etc.).
  */
 export const ACHIEVEMENTS: AchievementDef[] = [
   // === COMBAT (8) ===
@@ -135,16 +135,16 @@ export const ACHIEVEMENTS: AchievementDef[] = [
     getProgress: (s) => Math.min(10, s.highestTowerFloor),
   },
   {
-    id: 'ach-beat-carr',
+    id: 'ach-beat-car',
     title: 'Dethroned the Strip Boss',
-    description: 'Defeat Carr in a direct companion duel.',
+    description: 'Defeat Car in a direct companion duel.',
     category: 'combat',
     rarity: 'silver',
     points: 30,
     rewardAurels: 900_000,
     secretStatBoost: { resolve: 3 },
     target: 1,
-    getProgress: (s) => (s.quests.beatCarr ? 1 : 0),
+    getProgress: (s) => (s.quests.beatCar ? 1 : 0),
   },
   {
     id: 'ach-beat-fabian',
@@ -258,7 +258,7 @@ export const ACHIEVEMENTS: AchievementDef[] = [
   {
     id: 'ach-finish-race',
     title: 'Checkered Flag on Pokédollaria',
-    description: 'Complete Carr’s 12-Checkpoint Street Race circuit.',
+    description: 'Complete Car’s 12-Checkpoint Street Race circuit.',
     category: 'racing',
     rarity: 'silver',
     points: 30,
@@ -267,16 +267,16 @@ export const ACHIEVEMENTS: AchievementDef[] = [
     getProgress: (s) => (s.quests.completedRace ? 1 : 0),
   },
   {
-    id: 'ach-beat-carr-record',
-    title: 'Faster Than Carr',
-    description: 'Break Carr’s official street race lap record.',
+    id: 'ach-beat-car-record',
+    title: 'Faster Than Car',
+    description: 'Break Car’s official street race lap record.',
     category: 'racing',
     rarity: 'sovereign',
     points: 65,
     rewardAurels: 3_000_000,
     secretStatBoost: { auraSync: 5, luck: 5 },
     target: 1,
-    getProgress: (s) => (s.quests.beatCarrRaceRecord ? 1 : 0),
+    getProgress: (s) => (s.quests.beatCarRaceRecord ? 1 : 0),
   },
   {
     id: 'ach-stunt-jump',

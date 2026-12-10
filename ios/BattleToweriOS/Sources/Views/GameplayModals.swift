@@ -82,7 +82,7 @@ private struct PhoneMenuView: View {
                     tile("🐉 Squad & Evo", "Ace 2.25× STAB", .towerCyan) { store.activeSheet = .squad }
                     tile("📘 T.O.W.E.R. Codex", "Classes & Exam", .purple) { store.activeSheet = .codex }
                     tile("🎬 Anika Series", "6 Episodes · ₽54M", .towerPink) { store.activeSheet = .anikaSeries }
-                    tile("🏁 Carr's Race", "12-Gate Prix", .orange) {
+                    tile("🏁 Car's Race", "12-Gate Prix", .orange) {
                         store.activeSheet = nil
                         store.onSceneStartRace?()
                     }
@@ -260,7 +260,7 @@ private struct DialogueSheetView: View {
                     case .tower:
                         shortcutBtn("🏛️ Open 10-Floor Battle Tower") { store.activeSheet = .tower }
                     case .race:
-                        shortcutBtn("🏁 Start Carr's 12-Gate Supercar Race") {
+                        shortcutBtn("🏁 Start Car's 12-Gate Supercar Race") {
                             store.activeSheet = nil
                             store.onSceneStartRace?()
                         }
@@ -1115,7 +1115,7 @@ private struct CodexSheetView: View {
                                     Text("• Total Pokédex: 1,025 · Legendaries: 94 · Mythicals: 23")
                                     Text("• Are all Legendaries Mythicals? FALSE.")
                                     Text("• Canonical Real-Time Fakémon: 23 (ZERO invented).")
-                                    Text("• Canonical Characters: 7 (Carr, Gentleman Fabian, Radiance, Lord Context (L), Senior (L), Anika, THE OWNER).")
+                                    Text("• Canonical Characters: 7 (Car, Gentleman Fabian, Radiance, Lord Context (L), Senior (L), Anika, THE OWNER).")
                                     Text("• 3-Lives & Lv. 0 Ban Rule (Anika Virus fake-deaths NEVER deduct real lives!).")
                                     Text("• Single Ace per squad: LOCKED-IN = 2.25× stacked S.T.A.B. (1.5× × 1.5×).")
                                     Text("• Pokédollar FX: $1.00 USD = ₽10,000 Pokédollars.")

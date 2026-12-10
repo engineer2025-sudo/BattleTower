@@ -5,7 +5,7 @@ import Foundation
 public enum CanonicalData {
 
     public static let suggestedPlayerNames: [String] = [
-        "Akshaj", "Carr", "Fabian", "Radiance", "Senior", "Noob"
+        "Akshaj", "Car", "Fabian", "Radiance", "Senior", "Noob"
     ]
 
     public static let anikaChaseLines: [String] = [
@@ -128,7 +128,7 @@ public enum CanonicalData {
             primaryHex: 0xF97316, accentHex: 0x991B1B, silhouette: .wolf,
             stage2Name: "Pyre Fangborn", stage3Name: "Solar Wolf Fangborn",
             adoptPoke: 640_000,
-            lore: "Races Carr's supercars down the midnight boulevard purely for cardio.",
+            lore: "Races Car's supercars down the midnight boulevard purely for cardio.",
             moves: [
                 ViceMove(id: "fan-1", name: "Ember Fang", type: .fire, power: 86, appliesStatus: .burn, description: "Scorching bite that leaves lingering sparks."),
                 ViceMove(id: "fan-2", name: "Midnight Lunge", type: .dark, power: 88, description: "Shadow-cloaked pounce."),
@@ -374,10 +374,10 @@ public enum CanonicalData {
 
     public static let npcs: [NpcDef] = [
         NpcDef(
-            id: .carr,
-            name: "Carr",
+            id: .car,
+            name: "Car",
             role: "Supercar Strip Boss & Street Racer",
-            portraitFilename: "portrait-carr.jpg",
+            portraitFilename: "portrait-car.jpg",
             accentHex: 0xF4CF6A,
             outfitPrimaryHex: 0xD4AF37,
             outfitTrimHex: 0x111827,
@@ -387,11 +387,11 @@ public enum CanonicalData {
             canBattle: true,
             team: [.raikitsu, .fangborn],
             shortcut: .race,
-            greeting: "Yo! Name's Carr — yes, like the vehicle. Tap the Drive button to steal one of my V12s, or race my 12-gate Grand Prix strip!",
+            greeting: "Yo! Name's Car — yes, like the vehicle. Tap the Drive button to steal one of my V12s, or race my 12-gate Grand Prix strip!",
             winQuote: "Bro really gap-cammed me AND my Fakémon in the same afternoon. Respect.",
-            loseQuote: "Check the rearview mirror next time — Carr stays undefeated on asphalt!",
+            loseQuote: "Check the rearview mirror next time — Car stays undefeated on asphalt!",
             funnyQuips: [
-              "My last name is also Carr. My mom really committed to the bit.",
+              "My last name is also Car. My mom really committed to the bit.",
               "A latte here costs ₽60,000 Pokédollars. That's literally six bucks.",
               "If Anika yells AKSHAJ, press Nitro immediately. Even a V12 barely pulls away."
             ],
@@ -418,7 +418,7 @@ public enum CanonicalData {
             winQuote: "Magnificent poise! Truly a duel worthy of a monogrammed handkerchief.",
             loseQuote: "Chin up, old sport — even royalty drops a set now and then.",
             funnyQuips: [
-              "I carry ₽5,000,000 in my waistcoat. It weighs eleven pounds and buys one decent appetizer.",
+              "I cary ₽5,000,000 in my waistcoat. It weighs eleven pounds and buys one decent appetizer.",
               "I offered Taybel a monocle. It balanced it on a coaster. Brilliant lad.",
               "Slots, Blackjack, and Roulette are all calibrated with proper etiquette!"
             ],
@@ -441,7 +441,7 @@ public enum CanonicalData {
             canBattle: true,
             team: [.chromatic, .valididdly, .chillmantis],
             shortcut: .boutique,
-            greeting: "Welcome to La Boutique! Yes, we carry all 5 canonical Battle T.O.W.E.R. T-shirts AND high-fashion runway couture.",
+            greeting: "Welcome to La Boutique! Yes, we cary all 5 canonical Battle T.O.W.E.R. T-shirts AND high-fashion runway couture.",
             winQuote: "Stunning form, zero scuffs on the marble, 10/10 silhouette!",
             loseQuote: "Darling, upgrade your drip AND your type matchups before the next runway!",
             funnyQuips: [
@@ -499,7 +499,7 @@ public enum CanonicalData {
             winQuote: "Clean Ace lock-in. You've officially earned a seat at the spire.",
             loseQuote: "Not yet, freshman. Evolve your squad to Stage III and check the Study Guide.",
             funnyQuips: [
-              "Back in my day, Taybel only had three legs and still carried our team.",
+              "Back in my day, Taybel only had three legs and still caried our team.",
               "Remember: Anika Virus flops do NOT take away your 3 canonical lives. Still hilarious though.",
               "If you pull up with Videochairaquazaex AND Ancient Greatsword, I'm retiring."
             ],
@@ -526,13 +526,13 @@ public enum CanonicalData {
             winQuote: "OKAY FINE YOU BEAT ME — STILL YELLING AKSHAJ THO!!",
             loseQuote: "HAHAHA AKSHAJ'D!! GET READY FOR THE ANIKA VIRUS!!",
             funnyQuips: [
-              "AKSHAJ!! AKSHAJ!! AKSHAAAAAJ!! (Yes, my voice carries across the entire ocean.)",
+              "AKSHAJ!! AKSHAJ!! AKSHAAAAAJ!! (Yes, my voice caries across the entire ocean.)",
               "Walk within 8 meters of me on the boardwalk and it's an instant cardio workout!",
               "Complete all 6 episodes of The Anika Series for ₽54,000,000 Pokédollars ($5,400 USD)!"
             ],
             tips: [
               "Caught the Anika Virus? Your character flops and revives 6 times — completely harmless to your 3 real lives!",
-              "Sprint 46m away (or hop in Carr's supercar!) during a chase for +₽750,000 escape bonus."
+              "Sprint 46m away (or hop in Car's supercar!) during a chase for +₽750,000 escape bonus."
             ]
         ),
         NpcDef(
@@ -642,7 +642,7 @@ public enum CanonicalData {
         WardrobeItemDef(id: "tshirt-owner-gold", name: "THE OWNER 24K Foil Tee", slot: .top, pricePoke: 550_000, elegance: 36, colorHex: 0xD4AF37, isCanonicalTShirt: true, description: "Shimmering metallic-gold print approved by THE OWNER."),
         // Luxury Jackets & Couture
         WardrobeItemDef(id: "jacket-velvet-fabian", name: "Fabian Crimson Velvet Tux", slot: .top, pricePoke: 920_000, elegance: 44, colorHex: 0x881337, isCanonicalTShirt: false, description: "Tailored silk lapels for high-roller nights at El Dorado."),
-        WardrobeItemDef(id: "jacket-carr-gold", name: "Carr Matte-Gold Racing Jacket", slot: .top, pricePoke: 1_100_000, elegance: 46, colorHex: 0xCA8A04, isCanonicalTShirt: false, description: "Carbon-weave racing coupe trim."),
+        WardrobeItemDef(id: "jacket-car-gold", name: "Car Matte-Gold Racing Jacket", slot: .top, pricePoke: 1_100_000, elegance: 46, colorHex: 0xCA8A04, isCanonicalTShirt: false, description: "Carbon-weave racing coupe trim."),
         // Headwear
         WardrobeItemDef(id: "head-none", name: "Clean Hair", slot: .headwear, pricePoke: 0, elegance: 4, colorHex: 0x475569, isCanonicalTShirt: false, description: "Natural sunset breeze look."),
         WardrobeItemDef(id: "head-visor", name: "Vice Cyber Visor", slot: .headwear, pricePoke: 340_000, elegance: 18, colorHex: 0x38BDF8, isCanonicalTShirt: false, description: "Polarized neon turquoise shades."),
@@ -664,9 +664,9 @@ public enum CanonicalData {
     // MARK: - 10 Canonical Battle Tower Floors (Strictly User-Given Cast!)
 
     public static let towerFloors: [TowerFloorDef] = [
-        TowerFloorDef(id: 1, title: "Floor 1 · Lobby Warmup", bossNpcID: .carr, bossDisplayName: "Carr (Warmup)", level: 12, rewardPoke: 800_000, rewardXP: 320, quote: "First gear! Let's see what your starter Fakémon can do!", team: [.noob, .taybel]),
+        TowerFloorDef(id: 1, title: "Floor 1 · Lobby Warmup", bossNpcID: .car, bossDisplayName: "Car (Warmup)", level: 12, rewardPoke: 800_000, rewardXP: 320, quote: "First gear! Let's see what your starter Fakémon can do!", team: [.noob, .taybel]),
         TowerFloorDef(id: 2, title: "Floor 2 · Footnote Deck", bossNpcID: .lordContext, bossDisplayName: "Lord Context (L)", level: 22, rewardPoke: 1_400_000, rewardXP: 480, quote: "Pop quiz: Ground beats Electric 2×, Electric hits Ground 0×!", team: [.ritrrockol, .frugue]),
-        TowerFloorDef(id: 3, title: "Floor 3 · Nitro Strip", bossNpcID: .carr, bossDisplayName: "Carr", level: 32, rewardPoke: 2_200_000, rewardXP: 680, quote: "Shifting to third gear now!", team: [.raikitsu, .wingz07]),
+        TowerFloorDef(id: 3, title: "Floor 3 · Nitro Strip", bossNpcID: .car, bossDisplayName: "Car", level: 32, rewardPoke: 2_200_000, rewardXP: 680, quote: "Shifting to third gear now!", team: [.raikitsu, .wingz07]),
         TowerFloorDef(id: 4, title: "Floor 4 · AKSHAJ Hallway", bossNpcID: .anika, bossDisplayName: "Anika", level: 42, rewardPoke: 3_200_000, rewardXP: 920, quote: "YOU CAN'T EVEN HIDE IN THE ELEVATOR AKSHAJ!!", team: [.amongus, .virex]),
         TowerFloorDef(id: 5, title: "Floor 5 · High-Roller Lounge", bossNpcID: .fabian, bossDisplayName: "Gentleman Fabian", level: 52, rewardPoke: 4_600_000, rewardXP: 1_200, quote: "May the finest etiquette triumph!", team: [.valididdly, .discaled, .fangborn]),
         TowerFloorDef(id: 6, title: "Floor 6 · Prism Runway", bossNpcID: .radiance, bossDisplayName: "Radiance", level: 62, rewardPoke: 6_400_000, rewardXP: 1_550, quote: "Every spotlight on center stage!", team: [.chromatic, .chillmantis, .jpsymbol]),
@@ -676,7 +676,7 @@ public enum CanonicalData {
         TowerFloorDef(id: 10, title: "Floor 10 · Throne of Gold", bossNpcID: .theOwner, bossDisplayName: "THE OWNER Echo", level: 100, rewardPoke: 25_000_000, rewardXP: 4_500, quote: "Show the City of Gold a true Lv. 100 champion.", team: [.dayrazaqaz, .videochairaquazaex, .calyrexhollow])
     ]
 
-    // MARK: - 12 Race Checkpoints (Carr's Grand Prix Circuit)
+    // MARK: - 12 Race Checkpoints (Car's Grand Prix Circuit)
 
     public static let raceCheckpoints: [RaceCheckpointDef] = [
         RaceCheckpointDef(id: 1, x: 0, z: 24, label: "Start Arch"),
@@ -699,7 +699,7 @@ public enum CanonicalData {
         AnikaEpisodeDef(id: "anika-ep1", episodeNumber: 1, title: "Pilot: Wait, Who Is Akshaj?", tagline: "Trigger your first Anika 'AKSHAJ!!' chase on the boardwalk.", rewardPoke: 4_000_000, target: 1, quickAction: .summonAnika, quickActionLabel: "Trigger Chase", transcript: "Anika spots someone breathing 8 meters away. Conclusion: 100% Akshaj."),
         AnikaEpisodeDef(id: "anika-ep2", episodeNumber: 2, title: "Ep. 2: Dramatic Ragdoll Cardio", tagline: "Experience 3 comedic Anika Virus flops (canon 3 lives stay safe!).", rewardPoke: 6_000_000, target: 3, quickAction: .summonAnika, quickActionLabel: "Get Tagged", transcript: "You flopped dramatically into the marble plaza, stood right back up, and flopped again."),
         AnikaEpisodeDef(id: "anika-ep3", episodeNumber: 3, title: "Ep. 3: Patch Tuesday", tagline: "Cure the Anika Virus using an Anti-Anika Patch or Aura Tonic.", rewardPoke: 8_000_000, target: 1, quickAction: .openMart, quickActionLabel: "Open Mart", transcript: "Lord Context (L) prescribes one patch and three footnotes."),
-        AnikaEpisodeDef(id: "anika-ep4", episodeNumber: 4, title: "Ep. 4: Outrun in a V12", tagline: "Escape Anika's chase (run or drive 46m away!).", rewardPoke: 10_000_000, target: 1, quickAction: .summonCar, quickActionLabel: "Hop in Car", transcript: "Carr yells 'HIT NITRO!' while Anika still gains at 30 MPH."),
+        AnikaEpisodeDef(id: "anika-ep4", episodeNumber: 4, title: "Ep. 4: Outrun in a V12", tagline: "Escape Anika's chase (run or drive 46m away!).", rewardPoke: 10_000_000, target: 1, quickAction: .summonCar, quickActionLabel: "Hop in Car", transcript: "Car yells 'HIT NITRO!' while Anika still gains at 30 MPH."),
         AnikaEpisodeDef(id: "anika-ep5", episodeNumber: 5, title: "Ep. 5: Elevator Ambush", tagline: "Clear at least Floor 4 of the Battle Tower (beat Anika's squad).", rewardPoke: 12_000_000, target: 4, quickAction: .openTower, quickActionLabel: "Open Tower", transcript: "Even behind 24K brass elevator doors, the echoes of AKSHAJ persist."),
         AnikaEpisodeDef(id: "anika-ep6", episodeNumber: 6, title: "Finale: The Owner's Verdict", tagline: "Witness THE OWNER's voice recording greeting & golden vanish.", rewardPoke: 14_000_000, target: 1, quickAction: .summonOwner, quickActionLabel: "Summon OWNER", transcript: "THE OWNER plays the legendary 6.42s audio message and dissolves into stardust.")
     ]
