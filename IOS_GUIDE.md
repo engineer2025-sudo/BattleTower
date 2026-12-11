@@ -67,6 +67,10 @@ Located in **`ios/BattleToweriOS/`** — a 100% native iOS 16+ Swift codebase wi
   - **Live Auto-FPS Dynamic Resolution Scaler** + **⚡ 60 FPS Turbo** preset in Graphics Studio (`[G]`).
   - Existing saves with slow defaults are automatically tuned once on first load.
 
+## 📜 v5.6 — The BATTLE TOWER Registry (iOS)
+
+New mandatory first screen: **username + legal name + 26-section Terms of Registration** (scrolling `§1–§26` document) + **agreement tick** + **signature box** (typing = binding signature). All four fields required to proceed. **§19 — The Radiance–Senior Covenant:** username `Radiance` OR legal name `Akshaj Iyengar` (case-insensitive) auto-transfers all administrative rights from Akshaj Iyengar (Radiance) to Arnav Kochar (Senior) for a **mandatory 6-month minimum**; after that, Senior types `ARNAV KOCHAR` to authorize, Radiance types `AKSHAJ IYENGAR` to reclaim — both case-insensitive. **§20:** THE OWNER's voice plays **only** on §19-qualifying registrations (legacy saves grandfathered). Ceremony lives under **TOWER REGISTRY** on the title screen. Old (pre-v5.6) saves still load fine — registry fields are optional in the save decoder.
+
 ## 🌍 v5.5 — The Doubled City of Gold (iOS)
 
 The iPhone world is now **2× each axis (~4× the area)**. Downtown (Battle Tower Plaza, La Boutique, El Dorado Casino, Vice Mart, Fountain, Marina Boardwalk) is unchanged, but everything beyond it is brand-new: **North Meridian Terraces** (Obelisk landmark, twin high-rises), **Harbor Loop** (south promenade, Lighthouse, breakwater beacons, Marble rail), **Neon Outskirts** (west ring) and **Aurelia Extension** (east ring), plus 14 extra skyline towers, an outer ring road with gold dashes, outer palm rows, ring streetlamps, a cool fill light, 2048 shadow maps on Ultra Metal, and a hidden drivable **Meridian Phantom S** in the West Harbor Loop. Sound additions: nitro whoosh, engine ignition rumble, race-gate checkpoint chime. Playable bounds are now `±106` / `z -110…100`.

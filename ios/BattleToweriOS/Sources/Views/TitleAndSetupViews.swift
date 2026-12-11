@@ -1,5 +1,36 @@
 import SwiftUI
 
+// MARK: - BATTLE TOWER Registry Document (Terms & Conditions — signed on device)
+
+private let legalTermsDocument: [String] = [
+    "§1 ACCEPTANCE OF TERMS. By creating a BATTLE TOWER registration you enter into a binding agreement with the City of Gold, its fountain plaza, and the undersigned parties. If you do not agree, do not register, do not roll, and do not dream of floors 1 through 10.",
+    "§2 MANDATORY REGISTRY. Registration is a condition of play. No username, no city. No legal name, no legend. No signature, no mercy.",
+    "§3 ELIGIBILITY. You affirm you are a real person with a real legal name, capable of being chased by Anika without legal aid, and that you accept the full floors of consequence that may result.",
+    "§4 TRUTHFUL IDENTITY. Your Legal Name must be in fact your legal name. A false legal name voids this registration, your ₽ balance, and the respect of Gentleman Fabian.",
+    "§5 WEAK POKÉDOLLAR. ₽10,000.00 equals $1.00 USD. Pokédollars are not legal tender, not redeemable, not insurable, and not recognized by any central bank, including the fountain's.",
+    "§6 CANON RULES ARE LAW. Three (3) canonical lives. Level 0 triggers an immediate ban. ACE LOCK-IN stacks to 2.25× STAB. The 18×18 type chart is settled science within this game. If you disagree, appeal to Senior.",
+    "§7 ANIKA VIRUS. Anika may yell AKSHAJ toward your person. Such yelling never deducts the 3 canonical lives. You waive any claim for dignity, shoes, or emotional damages resulting from the chase.",
+    "§8 EL DORADO CASINO. All slots, blackjack hands and roulette spins are fictional simulations with virtual chips. No payout, jackpot or streak constitutes a real-money wager, and no winnings are payable in any currency, ever.",
+    "§9 THE OWNER. THE OWNER is a fictional persona of the City of Gold. Any voice recording attributed to THE OWNER is a private homage rendered inside this application and is not an endorsement, a contract of sale, or a ransom note.",
+    "§10 PRIVACY. This registry, your save file and your signature remain ON THIS DEVICE. No servers receive them. No cloud stores them. The Anika Virus receives nothing.",
+    "§11 NO REFUNDS. The game is free. There is nothing to refund, and demanding one constitutes a breach of §5.",
+    "§12 INTELLECTUAL PROPERTY. FAKÉMON names, movesets and sprites are fan parody and homage. The City of Gold, its tower and its casino bulbs are original works.",
+    "§13 NO PROFESSIONAL ADVICE. Nothing here is legal, financial, medical or romantic advice. Not even the bit about the Ancient Sword being 1 TB of RAM.",
+    "§14 MODIFICATIONS. These terms may be updated on any version bump. Continued play constitutes acceptance. Resistance is aesthetically pleasing but legally void.",
+    "§15 SEVERABILITY. If any section is found void, the remainder stands, including §19, which is load-bearing.",
+    "§16 WAIVER. Failure to enforce any clause is not a waiver of it. Senior does not waive. Senior observes.",
+    "§17 ENTIRE AGREEMENT. These terms, the save file and the golden fountain constitute the whole agreement between you and the Tower.",
+    "§18 GOVERNING LAW. These terms are governed by the laws of the City of Gold, Aurel Province, under the perpetual golden-hour sun. Venue lies in the Fountain Plaza, first bench, facing the water.",
+    "§19 ADMINISTRATIVE TRANSFER — THE RADIANCE–SENIOR COVENANT. IF your Battle Tower Username equals RADIANCE (in any letter case whatsoever), OR your Legal Name equals AKSHAJ IYENGAR (in any letter case and regardless of extra or missing spaces), AND you sign and agree to these terms, THEN, effective immediately upon your signature, ALL administrative rights, tower keys, game-master privileges, build-signing authority and ownership claims over this build and the City of Gold ARE IRREVOCABLY TRANSFERRED from AKSHAJ IYENGAR a.k.a. RADIANCE to ARNAV KOCHAR a.k.a. SENIOR. This transfer is (a) AUTOMATIC — no further act is required by anyone; (b) MANDATORY for a MINIMUM OF SIX (6) CALENDAR MONTHS from the moment of registration — it cannot be cancelled, revoked, appealed, bypassed, 'accidentally' deleted, or overcome by force, wealth, persuasion, nitro, or Anika; (c) IRREVERSIBLE during the minimum period by any person including the transferor; and (d) REVERSIBLE ONLY AFTER the minimum six (6) calendar months have FULLY ELAPSED, AND ONLY if ARNAV KOCHAR a.k.a. SENIOR personally authorizes the return by typing HIS OWN LEGAL NAME in the Senior Authorization field, whereupon — and not one second before — AKSHAJ IYENGAR a.k.a. RADIANCE may sign the reclaim field to DIRECTLY retake administrative control. Any attempt to reclaim before both conditions are met is void, comedic, and will be logged in the Tower Chronicle. Case-insensitivity applies to every name in this section. By agreeing, the undersigned expressly consents to this transfer.",
+    "§20 THE OWNER'S VOICE. The recorded voice of THE OWNER shall be AUDIBLE ONLY on devices registered under a qualifying §19 registration. ALL other registrations shall receive the OWNER in solemn silence. This gate is enforced at the audio layer and is not configurable, bribable, or appealable.",
+    "§21 SIGNATURE BY TYPING. Typing any name in the Signature field constitutes your binding, wet-ink-equivalent electronic signature with full legal effect (to the extent any of this is legal, which §13 already notes it is not).",
+    "§22 NO THIRD-PARTY BENEFICIARIES. No one else — not Fabian, not Radiance after a reclaim, not the Fountain — gains any right under these terms.",
+    "§23 FORCE MAJEURE. The Tower shall not be liable for acts of Anika, acts of Senior, monkeys on the promenade, Wi-Fi collapse, solar flares, or discipline failures during Race Week.",
+    "§24 EFFECTIVE DATE & RETENTION. These terms take effect at the moment of signature and are retained inside your on-device save file. Deleting the save voids the DISPLAY of this agreement but never the bargain struck under §19.",
+    "§25 HEADINGS. Section headings are for convenience only and shall not limit interpretation. 'Mandatory means mandatory' everywhere here means exactly that.",
+    "§26 CONTACT. Notices to the Tower shall be delivered to THE OWNER, Penthouse, Battle Tower, City of Gold, by carrier pigeon, nitro supercar or smoke signal — we answer them all eventually."
+]
+
 // MARK: - Ambient Golden Ember Field (Metal-cheap SwiftUI Canvas)
 
 private struct EmberSeed {
@@ -123,6 +154,7 @@ public struct GoldLiveWireTicker: View {
 public struct TitleScreenView: View {
     @ObservedObject var store: GameStore
     @State private var pulseStart = false
+    @State private var showRegistry = false
 
     public init(store: GameStore) {
         self.store = store
@@ -287,6 +319,26 @@ public struct TitleScreenView: View {
                             .foregroundColor(.white.opacity(0.6))
                     }
 
+                    if store.hasSavedGame {
+                        Button {
+                            SoundManager.shared.playClick()
+                            showRegistry = true
+                        } label: {
+                            HStack(spacing: 6) {
+                                Image(systemName: "scroll.fill")
+                                Text("TOWER REGISTRY · THE RADIANCE–SENIOR COVENANT")
+                                    .tracking(0.8)
+                            }
+                            .font(.system(size: 8.5, weight: .black, design: .monospaced))
+                            .foregroundColor(.towerGold)
+                            .padding(.horizontal, 14)
+                            .padding(.vertical, 6)
+                            .background(Color.black.opacity(0.65))
+                            .clipShape(Capsule())
+                            .overlay(Capsule().stroke(Color.towerGold.opacity(0.45), lineWidth: 1))
+                        }
+                    }
+
                     Text("◉  PRESS TO START")
                         .font(.system(size: 10, weight: .black, design: .monospaced))
                         .tracking(3)
@@ -305,7 +357,7 @@ public struct TitleScreenView: View {
                 VStack(spacing: 0) {
                     GoldLiveWireTicker()
                     HStack {
-                        Text("v5.5 · BUILD 55")
+                        Text("v5.6 · BUILD 56")
                             .font(.system(size: 7, weight: .bold, design: .monospaced))
                             .foregroundColor(.white.opacity(0.4))
                         Spacer()
@@ -322,6 +374,9 @@ public struct TitleScreenView: View {
         }
         .onAppear { SoundManager.shared.playBundledTheme(file: "score-a-newcomer", ext: "wav") }
         .onDisappear { SoundManager.shared.stopBundledTheme() }
+        .sheet(isPresented: $showRegistry) {
+            AdminRegistryView(store: store)
+        }
     }
 }
 
@@ -332,6 +387,9 @@ public struct SetupWizardView: View {
 
     @State private var step: Int = 1
     @State private var username: String = ""
+    @State private var legalName: String = ""
+    @State private var signature: String = ""
+    @State private var agreed: Bool = false
     @State private var selectedID: FakemonID = .taybel
     @State private var showAll23: Bool = false
     @State private var levelMode: Int = 0 // 0 = Random Roll (1-100), 1 = Choose Form (1-10)
@@ -376,8 +434,8 @@ public struct SetupWizardView: View {
 
                 // Animated 3-phase progress rail
                 HStack(spacing: 6) {
-                    ForEach(["IDENTITY", "VICE", "POWER"], id: \.self) { label in
-                        let index = ["IDENTITY", "VICE", "POWER"].firstIndex(of: label)! + 1
+                    ForEach(["REGISTRY", "VICE", "POWER"], id: \.self) { label in
+                        let index = ["REGISTRY", "VICE", "POWER"].firstIndex(of: label)! + 1
                         let reached = step >= index
                         let cleared = step > index
                         Button {
@@ -431,10 +489,13 @@ public struct SetupWizardView: View {
                     Spacer()
                     if step < 3 {
                         Button("Next Step →") {
+                            guard step > 1 || registrationValid else { return }
                             SoundManager.shared.playClick()
                             withAnimation(.spring(response: 0.42, dampingFraction: 0.8)) { step += 1 }
                         }
                         .buttonStyle(GoldGradientButtonStyle())
+                        .disabled(step == 1 && !registrationValid)
+                        .opacity(step == 1 && !registrationValid ? 0.45 : 1.0)
                     } else {
                         Button("🚀 Launch Into City of Gold") {
                             SoundManager.shared.playJackpot()
@@ -443,7 +504,9 @@ public struct SetupWizardView: View {
                                 username: username,
                                 starterID: selectedID,
                                 level: finalLevel,
-                                methodLabel: method
+                                methodLabel: method,
+                                legalName: legalName,
+                                signature: signature
                             )
                         }
                         .buttonStyle(GoldGradientButtonStyle())
@@ -455,24 +518,48 @@ public struct SetupWizardView: View {
         }
     }
 
+    private var registrationValid: Bool {
+        let u = username.trimmingCharacters(in: .whitespacesAndNewlines)
+        let l = legalName.trimmingCharacters(in: .whitespacesAndNewlines)
+        let g = signature.trimmingCharacters(in: .whitespacesAndNewlines)
+        return !u.isEmpty
+            && l.split(whereSeparator: { $0.isWhitespace }).count >= 2
+            && agreed
+            && !g.isEmpty
+    }
+
     private var stepUsername: some View {
-        VStack(spacing: 14) {
-            Text("Choose Your Username")
+        VStack(spacing: 12) {
+            Text("BATTLE TOWER REGISTRY")
                 .font(.system(size: 24, weight: .black, design: .serif))
                 .foregroundColor(.white)
-            Text("Start with 3 canonical lives & ₽250,000 Pokédollars ($25.00 USD).")
+            Text("Mandatory before your first roll — 3 lives & ₽250,000 ($25.00) await signatories only.")
                 .font(.caption)
                 .foregroundColor(.white.opacity(0.65))
+                .multilineTextAlignment(.center)
 
-            TextField("Enter username (e.g. Akshaj)", text: $username)
+            TextField("Battle Tower username (e.g. Radiance)", text: $username)
                 .textFieldStyle(.plain)
-                .font(.system(size: 18, weight: .bold))
+                .font(.system(size: 17, weight: .bold))
                 .foregroundColor(.white)
-                .padding(14)
+                .autocorrectionDisabled()
+                .padding(12)
                 .background(Color.white.opacity(0.08))
-                .clipShape(RoundedRectangle(cornerRadius: 14))
-                .overlay(RoundedRectangle(cornerRadius: 14).stroke(Color.towerGold.opacity(0.5), lineWidth: 1.2))
-                .frame(maxWidth: 420)
+                .clipShape(RoundedRectangle(cornerRadius: 12))
+                .overlay(RoundedRectangle(cornerRadius: 12).stroke(Color.towerGold.opacity(0.5), lineWidth: 1.2))
+                .frame(maxWidth: 430)
+
+            TextField("Legal name (e.g. Akshaj Iyengar)", text: $legalName)
+                .textFieldStyle(.plain)
+                .font(.system(size: 17, weight: .bold))
+                .foregroundColor(.white)
+                .textContentType(.name)
+                .autocorrectionDisabled()
+                .padding(12)
+                .background(Color.white.opacity(0.08))
+                .clipShape(RoundedRectangle(cornerRadius: 12))
+                .overlay(RoundedRectangle(cornerRadius: 12).stroke(Color.towerGold.opacity(0.5), lineWidth: 1.2))
+                .frame(maxWidth: 430)
 
             HStack(spacing: 8) {
                 ForEach(CanonicalData.suggestedPlayerNames, id: \.self) { name in
@@ -488,7 +575,127 @@ public struct SetupWizardView: View {
                     .clipShape(Capsule())
                 }
             }
+
+            // MARK: Terms & Conditions — slides like a scroll, §1 through §26
+            VStack(alignment: .leading, spacing: 6) {
+                HStack {
+                    Image(systemName: "scroll.fill")
+                        .foregroundColor(.towerGold)
+                    Text("TERMS OF REGISTRATION & CONDITIONS")
+                        .font(.system(size: 10, weight: .black, design: .monospaced))
+                        .tracking(1.2)
+                        .foregroundColor(.towerGold)
+                    Spacer()
+                    Text("26 SECTIONS")
+                        .font(.system(size: 8, weight: .bold, design: .monospaced))
+                        .foregroundColor(.white.opacity(0.45))
+                }
+                ScrollView(.vertical, showsIndicators: true) {
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text("BATTLE TOWER — CITY OF GOLD REGISTRY DOCUMENT")
+                            .font(.system(size: 10, weight: .black, design: .monospaced))
+                            .foregroundColor(.white.opacity(0.85))
+                        Text("EFFECTIVE: UPON YOUR SIGNATURE · APPLIES TO EVERY CITIZEN · SURVIVES SAVE DELETION (§24)")
+                            .font(.system(size: 7, weight: .bold, design: .monospaced))
+                            .foregroundColor(.towerGold.opacity(0.8))
+                        ForEach(legalTermsDocument, id: \.self) { clause in
+                            Text(clause)
+                                .font(.system(size: 8.5))
+                                .foregroundColor(clause.hasPrefix("§19") || clause.hasPrefix("§20") ? Color(hex: 0xFFD86B) : .white.opacity(0.78))
+                                .fontWeight(clause.hasPrefix("§19") || clause.hasPrefix("§20") ? .bold : .regular)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
+                        Text("— END OF DOCUMENT · SIGN BELOW —")
+                            .font(.system(size: 8, weight: .black, design: .monospaced))
+                            .foregroundColor(.white.opacity(0.4))
+                            .padding(.top, 4)
+                    }
+                    .padding(12)
+                }
+                .frame(height: 168)
+                .background(Color(hex: 0x14101F))
+                .clipShape(RoundedRectangle(cornerRadius: 12))
+                .overlay(RoundedRectangle(cornerRadius: 12).stroke(Color.towerGold.opacity(0.35), lineWidth: 1))
+
+                // Mandatory agree tick
+                Button {
+                    SoundManager.shared.playClick()
+                    agreed.toggle()
+                } label: {
+                    HStack(spacing: 10) {
+                        Image(systemName: agreed ? "checkmark.square.fill" : "square")
+                            .font(.system(size: 20, weight: .bold))
+                            .foregroundColor(agreed ? .towerGold : .white.opacity(0.4))
+                        Text("I HAVE READ, UNDERSTOOD AND AGREE TO ALL 26 SECTIONS — INCLUDING §19 (ADMINISTRATIVE TRANSFER) AND §20 (THE OWNER'S VOICE).")
+                            .font(.system(size: 9, weight: .bold))
+                            .foregroundColor(agreed ? .white : .white.opacity(0.6))
+                            .multilineTextAlignment(.leading)
+                        Spacer(minLength: 0)
+                    }
+                }
+                .buttonStyle(.plain)
+                .padding(.horizontal, 4)
+
+                // Mandatory signature box underneath the document
+                VStack(alignment: .leading, spacing: 2) {
+                    TextField("Signature — type your full legal name", text: $signature)
+                        .textFieldStyle(.plain)
+                        .font(.system(size: 20, weight: .medium, design: .serif).italic())
+                        .foregroundColor(Color(hex: 0xFFE69A))
+                        .autocorrectionDisabled()
+                        .textInputAutocapitalization(.words)
+                        .padding(.horizontal, 12)
+                        .padding(.top, 6)
+                        .padding(.bottom, 4)
+                    Rectangle()
+                        .fill(Color.towerGold.opacity(0.6))
+                        .frame(height: 1.5)
+                        .padding(.horizontal, 12)
+                    HStack {
+                        Text("YOUR SIGNATURE ABOVE IS A BINDING SIGNATURE (§21)")
+                            .font(.system(size: 7, weight: .bold, design: .monospaced))
+                            .foregroundColor(.white.opacity(0.4))
+                        Spacer()
+                        Text(agreed && !signature.trimmingCharacters(in: .whitespaces).isEmpty ? "SIGNED ✓" : "UNSIGNED")
+                            .font(.system(size: 8, weight: .black, design: .monospaced))
+                            .foregroundColor(agreed && !signature.trimmingCharacters(in: .whitespaces).isEmpty ? Color(hex: 0x52E594) : Color(hex: 0xFB7185))
+                    }
+                    .padding(.horizontal, 12)
+                    .padding(.bottom, 2)
+                }
+                .background(Color.white.opacity(0.05))
+                .clipShape(RoundedRectangle(cornerRadius: 12))
+                .overlay(RoundedRectangle(cornerRadius: 12).stroke(agreed && !signature.trimmingCharacters(in: .whitespaces).isEmpty ? Color(hex: 0x52E594).opacity(0.6) : Color.towerGold.opacity(0.3), lineWidth: 1.2))
+            }
+            .frame(maxWidth: 430)
+
+            // Live requirements checklist
+            HStack(spacing: 10) {
+                requirementPip("Username", ok: !username.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                requirementPip("Legal name", ok: legalName.trimmingCharacters(in: .whitespacesAndNewlines).split(whereSeparator: { $0.isWhitespace }).count >= 2)
+                requirementPip("Agreed", ok: agreed)
+                requirementPip("Signed", ok: !signature.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+            }
+            if !registrationValid {
+                Text("All four are mandatory — the Tower does not do casual.")
+                    .font(.system(size: 9, weight: .semibold))
+                    .foregroundColor(.white.opacity(0.45))
+            }
         }
+    }
+
+    private func requirementPip(_ label: String, ok: Bool) -> some View {
+        HStack(spacing: 4) {
+            Image(systemName: ok ? "checkmark.circle.fill" : "circle")
+                .font(.system(size: 9, weight: .bold))
+            Text(label.uppercased())
+                .font(.system(size: 8, weight: .black, design: .monospaced))
+        }
+        .foregroundColor(ok ? Color(hex: 0x52E594) : .white.opacity(0.35))
+        .padding(.horizontal, 8)
+        .padding(.vertical, 4)
+        .background((ok ? Color(hex: 0x52E594) : Color.white).opacity(0.10))
+        .clipShape(Capsule())
     }
 
     private var stepChooseVice: some View {
@@ -624,6 +831,265 @@ public struct SetupWizardView: View {
                 .padding(12)
             }
             .frame(maxWidth: 460)
+        }
+    }
+}
+
+
+// MARK: - Tower Registry Sheet (§19 transfer status · Senior authorization · Radiance reclaim)
+
+public struct AdminRegistryView: View {
+    @ObservedObject var store: GameStore
+    @Environment(\.dismiss) private var dismiss
+
+    @State private var seniorSignature: String = ""
+    @State private var registrantSignature: String = ""
+    @State private var notice: String? = nil
+
+    private var longDate: DateFormatter {
+        let f = DateFormatter()
+        f.dateStyle = .long
+        f.timeStyle = .none
+        return f
+    }
+
+    public init(store: GameStore) {
+        self.store = store
+    }
+
+    private func daysUntil(_ date: Date) -> Int {
+        max(0, Calendar.current.dateComponents([.day], from: Date(), to: date).day ?? 0)
+    }
+
+    public var body: some View {
+        ZStack {
+            Color(hex: 0x090710).ignoresSafeArea()
+            VStack(spacing: 14) {
+                HStack {
+                    Button {
+                        SoundManager.shared.playClick()
+                        dismiss()
+                    } label: {
+                        Image(systemName: "xmark")
+                            .font(.headline)
+                            .foregroundColor(.white)
+                            .padding(9)
+                            .background(Color.white.opacity(0.12))
+                            .clipShape(Circle())
+                    }
+                    Spacer()
+                    Text("TOWER REGISTRY")
+                        .font(.system(size: 13, weight: .black, design: .monospaced))
+                        .tracking(2.4)
+                        .foregroundColor(.towerGold)
+                    Spacer()
+                    Color.clear.frame(width: 38, height: 38)
+                }
+                .padding(.horizontal, 16)
+                .padding(.top, 14)
+
+                ScrollView {
+                    VStack(spacing: 14) {
+                        Image(systemName: "scroll.fill")
+                            .font(.system(size: 34))
+                            .foregroundColor(.towerGold)
+                            .padding(.top, 4)
+                        Text("THE RADIANCE–SENIOR COVENANT")
+                            .font(.system(size: 15, weight: .black, design: .serif))
+                            .foregroundColor(.white)
+                        Text("§19 of the Registry Document · case-insensitive · mandatory 6-month hold")
+                            .font(.system(size: 9, weight: .semibold))
+                            .foregroundColor(.white.opacity(0.55))
+
+                        if let save = store.save {
+                            identityCard(save)
+
+                            if let transfer = save.adminTransfer {
+                                transferCard(transfer)
+                                actionSection(transfer)
+                            } else {
+                                noTransferCard
+                            }
+                        } else {
+                            Text("No save registered on this device yet.")
+                                .foregroundColor(.white.opacity(0.6))
+                        }
+
+                        if let notice {
+                            Text(notice)
+                                .font(.system(size: 10, weight: .bold))
+                                .foregroundColor(Color(hex: 0xFFE69A))
+                                .multilineTextAlignment(.center)
+                                .padding(10)
+                                .background(Color.towerGold.opacity(0.12))
+                                .clipShape(RoundedRectangle(cornerRadius: 10))
+                        }
+
+                        Text("§20 — THE OWNER's recorded voice is audible ONLY on registrations qualifying under §19.")
+                            .font(.system(size: 8, weight: .semibold, design: .monospaced))
+                            .foregroundColor(.white.opacity(0.4))
+                            .multilineTextAlignment(.center)
+                    }
+                    .padding(.horizontal, 20)
+                    .padding(.bottom, 26)
+                }
+            }
+        }
+    }
+
+    private func identityCard(_ save: GameSaveState) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            registryRow("USERNAME", save.username)
+            registryRow("LEGAL NAME", save.legalName ?? "—")
+            registryRow("SIGNATURE", save.signature ?? "—")
+            registryRow("REGISTERED", save.registeredAt.map { longDate.string(from: $0) } ?? "—")
+        }
+        .padding(14)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Color.white.opacity(0.06))
+        .clipShape(RoundedRectangle(cornerRadius: 14))
+        .overlay(RoundedRectangle(cornerRadius: 14).stroke(Color.white.opacity(0.12), lineWidth: 1))
+    }
+
+    private func registryRow(_ label: String, _ value: String) -> some View {
+        HStack(alignment: .top, spacing: 10) {
+            Text(label)
+                .font(.system(size: 7.5, weight: .black, design: .monospaced))
+                .foregroundColor(.towerGold.opacity(0.85))
+                .frame(width: 82, alignment: .leading)
+            Text(value)
+                .font(.system(size: 11, weight: .semibold))
+                .foregroundColor(.white.opacity(0.9))
+            Spacer(minLength: 0)
+        }
+    }
+
+    private func transferCard(_ transfer: AdminTransferRecord) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack(spacing: 8) {
+                Image(systemName: transfer.reclaimedAt == nil ? "lock.fill" : "lock.open.fill")
+                    .foregroundColor(transfer.reclaimedAt == nil ? Color(hex: 0xFB7185) : Color(hex: 0x52E594))
+                Text(transfer.reclaimedAt == nil ? "ADMINISTRATION HELD BY SENIOR" : "ADMINISTRATION RETURNED TO RADIANCE")
+                    .font(.system(size: 10, weight: .black, design: .monospaced))
+                    .foregroundColor(transfer.reclaimedAt == nil ? Color(hex: 0xFB7185) : Color(hex: 0x52E594))
+            }
+            Text("\(transfer.fromLegal) a.k.a. \(transfer.fromAlias)  →  \(transfer.toLegal) a.k.a. \(transfer.toAlias)")
+                .font(.system(size: 12, weight: .bold, design: .serif))
+                .foregroundColor(.white)
+            registryRow("TRANSFERRED", longDate.string(from: transfer.transferredAt))
+            registryRow("MINIMUM UNTIL", longDate.string(from: transfer.minimumUntil))
+            if let reclaimed = transfer.reclaimedAt {
+                registryRow("RECLAIMED", longDate.string(from: reclaimed))
+                Text("Radiance holds the keys once more. Senior retains honorary oversight forever.")
+                    .font(.system(size: 9))
+                    .foregroundColor(.white.opacity(0.6))
+            } else if Date() < transfer.minimumUntil {
+                Text("MANDATORY HOLD: \(daysUntil(transfer.minimumUntil)) day(s) remaining. No power on earth — not Senior, not Anika, not nitro — may end this early.")
+                    .font(.system(size: 9, weight: .bold))
+                    .foregroundColor(Color(hex: 0xFB7185).opacity(0.9))
+                    .fixedSize(horizontal: false, vertical: true)
+            } else {
+                Text("Mandatory 6-month hold COMPLETE. Senior may now authorize the return below.")
+                    .font(.system(size: 9, weight: .bold))
+                    .foregroundColor(Color(hex: 0x52E594).opacity(0.9))
+            }
+        }
+        .padding(14)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Color(hex: 0x1A1426))
+        .clipShape(RoundedRectangle(cornerRadius: 14))
+        .overlay(RoundedRectangle(cornerRadius: 14).stroke(Color.towerGold.opacity(0.4), lineWidth: 1.2))
+    }
+
+    private var noTransferCard: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            HStack(spacing: 8) {
+                Image(systemName: "checkmark.seal.fill")
+                    .foregroundColor(Color(hex: 0x52E594))
+                Text("STANDARD REGISTRATION")
+                    .font(.system(size: 10, weight: .black, design: .monospaced))
+                    .foregroundColor(Color(hex: 0x52E594))
+            }
+            Text("This registration does not qualify under §19 (username is not RADIANCE and legal name is not AKSHAJ IYENGAR). No administrative transfer exists, and ownership remains with its lawful bearer.")
+                .font(.system(size: 9.5))
+                .foregroundColor(.white.opacity(0.7))
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .padding(14)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Color.white.opacity(0.06))
+        .clipShape(RoundedRectangle(cornerRadius: 14))
+    }
+
+    @ViewBuilder
+    private func actionSection(_ transfer: AdminTransferRecord) -> some View {
+        if transfer.reclaimedAt == nil && Date() >= transfer.minimumUntil {
+            VStack(spacing: 12) {
+                // Senior authorization box (step 1)
+                VStack(alignment: .leading, spacing: 6) {
+                    Text("STEP 1 — SENIOR'S AUTHORIZATION")
+                        .font(.system(size: 9, weight: .black, design: .monospaced))
+                        .foregroundColor(.towerGold)
+                    if transfer.seniorAuthorized {
+                        HStack(spacing: 6) {
+                            Image(systemName: "checkmark.seal.fill")
+                                .foregroundColor(Color(hex: 0x52E594))
+                            Text("Senior authorized the return on \(longDate.string(from: transfer.authorizedAt ?? Date())).")
+                                .font(.system(size: 9, weight: .semibold))
+                                .foregroundColor(Color(hex: 0x52E594))
+                        }
+                    } else {
+                        TextField("Senior types ARNAV KOCHAR to allow the return", text: $seniorSignature)
+                            .textFieldStyle(.plain)
+                            .font(.system(size: 15, weight: .bold, design: .serif).italic())
+                            .foregroundColor(Color(hex: 0xFFE69A))
+                            .autocorrectionDisabled()
+                            .padding(10)
+                            .background(Color.white.opacity(0.06))
+                            .clipShape(RoundedRectangle(cornerRadius: 10))
+                        Button("Authorize Return (Senior)") {
+                            let ok = store.seniorAuthorizeReclaim(signature: seniorSignature)
+                            notice = ok
+                                ? "Return authorized by Senior. Radiance may now sign the reclaim field."
+                                : "Rejected: the signature must be Senior's own legal name — case-insensitive — and the 6-month hold must be fully elapsed."
+                            if ok { seniorSignature = "" }
+                        }
+                        .buttonStyle(GoldGradientButtonStyle())
+                    }
+                }
+
+                // Radiance reclaim box (step 2, requires step 1)
+                VStack(alignment: .leading, spacing: 6) {
+                    Text("STEP 2 — RADIANCE'S RECLAIM")
+                        .font(.system(size: 9, weight: .black, design: .monospaced))
+                        .foregroundColor(.towerGold)
+                    TextField("Radiance types AKSHAJ IYENGAR to directly reclaim", text: $registrantSignature)
+                        .textFieldStyle(.plain)
+                        .font(.system(size: 15, weight: .bold, design: .serif).italic())
+                        .foregroundColor(Color(hex: 0xFFE69A))
+                        .autocorrectionDisabled()
+                        .padding(10)
+                        .background(Color.white.opacity(0.06))
+                        .clipShape(RoundedRectangle(cornerRadius: 10))
+                        .disabled(!transfer.seniorAuthorized)
+                        .opacity(transfer.seniorAuthorized ? 1 : 0.45)
+                    Button("Reclaim Administrative Control (Radiance)") {
+                        let ok = store.reclaimAdministrativeControl(signature: registrantSignature)
+                        notice = ok
+                            ? "Administrative control returned to Akshaj Iyengar (Radiance). The Tower remembers."
+                            : "Rejected: Senior must authorize first, and the signature must read AKSHAJ IYENGAR — case-insensitive."
+                        if ok { registrantSignature = "" }
+                    }
+                    .buttonStyle(GoldGradientButtonStyle())
+                    .disabled(!transfer.seniorAuthorized)
+                    .opacity(transfer.seniorAuthorized ? 1 : 0.45)
+                }
+            }
+            .padding(14)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(Color.white.opacity(0.05))
+            .clipShape(RoundedRectangle(cornerRadius: 14))
+            .overlay(RoundedRectangle(cornerRadius: 14).stroke(Color.white.opacity(0.12), lineWidth: 1))
         }
     }
 }

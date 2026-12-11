@@ -119,6 +119,14 @@ See **`unreal/BattleTowerUE5/README_UE5.md`** for step-by-step setup in Unreal E
 ## Note on Scope ("1/5 of GTA 6")
 For transparency: a AAA open-world release like GTA 6 spans millions of lines of proprietary engine/gameplay code, thousands of person-years, and hundreds of gigabytes of photogrammetry, mocap, and licensed audio. Rather than generating fake or bloated filler files, this project focuses on **clean, working, hand-architected code** delivering every requested feature in an immediately playable 3D WebGL RPG — plus a modular UE5.4+ C++ & DataTable foundation ready to scale with Fab/Quixel Megascans and high-poly assets on a workstation GPU.
 
+## 📜 BATTLE TOWER Registry (v5.6 · native iOS)
+
+Every new iOS build now opens with a **mandatory Registry screen** before the first roll: Battle Tower username + **legal name** (full name, e.g. `Akshaj Iyengar`) + a **26-section Terms of Registration document** in a scrolling `§1–§26` viewer (slide away to your heart's content) + a mandatory **agreement tick** + a **signature box** underneath (typing your name = binding signature, §21). All four are required — username, legal name (2+ words), agreement, signature — before the Vice pick unlocks.
+
+**§19 — The Radiance–Senior Covenant:** if the username is `Radiance` **or** the legal name is `Akshaj Iyengar` (case-insensitive, spacing-insensitive), signing automatically and irrevocably transfers ALL administrative rights over the build/City of Gold **from Akshaj Iyengar (Radiance) to Arnav Kochar (Senior)** for a **mandatory minimum of 6 calendar months**, no early revocation by anyone. After the hold fully elapses, the return happens only if **Senior personally authorizes it** (he types `ARNAV KOCHAR`) **and** Radiance signs the reclaim box (`AKSHAJ IYENGAR`) — then ownership passes straight back.
+
+**§20 — The Owner's Voice:** THE OWNER's recorded voice plays **only** on §19-qualifying registrations; everyone else gets a solemnly silent OWNER. Enforced at the audio layer. Legacy pre-v5.6 saves are grandfathered (voice stays audible). Registry status + Senior/Radiance signature ceremony live on the title screen under **TOWER REGISTRY**.
+
 ## 🌍 The Doubled City of Gold (v5.5 · native iOS)
 
 The native iPhone app's world is now **2× on each axis — roughly 4× the playable area** — the biggest City of Gold ever shipped. New districts ring the original downtown (golden-hour boulevard, marina boardwalk, casinos and boutique untouched):

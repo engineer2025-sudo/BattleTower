@@ -309,6 +309,19 @@ public struct OwnerEncounterView: View {
 
     private func playClip() {
         finishedPlayback = false
+        // §20 of the Registry Document: THE OWNER's recorded voice is audible ONLY on
+        // qualifying §19 registrations (Radiance / Akshaj Iyengar, case-insensitive).
+        // Pre-v5.6 legacy saves (ownerVoiceAuthorized == nil) are grandfathered and keep the voice.
+        guard store.ownerVoiceAllowed else {
+            finishedPlayback = true
+            Task { @MainActor in
+                try? await Task.sleep(nanoseconds: 750_000_000)
+                if store.showOwnerEncounter {
+                    store.finishOwnerEncounterAndVanish()
+                }
+            }
+            return
+        }
         sound.playOwnerRecording {
             finishedPlayback = true
             Task { @MainActor in

@@ -108,4 +108,42 @@ final class BattleTowerCoreTests: XCTestCase {
         XCTAssertEqual(d1.typeMultiplier, 4.0) // Fire vs Ice/Bug = 4x!
         XCTAssertEqual(d1.stabMultiplier, 2.25, accuracy: 1e-6)
     }
+
+    // MARK: - v5.6 Registry & §19 Covenant (case-insensitive)
+
+    func testRegistrationMatchIsCaseAndWhitespaceInsensitive() {
+        XCTAssertTrue(RegistrationLogic.isRadianceAkshajRegistration(username: "RADIANCE", legalName: "Somebody Else"))
+        XCTAssertTrue(RegistrationLogic.isRadianceAkshajRegistration(username: "  rADiancE ", legalName: "Whatever Person"))
+        XCTAssertTrue(RegistrationLogic.isRadianceAkshajRegistration(username: "nova", legalName: "AKSHAJ  IYENGAR"))
+        XCTAssertTrue(RegistrationLogic.isRadianceAkshajRegistration(username: "nova", legalName: "Akshaj   Iyengar"))
+        XCTAssertTrue(RegistrationLogic.isRadianceAkshajRegistration(username: "nova", legalName: "akshaj iyengar"))
+        XCTAssertFalse(RegistrationLogic.isRadianceAkshajRegistration(username: "ravi", legalName: "Arnav Kochar"))
+        XCTAssertFalse(RegistrationLogic.isRadianceAkshajRegistration(username: "radiantes", legalName: "Akshai Iyengarish"))
+    }
+
+    func testAdministrativeTransferStartsNowAndHoldsSixCalendarMonths() {
+        let now = Date(timeIntervalSince1970: 1_800_000_000)
+        let transfer = RegistrationLogic.makeAdministrativeTransfer(now: now)
+        XCTAssertEqual(transfer.fromLegal, "Akshaj Iyengar")
+        XCTAssertEqual(transfer.fromAlias, "Radiance")
+        XCTAssertEqual(transfer.toLegal, "Arnav Kochar")
+        XCTAssertEqual(transfer.toAlias, "Senior")
+        XCTAssertFalse(transfer.seniorAuthorized)
+        XCTAssertNil(transfer.reclaimedAt)
+        XCTAssertFalse(RegistrationLogic.minimumPeriodElapsed(transfer, now: now))
+        let justBefore = Calendar.current.date(byAdding: .month, value: 6, to: now)!.addingTimeInterval(-1)
+        XCTAssertFalse(RegistrationLogic.minimumPeriodElapsed(transfer, now: justBefore))
+        let exactSixMonths = Calendar.current.date(byAdding: .month, value: 6, to: now)!
+        XCTAssertTrue(RegistrationLogic.minimumPeriodElapsed(transfer, now: exactSixMonths))
+    }
+
+    func testSeniorAndRegistrantSignatureValidationIsCaseInsensitive() {
+        XCTAssertTrue(RegistrationLogic.isSeniorSignatureValid("ARNAV KOCHAR"))
+        XCTAssertTrue(RegistrationLogic.isSeniorSignatureValid("  arnav   kochar "))
+        XCTAssertTrue(RegistrationLogic.isSeniorSignatureValid("Arnav Kochar"))
+        XCTAssertFalse(RegistrationLogic.isSeniorSignatureValid("akshaj iyengar"))
+        XCTAssertTrue(RegistrationLogic.isRegistrantReclaimSignatureValid(" AKSHAJ  IYENGAR "))
+        XCTAssertTrue(RegistrationLogic.isRegistrantReclaimSignatureValid("akshaj iyengar"))
+        XCTAssertFalse(RegistrationLogic.isRegistrantReclaimSignatureValid("arnav kochar"))
+    }
 }

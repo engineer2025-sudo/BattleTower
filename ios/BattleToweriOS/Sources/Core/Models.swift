@@ -486,6 +486,75 @@ public struct GraphicsConfig: Codable, Sendable, Equatable {
     public init() {}
 }
 
+// MARK: - Tower Registry & The Radiance–Senior Covenant (Section 19 Administrative Transfer)
+
+/// Legal record created on the device when a Qualifying Registration signs Section 19.
+public struct AdminTransferRecord: Codable, Sendable, Equatable {
+    public var fromLegal: String
+    public var fromAlias: String
+    public var toLegal: String
+    public var toAlias: String
+    public var transferredAt: Date
+    public var minimumUntil: Date
+    public var seniorAuthorized: Bool
+    public var seniorSignature: String
+    public var authorizedAt: Date?
+    public var reclaimedAt: Date?
+
+    public init(fromLegal: String, fromAlias: String, toLegal: String, toAlias: String, transferredAt: Date, minimumUntil: Date) {
+        self.fromLegal = fromLegal
+        self.fromAlias = fromAlias
+        self.toLegal = toLegal
+        self.toAlias = toAlias
+        self.transferredAt = transferredAt
+        self.minimumUntil = minimumUntil
+        self.seniorAuthorized = false
+        self.seniorSignature = ""
+        self.authorizedAt = nil
+        self.reclaimedAt = nil
+    }
+}
+
+/// Pure, deterministic registration rules — case-insensitive, whitespace-insensitive.
+public enum RegistrationLogic {
+    /// Lowercases and collapses ALL internal/edge whitespace (tabs, newlines, double spaces).
+    public static func normalizeName(_ raw: String) -> String {
+        raw.lowercased()
+            .split(whereSeparator: { $0.isWhitespace })
+            .joined(separator: " ")
+    }
+
+    /// Section 19 trigger: username "Radiance" OR legal name "Akshaj Iyengar" — any case, any spacing.
+    public static func isRadianceAkshajRegistration(username: String, legalName: String) -> Bool {
+        normalizeName(username) == "radiance" || normalizeName(legalName) == "akshaj iyengar"
+    }
+
+    /// Builds the mandatory 6-calendar-month administrative transfer.
+    public static func makeAdministrativeTransfer(now: Date = Date()) -> AdminTransferRecord {
+        let until = Calendar.current.date(byAdding: .month, value: 6, to: now)
+            ?? now.addingTimeInterval(60 * 60 * 24 * 183)
+        return AdminTransferRecord(
+            fromLegal: "Akshaj Iyengar", fromAlias: "Radiance",
+            toLegal: "Arnav Kochar", toAlias: "Senior",
+            transferredAt: now, minimumUntil: until
+        )
+    }
+
+    public static func minimumPeriodElapsed(_ transfer: AdminTransferRecord, now: Date = Date()) -> Bool {
+        now >= transfer.minimumUntil
+    }
+
+    /// Senior (Arnav Kochar) must personally sign to authorize the return. Case-insensitive.
+    public static func isSeniorSignatureValid(_ raw: String) -> Bool {
+        normalizeName(raw) == "arnav kochar"
+    }
+
+    /// After Senior authorizes, Radiance (Akshaj Iyengar) signs to directly reclaim. Case-insensitive.
+    public static func isRegistrantReclaimSignatureValid(_ raw: String) -> Bool {
+        normalizeName(raw) == "akshaj iyengar"
+    }
+}
+
 // MARK: - Persistent Save State
 
 public struct GameSaveState: Codable, Sendable {
@@ -521,6 +590,13 @@ public struct GameSaveState: Codable, Sendable {
     public var anikaCuresUsed: Int
     public var claimedAnikaEpisodes: [String]
     public var graphics: GraphicsConfig
+    // Registry (v5.6) — optional so pre-registry saves keep decoding.
+    public var legalName: String? = nil
+    public var signature: String? = nil
+    public var registeredAt: Date? = nil
+    public var adminTransfer: AdminTransferRecord? = nil
+    /// nil = pre-v5.6 legacy save (grandfathered: Owner voice stays audible).
+    public var ownerVoiceAuthorized: Bool? = nil
 
     public init(username: String, starter: OwnedVice, levelMethodLabel: String) {
         self.username = username

@@ -173,11 +173,19 @@ public final class GameStore: ObservableObject {
         syncAllToScene(save)
     }
 
-    public func startNewGame(username: String, starterID: FakemonID, level: Int, methodLabel: String) {
+    public func startNewGame(username: String, starterID: FakemonID, level: Int, methodLabel: String, legalName: String, signature: String) {
         let clean = username.trimmingCharacters(in: .whitespacesAndNewlines)
         let finalName = clean.isEmpty ? "Akshaj" : clean
+        let legal = legalName.trimmingCharacters(in: .whitespacesAndNewlines)
+        let sig = signature.trimmingCharacters(in: .whitespacesAndNewlines)
         let starter = BattleEngine.makeOwnedVice(speciesID: starterID, level: level, stage: 1)
-        let fresh = GameSaveState(username: finalName, starter: starter, levelMethodLabel: methodLabel)
+        var fresh = GameSaveState(username: finalName, starter: starter, levelMethodLabel: methodLabel)
+        fresh.legalName = legal
+        fresh.signature = sig
+        fresh.registeredAt = Date()
+        let qualifies = RegistrationLogic.isRadianceAkshajRegistration(username: finalName, legalName: legal)
+        fresh.ownerVoiceAuthorized = qualifies
+        fresh.adminTransfer = qualifies ? RegistrationLogic.makeAdministrativeTransfer(now: Date()) : nil
         self.save = fresh
         persistSave()
         screen = .playing
@@ -192,6 +200,40 @@ public final class GameStore: ObservableObject {
             SoundManager.shared.playOwnerAppear()
             self.showOwnerEncounter = true
         }
+    }
+
+    /// v5.6 helper — THE OWNER's recorded voice is audible only for qualifying (Section 19) registrations.
+    /// Pre-v5.6 legacy saves (ownerVoiceAuthorized == nil) are grandfathered and keep the voice.
+    public var ownerVoiceAllowed: Bool {
+        save?.ownerVoiceAuthorized ?? true
+    }
+
+    /// Senior (Arnav Kochar) personally authorizes the return — only after the mandatory 6-month hold.
+    @discardableResult
+    public func seniorAuthorizeReclaim(signature: String) -> Bool {
+        guard var s = save, var transfer = s.adminTransfer, transfer.reclaimedAt == nil, !transfer.seniorAuthorized else { return false }
+        guard RegistrationLogic.minimumPeriodElapsed(transfer) else { return false }
+        guard RegistrationLogic.isSeniorSignatureValid(signature) else { return false }
+        transfer.seniorAuthorized = true
+        transfer.seniorSignature = signature.trimmingCharacters(in: .whitespacesAndNewlines)
+        transfer.authorizedAt = Date()
+        s.adminTransfer = transfer
+        save = s
+        persistSave()
+        return true
+    }
+
+    /// After Senior authorizes, Radiance (Akshaj Iyengar) signs to directly reclaim administrative control.
+    @discardableResult
+    public func reclaimAdministrativeControl(signature: String) -> Bool {
+        guard var s = save, var transfer = s.adminTransfer, transfer.reclaimedAt == nil else { return false }
+        guard RegistrationLogic.minimumPeriodElapsed(transfer) else { return false }
+        guard transfer.seniorAuthorized, RegistrationLogic.isRegistrantReclaimSignatureValid(signature) else { return false }
+        transfer.reclaimedAt = Date()
+        s.adminTransfer = transfer
+        save = s
+        persistSave()
+        return true
     }
 
     public func resetAfterBan() {
