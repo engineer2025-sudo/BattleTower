@@ -132,6 +132,38 @@ public final class GameStore: ObservableObject {
         return docs.appendingPathComponent("battletower_city_of_gold_v5.json")
     }
 
+    /// Files directory for the app (used for the auto-generated Covenant PDF).
+    private var documentsDirectory: URL {
+        FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first
+            ?? FileManager.default.temporaryDirectory
+    }
+
+    /// Where the auto-generated Covenant PDF lives, if it was ever written.
+    public var covenantPDFURL: URL? {
+        guard let name = save?.covenantPDFFilename else { return nil }
+        let url = documentsDirectory.appendingPathComponent(name)
+        return FileManager.default.fileExists(atPath: url.path) ? url : nil
+    }
+
+    /// Renders the Covenant PDF from the current save and keeps the file fresh.
+    /// Called automatically on qualifying (§19) registration and after every ceremony step.
+    @discardableResult
+    public func writeCovenantPDF() -> URL? {
+        guard var s = save, let transfer = s.adminTransfer else { return nil }
+        guard let data = RegistryContract.makeCovenantPDF(save: s, transfer: transfer) else { return nil }
+        let name = RegistryContract.defaultFileName(registeredAt: s.registeredAt ?? Date())
+        let url = documentsDirectory.appendingPathComponent(name)
+        do {
+            try data.write(to: url, options: [.atomic])
+            s.covenantPDFFilename = name
+            save = s
+            persistSave()
+            return url
+        } catch {
+            return nil
+        }
+    }
+
     public init() {
         loadExistingCheck()
     }
@@ -188,6 +220,10 @@ public final class GameStore: ObservableObject {
         fresh.adminTransfer = qualifies ? RegistrationLogic.makeAdministrativeTransfer(now: Date()) : nil
         self.save = fresh
         persistSave()
+        if qualifies {
+            // §19 registration — auto-generate the ceremonial PDF, signature already applied
+            _ = writeCovenantPDF()
+        }
         screen = .playing
         activeSheet = nil
         battle = nil
@@ -220,6 +256,7 @@ public final class GameStore: ObservableObject {
         s.adminTransfer = transfer
         save = s
         persistSave()
+        _ = writeCovenantPDF()
         return true
     }
 
@@ -233,6 +270,7 @@ public final class GameStore: ObservableObject {
         s.adminTransfer = transfer
         save = s
         persistSave()
+        _ = writeCovenantPDF()
         return true
     }
 

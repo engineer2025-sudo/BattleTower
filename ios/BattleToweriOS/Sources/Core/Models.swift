@@ -597,6 +597,8 @@ public struct GameSaveState: Codable, Sendable {
     public var adminTransfer: AdminTransferRecord? = nil
     /// nil = pre-v5.6 legacy save (grandfathered: Owner voice stays audible).
     public var ownerVoiceAuthorized: Bool? = nil
+    /// File name (in Documents) of the auto-generated Radiance–Senior Covenant PDF, if any.
+    public var covenantPDFFilename: String? = nil
 
     public init(username: String, starter: OwnedVice, levelMethodLabel: String) {
         self.username = username

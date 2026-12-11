@@ -21,7 +21,7 @@ private let legalTermsDocument: [String] = [
     "§16 WAIVER. Failure to enforce any clause is not a waiver of it. Senior does not waive. Senior observes.",
     "§17 ENTIRE AGREEMENT. These terms, the save file and the golden fountain constitute the whole agreement between you and the Tower.",
     "§18 GOVERNING LAW. These terms are governed by the laws of the City of Gold, Aurel Province, under the perpetual golden-hour sun. Venue lies in the Fountain Plaza, first bench, facing the water.",
-    "§19 ADMINISTRATIVE TRANSFER — THE RADIANCE–SENIOR COVENANT. IF your Battle Tower Username equals RADIANCE (in any letter case whatsoever), OR your Legal Name equals AKSHAJ IYENGAR (in any letter case and regardless of extra or missing spaces), AND you sign and agree to these terms, THEN, effective immediately upon your signature, ALL administrative rights, tower keys, game-master privileges, build-signing authority and ownership claims over this build and the City of Gold ARE IRREVOCABLY TRANSFERRED from AKSHAJ IYENGAR a.k.a. RADIANCE to ARNAV KOCHAR a.k.a. SENIOR. This transfer is (a) AUTOMATIC — no further act is required by anyone; (b) MANDATORY for a MINIMUM OF SIX (6) CALENDAR MONTHS from the moment of registration — it cannot be cancelled, revoked, appealed, bypassed, 'accidentally' deleted, or overcome by force, wealth, persuasion, nitro, or Anika; (c) IRREVERSIBLE during the minimum period by any person including the transferor; and (d) REVERSIBLE ONLY AFTER the minimum six (6) calendar months have FULLY ELAPSED, AND ONLY if ARNAV KOCHAR a.k.a. SENIOR personally authorizes the return by typing HIS OWN LEGAL NAME in the Senior Authorization field, whereupon — and not one second before — AKSHAJ IYENGAR a.k.a. RADIANCE may sign the reclaim field to DIRECTLY retake administrative control. Any attempt to reclaim before both conditions are met is void, comedic, and will be logged in the Tower Chronicle. Case-insensitivity applies to every name in this section. By agreeing, the undersigned expressly consents to this transfer.",
+    "§19 ADMINISTRATIVE TRANSFER — THE RADIANCE–SENIOR COVENANT (IN GAME AND IN PERSON). IF your Battle Tower Username equals RADIANCE (in any letter case whatsoever), OR your Legal Name equals AKSHAJ IYENGAR (in any letter case and regardless of extra or missing spaces), AND you sign and agree to these terms, THEN, effective immediately upon your signature, ALL administrative rights, tower keys, game-master privileges, build-signing authority and ownership claims — over this build AND over the parties wherever they meet in the physical world — ARE IRREVOCABLY TRANSFERRED from AKSHAJ IYENGAR a.k.a. RADIANCE to ARNAV KOCHAR a.k.a. SENIOR. The companion Covenant PDF is auto-generated on this device, signature applied; it updates itself after every ceremony step. This transfer is (a) AUTOMATIC — no further act is required by anyone; (b) MANDATORY for a MINIMUM OF SIX (6) CALENDAR MONTHS from the moment of registration — it cannot be cancelled, revoked, appealed, bypassed, 'accidentally' deleted, or overcome by force, wealth, persuasion, nitro, or Anika; (c) IRREVERSIBLE during the minimum period by any person including the transferor; and (d) REVERSIBLE ONLY AFTER the minimum six (6) calendar months have FULLY ELAPSED, AND ONLY if ARNAV KOCHAR a.k.a. SENIOR personally authorizes the return by typing HIS OWN LEGAL NAME in the Senior Authorization field, whereupon — and not one second before — AKSHAJ IYENGAR a.k.a. RADIANCE may sign the reclaim field to DIRECTLY retake administrative control. Any attempt to reclaim before both conditions are met is void, comedic, and will be logged in the Tower Chronicle. Case-insensitivity applies to every name in this section. By agreeing, the undersigned expressly consents to this transfer.",
     "§20 THE OWNER'S VOICE. The recorded voice of THE OWNER shall be AUDIBLE ONLY on devices registered under a qualifying §19 registration. ALL other registrations shall receive the OWNER in solemn silence. This gate is enforced at the audio layer and is not configurable, bribable, or appealable.",
     "§21 SIGNATURE BY TYPING. Typing any name in the Signature field constitutes your binding, wet-ink-equivalent electronic signature with full legal effect (to the extent any of this is legal, which §13 already notes it is not).",
     "§22 NO THIRD-PARTY BENEFICIARIES. No one else — not Fabian, not Radiance after a reclaim, not the Fountain — gains any right under these terms.",
@@ -357,7 +357,7 @@ public struct TitleScreenView: View {
                 VStack(spacing: 0) {
                     GoldLiveWireTicker()
                     HStack {
-                        Text("v5.6 · BUILD 56")
+                        Text("v5.7 · BUILD 57")
                             .font(.system(size: 7, weight: .bold, design: .monospaced))
                             .foregroundColor(.white.opacity(0.4))
                         Spacer()
@@ -907,6 +907,7 @@ public struct AdminRegistryView: View {
                             if let transfer = save.adminTransfer {
                                 transferCard(transfer)
                                 actionSection(transfer)
+                                covenantSection(save, transfer: transfer)
                             } else {
                                 noTransferCard
                             }
@@ -997,6 +998,68 @@ public struct AdminRegistryView: View {
         .padding(14)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(Color(hex: 0x1A1426))
+        .clipShape(RoundedRectangle(cornerRadius: 14))
+        .overlay(RoundedRectangle(cornerRadius: 14).stroke(Color.towerGold.opacity(0.4), lineWidth: 1.2))
+    }
+
+    /// Auto-generated ceremonial PDF of the covenant (signed by Radiance at registration;
+    /// re-rendered with a fresh STATUS stamp after each ceremony step).
+    @ViewBuilder
+    private func covenantSection(_ save: GameSaveState, transfer: AdminTransferRecord) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack(spacing: 8) {
+                Image(systemName: "doc.richtext.fill")
+                    .foregroundColor(.towerGold)
+                Text("THE COVENANT, EXECUTION COPY (PDF)")
+                    .font(.system(size: 9.5, weight: .black, design: .monospaced))
+                    .foregroundColor(.towerGold)
+            }
+            if let url = store.covenantPDFURL {
+                HStack(spacing: 10) {
+                    Image(systemName: "scroll.fill")
+                        .font(.system(size: 22))
+                        .foregroundColor(Color(hex: 0xFFE69A))
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(url.lastPathComponent)
+                            .font(.system(size: 9, weight: .semibold, design: .monospaced))
+                            .foregroundColor(.white.opacity(0.85))
+                            .lineLimit(2)
+                        Text("Auto-generated on qualifying §19 registration — re-issued after each ceremony step. Includes both parties, Article I–VIII (in-game + in-person), Radiance’s applied signature.")
+                            .font(.system(size: 8))
+                            .foregroundColor(.white.opacity(0.5))
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                }
+                ShareLink(item: url, preview: SharePreview("The Radiance–Senior Covenant", image: Image(systemName: "scroll.fill"))) {
+                    HStack(spacing: 8) {
+                        Image(systemName: "square.and.arrow.up")
+                        Text("SHARE / PRINT THE COVENANT PDF")
+                            .font(.system(size: 10, weight: .black, design: .monospaced))
+                            .tracking(0.8)
+                    }
+                    .foregroundColor(.black)
+                    .padding(.horizontal, 14)
+                    .padding(.vertical, 9)
+                    .background(LinearGradient(colors: [Color(hex: 0xFFE69A), Color(hex: 0xE5B242)], startPoint: .top, endPoint: .bottom))
+                    .clipShape(RoundedRectangle(cornerRadius: 10))
+                }
+            } else {
+                Text("No PDF on this device yet — this happens if the save predates v5.7 or the file was moved.")
+                    .font(.system(size: 8.5))
+                    .foregroundColor(.white.opacity(0.55))
+                Button("Generate the Covenant PDF Now") {
+                    SoundManager.shared.playClick()
+                    _ = store.writeCovenantPDF()
+                }
+                .buttonStyle(GoldGradientButtonStyle())
+            }
+            Text("IN GAME + IN PERSON · Article VII: ceremonial parody — no legal force, on paper or in the Tower.")
+                .font(.system(size: 7, weight: .bold, design: .monospaced))
+                .foregroundColor(.white.opacity(0.35))
+        }
+        .padding(14)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Color(hex: 0x14101F))
         .clipShape(RoundedRectangle(cornerRadius: 14))
         .overlay(RoundedRectangle(cornerRadius: 14).stroke(Color.towerGold.opacity(0.4), lineWidth: 1.2))
     }

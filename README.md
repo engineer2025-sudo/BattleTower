@@ -119,6 +119,10 @@ See **`unreal/BattleTowerUE5/README_UE5.md`** for step-by-step setup in Unreal E
 ## Note on Scope ("1/5 of GTA 6")
 For transparency: a AAA open-world release like GTA 6 spans millions of lines of proprietary engine/gameplay code, thousands of person-years, and hundreds of gigabytes of photogrammetry, mocap, and licensed audio. Rather than generating fake or bloated filler files, this project focuses on **clean, working, hand-architected code** delivering every requested feature in an immediately playable 3D WebGL RPG — plus a modular UE5.4+ C++ & DataTable foundation ready to scale with Fab/Quixel Megascans and high-poly assets on a workstation GPU.
 
+## 📜 v5.7 — The Covenant, On Paper (native iOS)
+
+The Radiance–Senior Covenant now extends **IN GAME AND IN PERSON** and is enforced with a keepsake: on any §19-qualifying registration, the app **auto-generates a ceremonial PDF** — *THE RADIANCE–SENIOR COVENANT* — naming both parties (Akshaj Iyengar a.k.a. Radiance → Arnav Kochar a.k.a. Senior), Article I–VIII, the mandatory 6-calendar-month transfer, the return ceremony (Senior signs `ARNAV KOCHAR`, then Radiance signs `AKSHAJ IYENGAR`, case-insensitive), THE OWNER's voice clause, an **Article VII: NO LEGAL EFFECT** disclaimer (it's a ceremonial parody covenant, not an enforceable instrument), Radiance's signature rendered in script, and a live STATUS stamp that re-renders after each ceremony step. The PDF lives in the app's Documents and is always re-shareable/printable from **TOWER REGISTRY → SHARE / PRINT THE COVENANT PDF** on the title screen.
+
 ## 📜 BATTLE TOWER Registry (v5.6 · native iOS)
 
 Every new iOS build now opens with a **mandatory Registry screen** before the first roll: Battle Tower username + **legal name** (full name, e.g. `Akshaj Iyengar`) + a **26-section Terms of Registration document** in a scrolling `§1–§26` viewer (slide away to your heart's content) + a mandatory **agreement tick** + a **signature box** underneath (typing your name = binding signature, §21). All four are required — username, legal name (2+ words), agreement, signature — before the Vice pick unlocks.
