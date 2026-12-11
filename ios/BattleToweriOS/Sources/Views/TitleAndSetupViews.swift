@@ -249,7 +249,7 @@ public struct TitleScreenView: View {
 
                     Text("Bond with your Vice · Roll 1–100 · Ascend 10 gilded floors")
                         .font(.system(size: 11, weight: .medium))
-                        .foregroundColor(.amber.opacity(0.85))
+                        .foregroundColor(Color(hex: 0xFFC46B).opacity(0.9))
                         .multilineTextAlignment(.center)
                 }
 
@@ -1030,19 +1030,18 @@ public struct AdminRegistryView: View {
                             .fixedSize(horizontal: false, vertical: true)
                     }
                 }
-                ShareLink(item: url, preview: SharePreview("The Radiance–Senior Covenant", image: Image(systemName: "scroll.fill"))) {
-                    HStack(spacing: 8) {
-                        Image(systemName: "square.and.arrow.up")
-                        Text("SHARE / PRINT THE COVENANT PDF")
-                            .font(.system(size: 10, weight: .black, design: .monospaced))
-                            .tracking(0.8)
-                    }
-                    .foregroundColor(.black)
-                    .padding(.horizontal, 14)
-                    .padding(.vertical, 9)
-                    .background(LinearGradient(colors: [Color(hex: 0xFFE69A), Color(hex: 0xE5B242)], startPoint: .top, endPoint: .bottom))
-                    .clipShape(RoundedRectangle(cornerRadius: 10))
+                HStack(spacing: 8) {
+                    Image(systemName: "folder.fill")
+                    Text("FILES → ON MY IPHONE → BATTLE TOWER → \(url.lastPathComponent)")
+                        .font(.system(size: 8, weight: .bold, design: .monospaced))
+                        .foregroundColor(.black)
+                        .lineLimit(2)
+                        .minimumScaleFactor(0.7)
                 }
+                .padding(.horizontal, 12)
+                .padding(.vertical, 9)
+                .background(LinearGradient(colors: [Color(hex: 0xFFE69A), Color(hex: 0xE5B242)], startPoint: .top, endPoint: .bottom))
+                .clipShape(RoundedRectangle(cornerRadius: 10))
             } else {
                 Text("No PDF on this device yet — this happens if the save predates v5.7 or the file was moved.")
                     .font(.system(size: 8.5))
