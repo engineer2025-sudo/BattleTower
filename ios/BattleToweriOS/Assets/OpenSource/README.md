@@ -1,47 +1,63 @@
 # Open-Source Art Assets (CC0) — Battle Tower iOS
 
-Everything under `Assets/OpenSource/` is **Creative Commons Zero 1.0** (CC0): usable in commercial builds, no attribution required. We credit anyway — Kenney earned it.
+Everything under `Assets/OpenSource/` is **Creative Commons Zero 1.0** (CC0): usable in commercial builds, no attribution required. We credit anyway — both artists earned it.
 
-## ✅ Vendored in this repo (downloaded 2026-12-12)
+Downloaded 2026-12-12. Sandbox network is restricted to GitHub/pypi/npm, so assets were vendored from GitHub CC0 mirrors rather than the artists' own sites (links kept for reference).
 
-All art below is by **Kenney — www.kenney.nl**, mirrored (authored by Kenney, redistributed CC0) via the `shorepine/kenney` GitHub CC0 mirror (`codeload.github.com/shorepine/kenney/tar.gz`, pinned to `main`, 2026-12-12). License text: `Kenney/LICENSE.txt` (also copied into each pack folder).
+## ✅ Vendored — Kenney (www.kenney.nl)
 
-| Pack | Path | Contents | Note |
+Source: `shorepine/kenney` CC0 mirror via codeload (`main`, SHA-less pin). License: `Kenney/LICENSE.txt` (CC0-1.0, copied into every pack folder).
+
+### 3D (glTF-binary GLB, textures kit-local)
+| Pack | Path | ~Models | Use |
 |---|---|---|---|
-| City Kit (Commercial) | `Kenney/3d/city-commercial/` | 41 GLB buildings (skyscrapers, shops, awnings, parasols) + `Textures/` | THE VICE DIMENSION & downtown dressing |
-| City Kit (Industrial) | `Kenney/3d/city-industrial/` | 26 GLB factories/warehouses/chimneys + `Textures/` | VICE MINE 7 & The Black Market districts |
-| City Kit (Roads) | `Kenney/3d/city-roads/` | 78 GLB roads, intersections, construction props + `Textures/` | Anika Speedway Ext. causeway |
-| Car Kit | `Kenney/3d/car/` | 46 GLB vehicles (sedan, sports, taxi, police, ambulance, race, tractors) + `Textures/` | Supercar rut replacement / traffic |
-| Nature Kit | `Kenney/3d/nature/` | ~330 GLB trees, rocks, cliffs, bushes, crops, paths, bridges, statues + `Textures/` | THE GOLDEN PLAINS streaming chunks |
-| UI Pack | `Kenney/ui/UI Pack/` | Classic Kenney UI sprites (PNG) | HUD panels, buttons, dialogs |
+| City Kit (Commercial) | `Kenney/3d/city-commercial/` | 41 | THE VICE DIMENSION & downtown |
+| City Kit (Industrial) | `Kenney/3d/city-industrial/` | 26 | VICE MINE 7 / Black Market |
+| City Kit (Roads) | `Kenney/3d/city-roads/` | 78 | Anika Speedway Ext. causeway, road grid |
+| Car Kit | `Kenney/3d/car/` | 48 vehicles | Supercar rut / traffic |
+| Nature Kit | `Kenney/3d/nature/` | ~330 | Golden Plains streaming chunks |
 
-GLB model references to kit-local `Textures/*.png` resolve relatively — **keep each kit folder intact, do not move individual models.**
-
-### Using GLB in SceneKit (integration path — not wired yet, by design)
-
-SceneKit does **not** read glTF/GLB natively. Two routes:
-1. **Apple Reality Converter** (free, Mac): open GLB → **Export USDZ** → drag into Xcode → `SCNScene(named:)` / `SCNReferenceNode`. Recommended; matches iOS 16+ USDZ runtime.
-2. Scripted GLB→DAE conversion (e.g., `pygltflib` + `trimesh`, SceneKit-native Collada) if we ever want CI conversion. Untested here.
-
-Manual step required in code either way: **colliders** (add `SCNPhysicsBody`/trigger volumes per placed model) and **placement** in `CitySceneController`. The GLBs are delivered as raw kits — **they are not yet in the app bundle and not wired into the scene.** App size today is unchanged. Reality Converter runs on the user's Mac; the sandbox cannot reach Kenney/itch.io download portals directly.
-
-## ⏳ Download-on-Mac follow-ups (not vendored — sandbox network is GitHub/pypi/npm only)
-
-| Pack | Where | License | Why |
+### 2D & Icons (PNG)
+| Pack | Path | ~Files | Use |
 |---|---|---|---|
-| Quaternius **Downtown City MegaKit** (~300 modular city pieces) | itch.io (free) / quaternius.com | CC0 or QAL v1.0 — commercial OK, no credit | Dense skyscraper blocks for the city core |
-| Quaternius **Stylized Nature MegaKit** | itch.io (free Standard) / quaternius.com | CC0 or QAL v1.0 | Richer Golden Plains foliage (palms, ferns) |
-| **ambientCG** / **Poly Haven** PBR textures (grass, asphalt, chrome, 2K JPG/diffuse+normal) | ambientcg.com / polyhaven.com | CC0, bundling explicitly OK | Graining the continent slab & chrome materials |
-| **OpenGameArt.org** CC0-filter results | opengameart.org | Per-asset — CC0 only, avoid GPL/SA/ND/BY-SA | One-off props if needed |
+| UI Pack (classic) | `Kenney/ui/UI Pack/` | ~1,000 | HUD panels, dialogs, buttons |
+| Explosion Pack | `Kenney/2d/Explosion Pack/` | 62 | Muzzle flashes / impacts / jackpot sting |
+| Fish Pack | `Kenney/2d/Fish Pack/` | 252 | GONE FISHING district dressing, consumable icons |
+| Foliage Sprites | `Kenney/2d/Foliage Sprites/` | 100 | Ground-detail sprites for the plains |
+| Emote Pack | `Kenney/2d/Emote Pack/` | 240 | NPC emotes / crowd chatter |
+| Generic Items | `Kenney/2d/Generic Items/` | 326 | Inventory/loot icons |
+| Game Icons (+ Expansion, Fighter) | `Kenney/icons/` | 932 | Weapon/HUD icons |
+| Board Game Icons | `Kenney/icons/Board Game Icons/` | 510 | Casino (Dice/cards) dressing |
+
+## ✅ Vendored — Quaternius (quaternius.com)
+
+Source: `trebeljahr/quaternius-showcase` GitHub mirror, `public/glb/<pack>/` (codeload, `main`, SHA-less pin). **Every pack verified CC0-1.0** — see `Quaternius/LICENSES.md` (pack-by-pack upstream audit, 2026-10-10). ~602 GLBs, 39 MB. Details: `Quaternius/README.md`.
+
+Highlights: `cyberpunk_pack` (Neon-noir Vice Dimension), `buildings_pack_2` (Textured mid-rise), `nature_pack` (Plains palms/broadleaf), `street_pack` (Streetlights, modular streets), `survival_pack` (Crates, flare guns, campfires — PUBG loot), `ships_pack` (Pirate's Cove), `rpg_items_pack` (Loot icons as meshes), `modular_sci_fi(_guns)_pack` (Portal tech & weapon meshes).
+
+## ⏳ Still download-on-Mac (not vendored — hosts unreachable from sandbox)
+
+| Asset | Where | License | Why |
+|---|---|---|---|
+| ambientCG PBR textures (grass/asphalt/chrome, 1K–2K JPG) | ambientcg.com | CC0 | Grain the continent slab & chrome mats |
+| Poly Haven HDRIs (e.g. Potsdamer Platz 1K) | polyhaven.com | CC0 | Sky/IBL if we ever want photoreal lighting |
+| OpenGameArt.org CC0-filter finds | opengameart.org | per-asset CC0 only | One-offs; avoid GPL/SA/ND/BY-SA |
 
 ## ❌ Deliberately excluded
 
-- **KayKit** (City Builder Bits, Forest/Dungeon/Adventure) — medieval-leaning; redundant with Kenney + Quaternius for a City-of-Gold/PUBG world.
-- Kenney themed **UI Pack variants** (Adventure/Pixel/Sci-fi) — off palette; classic pack only.
-- Kenney **2D/icon sprite packs** — nothing in the HUD uses sprites yet; add when HUD redesign lands.
-- Kenney **FBX-only skinned character kits** — GLB tree ships static models only.
-- **Roblox/Minecraft/Mojang/PUBG trademarked assets** — never, under any license.
+- KayKit kits (medieval-leaning, redundant), Quaternius characters/animals/dinosaurs/fish/dungeon/medieval/platformer/space/RTS packs (off-theme) — **code stays clean; these are simply not in the repo.**
+- `buildings_pack_3` — no upstream license entry in the mirror's LICENSES.md; excluded until verified.
+- Roblox/Minecraft/Mojang/PUBG trademarked assets — never, under any license.
 
-## Credits (for App Store “Acknowledgements”)
+## Using the models (integration path — still not wired, by design)
 
-> Art assets: Kenney (www.kenney.nl) — City Kit (Commercial/Industrial/Roads), Car Kit, Nature Kit, UI Pack. Creative Commons Zero (CC0). No rights reserved.
+SceneKit does **not** read GLB natively. Options, in order of preference:
+1. **Apple Reality Converter** (free, Mac): GLB → **USDZ** → Xcode → `SCNScene(named:)`. Recommended.
+2. Scripted GLB→DAE (`pygltflib` + `trimesh`) → Collada is SceneKit-native — viable for CI but untested here.
+3. Scripted GLB→OBJ (`trimesh`) → load via `MDLAsset` + `SCNNode(mdlObject:)` — most portable, loses some PBR fidelity.
+
+Either way, colliders & placement are added in `CitySceneController` code. **None of the vendored art is in the app bundle yet; the shipping scene is unchanged.**
+
+## Credits (App Store “Acknowledgements”)
+
+> Art assets: Kenney (www.kenney.nl) and Quaternius (quaternius.com), both under Creative Commons Zero (CC0). No rights reserved.

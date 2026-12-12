@@ -67,9 +67,10 @@ Located in **`ios/BattleToweriOS/`** — a 100% native iOS 16+ Swift codebase wi
   - **Live Auto-FPS Dynamic Resolution Scaler** + **⚡ 60 FPS Turbo** preset in Graphics Studio (`[G]`).
   - Existing saves with slow defaults are automatically tuned once on first load.
 
-## 🎨 Open-Source Art Assets (CC0)
+## 🎨 Open-Source Art Assets (CC0) — vendored
 
-`ios/BattleToweriOS/Assets/OpenSource/` now ships **Kenney CC0** kits (City Commercial/Industrial/Roads, Car, Nature + UI Pack) — see `Assets/OpenSource/README.md`. Not wired into the app bundle yet; next step is Reality Converter → USDZ → `SCNScene` in the districts. Quaternius Downtown City MegaKit is the recommended Mac-download add-on (itch.io, CC0/QAL).
+`ios/BattleToweriOS/Assets/OpenSource/` now holds **Kenney CC0** (City/Nature/Car/Roads GLBs + UI/2D/Icon packs) **and Quaternius CC0** (Cyberpunk, Buildings, Streets, Survival, Ships, Sci-Fi weaponry — license-audited in `Quaternius/LICENSES.md`). Not wired into the app bundle yet; next step is Reality Converter → USDZ → `SCNScene` in the districts.
+
 
 ## 💸 v6.2 — The Dollar Is Dead (iOS)
 

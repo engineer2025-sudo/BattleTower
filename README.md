@@ -119,9 +119,12 @@ See **`unreal/BattleTowerUE5/README_UE5.md`** for step-by-step setup in Unreal E
 ## Note on Scope ("1/5 of GTA 6")
 For transparency: a AAA open-world release like GTA 6 spans millions of lines of proprietary engine/gameplay code, thousands of person-years, and hundreds of gigabytes of photogrammetry, mocap, and licensed audio. Rather than generating fake or bloated filler files, this project focuses on **clean, working, hand-architected code** delivering every requested feature in an immediately playable 3D WebGL RPG — plus a modular UE5.4+ C++ & DataTable foundation ready to scale with Fab/Quixel Megascans and high-poly assets on a workstation GPU.
 
-## 🎨 Open-Source Art Assets (CC0)
+## 🎨 Open-Source Art Assets (CC0) — now vendored in-repo
 
-The iOS app now vendors **Kenney’s CC0 kits** in `ios/BattleToweriOS/Assets/OpenSource/`: City Kit Commercial/Industrial/Roads + Car Kit + Nature Kit (3D, glTF-binary) and the classic UI Pack (2D) — ~520 models + ~880 sprites, **20 MB**, one licence (CC0 1.0, no credit required, we credit anyway). GLBs are staged for the next build (Reality Converter → USDZ → `SCNScene`); they are **not yet in the app bundle**. Quaternius MegaKits / ambientCG / Poly Haven are documented as download-on-Mac follow-ups (CC0/QAL, same rules). See `Assets/OpenSource/README.md` for provenance, licences, kit tables and integration path.
+**Kenney (www.kenney.nl):** City Kit Commercial/Industrial/Roads + Car Kit + Nature Kit (3D GLBs), UI Pack + Explosion/Fish/Foliage/Emote/Generic-Items packs + Game Icons & Board Game Icons (2D PNGs) — ~550 models, ~3,300 sprites/icons, CC0, see `ios/BattleToweriOS/Assets/OpenSource/README.md`.
+**Quaternius (quaternius.com):** Cyberpunk Game Kit, Ultimate Buildings, Ultimate Nature, Modular Streets, Survival Pack, Ships, RPG Items, Modular Sci-Fi + Sci-Fi Guns — **602 GLBs, every pack license-verified CC0-1.0** (`Quaternius/LICENSES.md`), vendored 2026-12-12.
+Neither set is in the app bundle yet — Reality Converter → USDZ → `SCNScene` wiring is the next build. KayKit and unlicensed mirror folders deliberately excluded.
+
 
 ## 💸 v6.2 — The Dollar Is Dead (iOS only)
 
