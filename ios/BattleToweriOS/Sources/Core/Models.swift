@@ -306,7 +306,6 @@ public struct WeaponDef: Codable, Sendable, Identifiable {
     public let spdBonus: Int
     public let critBonus: Double
     public let pricePoke: Int
-    public let usdPrice: Int?
     public let isAncientSeries: Bool
     public let isOriginal17: Bool
     public let priceNote: String?

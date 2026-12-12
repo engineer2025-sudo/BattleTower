@@ -7,7 +7,7 @@ private let legalTermsDocument: [String] = [
     "§2 MANDATORY REGISTRY. Registration is a condition of play. No username, no city. No legal name, no legend. No signature, no mercy.",
     "§3 ELIGIBILITY. You affirm you are a real person with a real legal name, capable of being chased by Anika without legal aid, and that you accept the full floors of consequence that may result.",
     "§4 TRUTHFUL IDENTITY. Your Legal Name must be in fact your legal name. A false legal name voids this registration, your ₽ balance, and the respect of Gentleman Fabian.",
-    "§5 WEAK POKÉDOLLAR. ₽10,000.00 equals $1.00 USD. Pokédollars are not legal tender, not redeemable, not insurable, and not recognized by any central bank, including the fountain's.",
+    "§5 WEAK POKÉDOLLAR. They are not backed by gold, RAM, or optimism. Pokédollars are not legal tender, not redeemable, not insurable, and not recognized by any central bank, including the fountain's.",
     "§6 CANON RULES ARE LAW. Three (3) canonical lives. Level 0 triggers an immediate ban. ACE LOCK-IN stacks to 2.25× STAB. The 18×18 type chart is settled science within this game. If you disagree, appeal to Senior.",
     "§7 ANIKA VIRUS. Anika may yell AKSHAJ toward your person. Such yelling never deducts the 3 canonical lives. You waive any claim for dignity, shoes, or emotional damages resulting from the chase.",
     "§8 EL DORADO CASINO. All slots, blackjack hands and roulette spins are fictional simulations with virtual chips. No payout, jackpot or streak constitutes a real-money wager, and no winnings are payable in any currency, ever.",
@@ -101,7 +101,7 @@ public struct GoldEmberField: View {
 public struct GoldLiveWireTicker: View {
     public init() {}
 
-    private let unit = "✦ 23 REAL-TIME FAKÉMON  ✦ CAR'S 12-CHECKPOINT STREET CIRCUIT  ✦ EL DORADO GRAND CASINO  ✦ LA BOUTIQUE COUTURE  ✦ THE ANIKA SERIES · 6 EPISODES  ✦ ANCIENT SWORD = 1 TB RAM  ✦ ₽10,000 = $1  ✦ 10-FLOOR BATTLE TOWER  ✦ 3 LIVES · LEVEL 0 = BAN  "
+    private let unit = "✦ 23 REAL-TIME FAKÉMON  ✦ CAR'S 12-CHECKPOINT STREET CIRCUIT  ✦ EL DORADO GRAND CASINO  ✦ LA BOUTIQUE COUTURE  ✦ THE ANIKA SERIES · 6 EPISODES  ✦ ANCIENT SWORD = 1 TB RAM  ✦ NOT LEGAL TENDER ✦ 10-FLOOR BATTLE TOWER  ✦ 3 LIVES · LEVEL 0 = BAN  "
     @State private var unitWidth: CGFloat = 0
 
     public var body: some View {
@@ -702,7 +702,7 @@ public struct TitleScreenView: View {
                 VStack(spacing: 0) {
                     GoldLiveWireTicker()
                     HStack {
-                        Text("v6.1 · BUILD 61")
+                        Text("v6.2 · BUILD 62")
                             .font(.system(size: 7, weight: .bold, design: .monospaced))
                             .foregroundColor(.white.opacity(0.4))
                         Spacer()
@@ -902,7 +902,7 @@ public struct SetupWizardView: View {
             Text("BATTLE TOWER REGISTRY")
                 .font(.system(size: 24, weight: .black, design: .serif))
                 .foregroundColor(.white)
-            Text("Mandatory before your first roll — 3 lives & ₽250,000 ($25.00) await signatories only.")
+            Text("Mandatory before your first roll — 3 lives & ₽250,000 await signatories only.")
                 .font(.caption)
                 .foregroundColor(.white.opacity(0.65))
                 .multilineTextAlignment(.center)
@@ -1191,7 +1191,7 @@ public struct SetupWizardView: View {
                         Text("HP \(st.maxHP) · ATK \(st.atk) · DEF \(st.def) · SPD \(st.spd)")
                             .font(.system(size: 11, design: .monospaced))
                             .foregroundColor(.towerGold)
-                        Text("Wallet: ₽250,000 ($25.00 USD) · 3 Lives · Single Ace LOCKED-IN")
+                        Text("Wallet: ₽250,000 · 3 Lives · Single Ace LOCKED-IN")
                             .font(.system(size: 10))
                             .foregroundColor(.white.opacity(0.65))
                     }

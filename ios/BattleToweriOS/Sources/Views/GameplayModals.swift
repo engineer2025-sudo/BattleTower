@@ -61,10 +61,10 @@ private struct PhoneMenuView: View {
                                 Text("AURUM OS · \(s.username.uppercased())")
                                     .font(.system(size: 11, weight: .black, design: .monospaced))
                                     .foregroundColor(.towerGold)
-                                Text("\(PokeCurrency.format(s.pokedollars))  (\(PokeCurrency.formatUSD(s.pokedollars)))")
+                                Text(PokeCurrency.format(s.pokedollars))
                                     .font(.system(size: 14, weight: .black, design: .monospaced))
                                     .foregroundColor(.white)
-                                Text("FX: $1 USD = ₽10,000 Pokédollars · Dex \(s.dexCaught.count)/23")
+                                Text("Dex \(s.dexCaught.count)/23 · Pokédollars only")
                                     .font(.system(size: 10))
                                     .foregroundColor(.white.opacity(0.6))
                             }
@@ -168,7 +168,7 @@ private struct DialogueSheetView: View {
             if let q = quipIndex, npc.funnyQuips.indices.contains(q) { return npc.funnyQuips[q] }
             if let t = tipIndex, npc.tips.indices.contains(t) { return npc.tips[t] }
             if canClaimFabian {
-                return "By Jove! An Elegance Score of \(elegance)%! Radiance truly outdid herself. Accept this absurd duffel bag of ₽3,500,000 Pokédollars ($350 USD)!"
+                return "By Jove! An Elegance Score of \(elegance)%! Radiance truly outdid herself. Accept this absurd duffel bag of ₽3,500,000 Pokédollars!"
             }
             return npc.greeting
         }()
@@ -327,11 +327,11 @@ private struct MartSheetView: View {
 
         return AnyView(
             VStack(spacing: 8) {
-                // Weak Pokédollar FX Ticker
+                // Weak Pokédollar Ticker
                 HStack {
-                    Text("FX: $1 USD = ₽10,000")
+                    Text("₽ INFLATES FOREVER")
                     Spacer()
-                    Text("Ancient Sword = 1 TB RAM ($8,500 = ₽85M)")
+                    Text("Ancient Sword = 1 TB RAM (₽85M)")
                 }
                 .font(.system(size: 9, weight: .bold, design: .monospaced))
                 .foregroundColor(.towerGold)
@@ -340,7 +340,7 @@ private struct MartSheetView: View {
                 .background(Color.towerGold.opacity(0.12))
 
                 HStack {
-                    Text("Wallet: \(PokeCurrency.format(s.pokedollars)) (\(PokeCurrency.formatUSD(s.pokedollars)))")
+                    Text("Wallet: \(PokeCurrency.format(s.pokedollars))")
                         .font(.system(size: 11, weight: .black, design: .monospaced))
                         .foregroundColor(.white)
                     Spacer()
@@ -394,7 +394,7 @@ private struct MartSheetView: View {
                                             Text(w.description)
                                                 .font(.system(size: 11))
                                                 .foregroundColor(.white.opacity(0.7))
-                                            Text("\(PokeCurrency.format(w.pricePoke))  (\(w.priceNote ?? PokeCurrency.formatUSD(w.pricePoke)))")
+                                            Text(w.priceNote.map { "\(PokeCurrency.format(w.pricePoke))  \($0)" } ?? PokeCurrency.format(w.pricePoke))
                                                 .font(.system(size: 10, weight: .bold, design: .monospaced))
                                                 .foregroundColor(.towerEmerald)
                                         }
@@ -432,7 +432,7 @@ private struct MartSheetView: View {
                                             Text(item.description)
                                                 .font(.system(size: 11))
                                                 .foregroundColor(.white.opacity(0.68))
-                                            Text("\(PokeCurrency.format(item.pricePoke)) · \(PokeCurrency.formatUSD(item.pricePoke))")
+                                            Text(PokeCurrency.format(item.pricePoke))
                                                 .font(.system(size: 10, weight: .bold, design: .monospaced))
                                                 .foregroundColor(.towerGold)
                                         }
@@ -453,7 +453,7 @@ private struct MartSheetView: View {
                                         VStack(alignment: .leading, spacing: 3) {
                                             Text(sp.name).font(.system(size: 13, weight: .black)).foregroundColor(.white)
                                             HStack(spacing: 4) { ForEach(sp.types) { t in TypePill(type: t) } }
-                                            Text("\(PokeCurrency.format(sp.adoptPoke)) · \(PokeCurrency.formatUSD(sp.adoptPoke))")
+                                            Text(PokeCurrency.format(sp.adoptPoke))
                                                 .font(.system(size: 10, design: .monospaced))
                                                 .foregroundColor(.towerGold)
                                         }
@@ -545,7 +545,7 @@ private struct BoutiqueSheetView: View {
                                             .font(.system(size: 10))
                                             .foregroundColor(.white.opacity(0.68))
                                         if !owned {
-                                            Text("\(PokeCurrency.format(item.pricePoke)) (\(PokeCurrency.formatUSD(item.pricePoke)))")
+                                            Text(PokeCurrency.format(item.pricePoke))
                                                 .font(.system(size: 10, design: .monospaced))
                                                 .foregroundColor(.towerGold)
                                         }
@@ -603,7 +603,7 @@ private struct CasinoSheetView: View {
                         BundledPortrait(filename: "portrait-fabian.jpg", size: 46, borderColor: .red)
                         VStack(alignment: .leading) {
                             Text("Hosted by Gentleman Fabian").font(.system(size: 11, weight: .bold)).foregroundColor(.pink)
-                            Text("\(PokeCurrency.format(s.pokedollars)) (\(PokeCurrency.formatUSD(s.pokedollars)))")
+                            Text(PokeCurrency.format(s.pokedollars))
                                 .font(.system(size: 14, weight: .black, design: .monospaced))
                                 .foregroundColor(.towerGold)
                         }
@@ -612,7 +612,7 @@ private struct CasinoSheetView: View {
                             Button("+₽500K VIP") {
                                 store.adjustPokedollars(500_000)
                                 SoundManager.shared.playCash()
-                                statusText = "Fabian slid you ₽500,000 ($50 USD) on the house!"
+                                statusText = "Fabian slid you ₽500,000 on the house!"
                             }
                             .buttonStyle(GoldGradientButtonStyle())
                         }
@@ -826,7 +826,7 @@ private struct TowerSheetView: View {
                                 Text(floor.title).font(.system(size: 13, weight: .black)).foregroundColor(.white)
                                 Text("\(floor.bossDisplayName) · Lv.\(floor.level) (\(floor.team.count) Fakémon)")
                                     .font(.system(size: 11)).foregroundColor(.white.opacity(0.72))
-                                Text("Reward: \(PokeCurrency.format(floor.rewardPoke)) (\(PokeCurrency.formatUSD(floor.rewardPoke)))")
+                                Text("Reward: \(PokeCurrency.format(floor.rewardPoke))")
                                     .font(.system(size: 10, weight: .bold, design: .monospaced))
                                     .foregroundColor(.towerGold)
                             }
@@ -949,7 +949,7 @@ private struct AnikaSeriesSheetView: View {
                                 Text("THE ANIKA SERIES · SEASON 1")
                                     .font(.system(size: 14, weight: .black, design: .serif))
                                     .foregroundColor(.towerPink)
-                                Text("6 Playable Comedy Episodes · Total \(PokeCurrency.format(CanonicalData.anikaSeriesTotalPayout)) ($5,400 USD)")
+                                Text("6 Playable Comedy Episodes · Total \(PokeCurrency.format(CanonicalData.anikaSeriesTotalPayout))")
                                     .font(.system(size: 10, design: .monospaced))
                                     .foregroundColor(.towerGold)
                                 Text("Chases: \(s.anikaChasesTriggered) · Escapes: \(s.anikaChasesEscaped) · Flops: \(s.anikaVirusDeaths) (Lives untouched!)")
@@ -1118,8 +1118,7 @@ private struct CodexSheetView: View {
                                     Text("• Canonical Characters: 7 (Car, Gentleman Fabian, Radiance, Lord Context (L), Senior (L), Anika, THE OWNER).")
                                     Text("• 3-Lives & Lv. 0 Ban Rule (Anika Virus fake-deaths NEVER deduct real lives!).")
                                     Text("• Single Ace per squad: LOCKED-IN = 2.25× stacked S.T.A.B. (1.5× × 1.5×).")
-                                    Text("• Pokédollar FX: $1.00 USD = ₽10,000 Pokédollars.")
-                                    Text("• Ancient Sword = 1 TB DDR5 ECC RAM ($8,500 USD = ₽85,000,000).")
+                                    Text("• Ancient Sword = 1 TB DDR5 ECC RAM (₽85,000,000).")
                                 }
                                 .font(.system(size: 12))
                                 .foregroundColor(.white.opacity(0.88))

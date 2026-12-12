@@ -32,13 +32,10 @@ final class BattleTowerCoreTests: XCTestCase {
 
     func testWeakPokedollarEconomyAnd1TBRamAncientSword() {
         XCTAssertEqual(PokeCurrency.symbol, "₽")
-        XCTAssertEqual(PokeCurrency.pokedollarsPerUSD, 10_000)
-        XCTAssertEqual(PokeCurrency.oneTbRamUSD, 8_500)
         XCTAssertEqual(PokeCurrency.ancientSwordPokedollars, 85_000_000)
         XCTAssertEqual(CanonicalData.weapons.count, 20)
         XCTAssertEqual(CanonicalData.weapons.filter(\.isOriginal17).count, 17)
         let sword = CanonicalData.weapon(.ancientSword)
-        XCTAssertEqual(sword?.usdPrice, 8_500)
         XCTAssertEqual(sword?.pricePoke, 85_000_000)
         XCTAssertNotNil(CanonicalData.weapon(.ancientShards))
         XCTAssertNotNil(CanonicalData.weapon(.ancientSwitchblade))

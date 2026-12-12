@@ -41,7 +41,7 @@ Located in **`ios/BattleToweriOS/`** — a 100% native iOS 16+ Swift codebase wi
 - **All 23 Canonical Real-Time Fakémon** verbatim (zero invented names), 3-stage evolutions, custom procedural avatars, & 3D companion follower.
 - **All 7 User-Given Characters**: `Car`, `Gentleman Fabian`, `Radiance`, `Lord Context (L)`, `Senior (L)`, `Anika`, and **`THE OWNER`** (complete with his **real 6.42s `owner-recording.wav` voice playback** via `AVAudioPlayer`, live animated audio waveform meter, and 24K golden-spark vanish!).
 - **Anika Live Chase & Anika Virus**: Yells `"AKSHAJ!!"`, chases you through the 3D city, and on touch triggers the hilarious **6-cycle fake death / revive comedy loop** (`3 canonical lives NEVER deducted!`) + **The Anika Series** (6 playable episodes, **`₽54,000,000`** total).
-- **Weak Pokédollar (`₽`) Economy**: `$1.00 USD = ₽10,000`, live USD conversion, **20 weapons** including `Ancient Shards`, `Ancient-Switchblade`, `Ancient Greatsword`, and **`Ancient Sword` = 1 TB DDR5 ECC RAM (`$8,500 USD` / `₽85,000,000`)**.
+- **Weak Pokédollar (`₽`) Economy**: hyperinflated fun-money, zero real-world denominations anywhere, **20 weapons** including `Ancient Shards`, `Ancient-Switchblade`, `Ancient Greatsword`, and **`Ancient Sword` = 1 TB DDR5 ECC RAM (`₽85,000,000`)**.
 - **Complete Battle T.O.W.E.R. Canon**: Full 18×18 type chart, 6 classes & exact switch items, single-Ace `LOCKED-IN` (`2.25×` stacked S.T.A.B.), 3-Lives & Lv. 0 ban, 5 wearable T-shirts + Fabian's Elegance gift, El Dorado Casino (Slots, Blackjack, Roulette), 10-Floor Battle Tower, and 12-question Study Guide Exam (`1,025 / 94 / 23`).
 - **Native Audio & Haptics** (`SoundManager.swift`): `AVAudioPlayer` + procedural `AVAudioEngine` synth + `UIImpactFeedbackGenerator` / `UINotificationFeedbackGenerator`.
 
@@ -67,9 +67,13 @@ Located in **`ios/BattleToweriOS/`** — a 100% native iOS 16+ Swift codebase wi
   - **Live Auto-FPS Dynamic Resolution Scaler** + **⚡ 60 FPS Turbo** preset in Graphics Studio (`[G]`).
   - Existing saves with slow defaults are automatically tuned once on first load.
 
+## 💸 v6.2 — The Dollar Is Dead (iOS)
+
+All USD/≈$ references removed iOS-wide (title/terms, contract §3.2, trackers, wallet badges, shops, toasts, weapon notes). Ancient Sword = **₽85,000,000**, full stop. Wallet HUD says **NOT LEGAL TENDER**. Web build unchanged (v5.8). Expect **v6.2 · BUILD 62** on the title screen.
+
 ## 🛩️ v6.1 — The PUBG Pass (iOS)
 
-Bounds now **±448 in every direction**. New: **eight named loot districts** (PIRATE'S COVE, SENIOR'S VILLA, ANIKA SPEEDWAY EXT., GONE FISHING, THE BLACK MARKET, VICE MINE 7, POPPY FIELDS, CITY OF GOLD OUTSKIRTS — buildings, signs, amber crates, colliders), a **supply plane** crossing every 70–110 s that drops a **parachuted, beam-lit crate worth +₽50,000**, plus **10 wilderness strollers** and **2 guard pairs** (unnamed). Plane only flies during actual gameplay. Expect **v6.1 · BUILD 61** on the title screen.
+Bounds now **±448 in every direction**. New: **eight named loot districts** (PIRATE'S COVE, SENIOR'S VILLA, ANIKA SPEEDWAY EXT., GONE FISHING, THE BLACK MARKET, VICE MINE 7, POPPY FIELDS, CITY OF GOLD OUTSKIRTS — buildings, signs, amber crates, colliders), a **supply plane** crossing every 70–110 s that drops a **parachuted, beam-lit crate worth +₽50,000**, plus **10 wilderness strollers** and **2 guard pairs** (unnamed). Plane only flies during actual gameplay. Shipped as v6.1 · BUILD 61 (superseded by v6.2 · BUILD 62).
 
 ## 🟩 v6.0 — The Golden Plains (iOS)
 

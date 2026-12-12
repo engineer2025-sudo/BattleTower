@@ -199,10 +199,15 @@ const matrixRows = [...typeSrc.matchAll(/^\s*\[([0-9.,\s]+)\],?\s*(?:\/\/.*)?$/g
 const validRows = matrixRows.filter(m => m[1].split(',').map(s => s.trim()).filter(Boolean).length === 18);
 check('18×18 Pokémon Type Chart matrix complete', validRows.length === 18, `found ${validRows.length}/18 valid rows`);
 
-// Check currency & 1 TB RAM Ancient Sword
+// Check currency & 1 TB RAM Ancient Sword — iOS carries ZERO USD/FX references
 const currSrc = fs.readFileSync(path.join(iosDir, 'Sources/Core/Currency.swift'), 'utf8');
-check('Weak Pokédollar FX ($1 = ₽10,000) & 1 TB RAM ($8,500 = ₽85,000,000)',
-  currSrc.includes('10_000') && currSrc.includes('8_500') && currSrc.includes('₽') && canonSrc.includes('Ancient Sword') && canonSrc.includes('Ancient-Switchblade') && canonSrc.includes('Ancient Greatsword') && canonSrc.includes('Ancient Shards'));
+const fxLeaks = [...sourceFiles, ...testFiles].filter(f => {
+  const t = fs.readFileSync(f, 'utf8');
+  return /USD|FX[ -]rate|\\$[0-9]/.test(t);
+});
+check('1 TB RAM Ancient Sword (₽85,000,000) & zero USD/FX references anywhere in iOS Swift',
+  currSrc.includes('85_000_000') && currSrc.includes('₽') && canonSrc.includes('Ancient Sword') && canonSrc.includes('Ancient-Switchblade') && canonSrc.includes('Ancient Greatsword') && canonSrc.includes('Ancient Shards') && fxLeaks.length === 0,
+  fxLeaks.length ? `USD/FX leaks: ${fxLeaks.map(f => path.relative(iosDir, f)).join(', ')}` : '');
 
 // Check Anika Series total & Owner voice recording filename
 check('Anika Series 6 episodes + THE OWNER owner-recording.wav wired',

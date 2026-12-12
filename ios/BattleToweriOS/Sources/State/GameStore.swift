@@ -378,7 +378,7 @@ public final class GameStore: ObservableObject {
             save = s
             persistSave()
             if first {
-                showToast("👑 THE OWNER gifted +\(PokeCurrency.format(TowerCanonRules.ownerFirstGreetGiftPoke)) ($100 USD) and vanished!")
+                showToast("👑 THE OWNER gifted +\(PokeCurrency.format(TowerCanonRules.ownerFirstGreetGiftPoke)) and vanished!")
             } else {
                 showToast("✨ THE OWNER dissolved into 24K golden stardust!")
             }
@@ -404,7 +404,7 @@ public final class GameStore: ObservableObject {
         save = s
         persistSave()
         SoundManager.shared.playCash()
-        showToast("🏁 ESCAPED ANIKA! +\(PokeCurrency.format(TowerCanonRules.anikaEscapeBonusPoke)) ($75 USD) cardio bonus!")
+        showToast("🏁 ESCAPED ANIKA! +\(PokeCurrency.format(TowerCanonRules.anikaEscapeBonusPoke)) cardio bonus!")
     }
 
     public func handleAnikaTagged() {
@@ -582,7 +582,7 @@ public final class GameStore: ObservableObject {
         save = s
         persistSave()
         SoundManager.shared.playJackpot()
-        showToast("🎩 Fabian gifted +\(PokeCurrency.format(TowerCanonRules.fabianEleganceGiftPoke)) ($350 USD) for your style!")
+        showToast("🎩 Fabian gifted +\(PokeCurrency.format(TowerCanonRules.fabianEleganceGiftPoke)) for your style!")
     }
 
     public func switchOrUnlockClass(_ cls: TowerClassDef) {
@@ -699,7 +699,7 @@ public final class GameStore: ObservableObject {
         if !s.passedExam {
             s.passedExam = true
             s.pokedollars += 5_000_000
-            showToast("🎓 Exam Passed! +\(PokeCurrency.format(5_000_000)) ($500 USD) Honor Grant!")
+            showToast("🎓 Exam Passed! +\(PokeCurrency.format(5_000_000)) Honor Grant!")
         } else {
             showToast("🎓 Perfect review! Still certified!")
         }

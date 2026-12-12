@@ -116,7 +116,7 @@ public struct GameHUDView: View {
                         }
                         Spacer(minLength: 4)
 
-                        // Weak Pokédollar Wallet (₽ + live USD equiv!)
+                        // Weak Pokédollar Wallet (₽ only!)
                         HStack(spacing: 6) {
                             Text("₽")
                                 .font(.system(size: 11, weight: .black))
@@ -128,7 +128,7 @@ public struct GameHUDView: View {
                                 Text(PokeCurrency.formatCompact(save.pokedollars))
                                     .font(.system(size: 11, weight: .black, design: .monospaced))
                                     .foregroundColor(.towerGold)
-                                Text("≈ \(PokeCurrency.formatUSD(save.pokedollars))")
+                                Text("NOT LEGAL TENDER")
                                     .font(.system(size: 8, design: .monospaced))
                                     .foregroundColor(.white.opacity(0.68))
                             }

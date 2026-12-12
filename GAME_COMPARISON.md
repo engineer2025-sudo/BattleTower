@@ -1,6 +1,6 @@
 # GAME_COMPARISON.md — Battle Tower: City of Gold vs. Other Game Types
 
-An honest, grounded comparison: what Battle Tower is, what it shares with bigger games, where it legitimately competes, and where it can't (yet). Comparison basis: shipped v6.1 build (web/macOS + native iOS).
+An honest, grounded comparison: what Battle Tower is, what it shares with bigger games, where it legitimately competes, and where it can't (yet). Comparison basis: shipped v6.2 build (web/macOS + native iOS).
 
 ## 1 · What Battle Tower actually is
 
@@ -55,8 +55,8 @@ A **single-player, single-codebase hybrid** of five genres:
 ## 5 · Where Battle Tower legitimately competes
 
 1. **Free, instant access** — runs in a browser, installs as PWA, or native iPhone; zero account, zero server, zero paywall.
-2. **No predatory monetization** — Pokédollars are weak on purpose ($1 = ₽10,000) as satire; the game never asks for money.
-3. **Tone** — not grimdark; it's neon-noir comedy with a heart (THE OWNER, Anika, weak-dollar jokes, 1 TB RAM sword).
+2. **No predatory monetization** — Pokédollars are hyperinflated on purpose as satire; the game never asks for money.
+3. **Tone** — not grimdark; it's neon-noir comedy with a heart (THE OWNER, Anika, hyperinflation jokes, 1 TB RAM sword).
 4. **Tech flexibility** — same canon runs in Three.js (web/Mac), SwiftUI/SceneKit/Metal (iOS), and UE5.4 DataTables — one canon, three engines.
 
 ## 6 · Where other game types win (and what BT can borrow)

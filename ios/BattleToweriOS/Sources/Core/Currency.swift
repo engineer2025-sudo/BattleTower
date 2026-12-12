@@ -1,14 +1,11 @@
 import Foundation
 
-/// Ultra-weak Pokédollar (₽) economy with live USD benchmark comparison.
-///   $1.00 USD == ₽10,000 Pokédollars
-///   Ancient Sword == cost of 1 TB DDR5 ECC server RAM ($8,500 USD == ₽85,000,000 Pokédollars)
+/// Hyperinflated Pokédollar (₽) economy — deliberately worthless by design.
+///   Ancient Sword == 1 TB DDR5 ECC server RAM-tier pricing (₽85,000,000 Pokédollars)
 public enum PokeCurrency {
     public static let symbol: String = "₽"
-    public static let pokedollarsPerUSD: Int = 10_000
-    public static let oneTbRamUSD: Int = 8_500
-    public static let ancientSwordPokedollars: Int = oneTbRamUSD * pokedollarsPerUSD // ₽85,000,000
-    public static let startingPokedollars: Int = 250_000 // ≈ $25.00 USD
+    public static let ancientSwordPokedollars: Int = 85_000_000 // 1 TB DDR5 ECC RAM-tier pricing
+    public static let startingPokedollars: Int = 250_000
 
     private static let intFormatter: NumberFormatter = {
         let f = NumberFormatter()
@@ -33,18 +30,5 @@ public enum PokeCurrency {
             return String(format: "%@%@%.0fK", sign, symbol, absVal / 1_000)
         }
         return format(amount)
-    }
-
-    public static func toUSD(_ amount: Int) -> Double {
-        Double(amount) / Double(pokedollarsPerUSD)
-    }
-
-    public static func formatUSD(_ amount: Int) -> String {
-        let usd = toUSD(amount)
-        if usd >= 1_000 {
-            let str = intFormatter.string(from: NSNumber(value: Int(usd.rounded()))) ?? "\(Int(usd))"
-            return "$\(str) USD"
-        }
-        return String(format: "$%.2f USD", usd)
     }
 }

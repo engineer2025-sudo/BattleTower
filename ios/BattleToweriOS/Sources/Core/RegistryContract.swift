@@ -255,7 +255,7 @@ public enum RegistryContract {
 
             drawFlowing(headerText("ARTICLE III — THE MANDATORY SIX (6) CALENDAR MONTHS"), gap: 4)
             drawFlowing(bodyText("3.1  For a MINIMUM of SIX (6) CALENDAR MONTHS from the date of signature, this transfer shall hold. It may not be cut short — not by either party; not by any Third Party, NPC, Fakémon or boss; not by reload of the save file; not by deletion of this document; not by nitro, refund, appeal, poetry, or possession of the Ancient Sword; and not by the Outgoing Administrator simply being “very sorry about everything” in person."), gap: 4)
-            drawFlowing(bodyText("3.2  During the Term, the Incoming Administrator shall exercise his authority graciously, remembering the FX rate (₽10,000 = $1.00) and that the Outgoing is, after all, his brother-in-covenant."), gap: 10)
+            drawFlowing(bodyText("3.2  During the Term, the Incoming Administrator shall exercise his authority graciously, remembering that Pokédollars are comedic scrip and that the Outgoing is, after all, his brother-in-covenant."), gap: 10)
 
             drawFlowing(headerText("ARTICLE IV — RETURN OF CONTROL"), gap: 4)
             drawFlowing(bodyText("4.1  The transfer may be reversed ONLY IF ALL of the following occur, IN THIS ORDER: (i) the six (6) calendar months have FULLY ELAPSED; (ii) the Incoming Administrator personally authorizes the return by typing HIS OWN LEGAL NAME (“Arnav Kochar”) into the Registry’s Senior Authorization field; and (iii) thereafter — and not one moment before — the Outgoing Administrator types HIS OWN LEGAL NAME (“Akshaj Iyengar”) into the Registry’s reclaim field."), gap: 4)

@@ -392,7 +392,7 @@ public enum CanonicalData {
             loseQuote: "Check the rearview mirror next time — Car stays undefeated on asphalt!",
             funnyQuips: [
               "My last name is also Car. My mom really committed to the bit.",
-              "A latte here costs ₽60,000 Pokédollars. That's literally six bucks.",
+              "A latte here costs ₽60,000 Pokédollars. That's literally nothing.",
               "If Anika yells AKSHAJ, press Nitro immediately. Even a V12 barely pulls away."
             ],
             tips: [
@@ -423,7 +423,7 @@ public enum CanonicalData {
               "Slots, Blackjack, and Roulette are all calibrated with proper etiquette!"
             ],
             tips: [
-              "Reach 55% Elegance at Radiance's La Boutique and speak with me for a ₽3,500,000 ($350 USD) gift!",
+              "Reach 55% Elegance at Radiance's La Boutique and speak with me for a ₽3,500,000 gift!",
               "Running low on chips? I slide VIP guests a complimentary ₽500,000 chip bailout inside the casino."
             ]
         ),
@@ -468,12 +468,12 @@ public enum CanonicalData {
             canBattle: true,
             team: [.seddot, .magistreel, .jpsymbol],
             shortcut: .mart,
-            greeting: "Hold on — before you buy anything, let me provide 14 footnotes of crucial economic context! $1 USD = ₽10,000 Pokédollars.",
+            greeting: "Hold on — before you buy anything, let me provide 14 footnotes of crucial economic context! Pokédollars are not legal tender, and frankly never were.",
             winQuote: "According to Appendix C, subsection 4... I just got thoroughly outplayed.",
             loseQuote: "Context matters! Especially the 18×18 type chart and weapon distance multipliers.",
             funnyQuips: [
               "The (L) stands for Legendary... definitely not for taking Ls in Uno.",
-              "Yes, the Ancient Sword literally costs $8,500 USD — the real price of 1 TB of DDR5 server RAM (₽85,000,000)!",
+              "Yes, the Ancient Sword is priced to exactly 1 TB of DDR5 server RAM — ₽85,000,000, pure and simple!",
               "Please stop confusing Legendary (94) and Mythical (23) Pokédex totals. They are NOT all Mythicals!"
             ],
             tips: [
@@ -505,7 +505,7 @@ public enum CanonicalData {
             ],
             tips: [
               "You can only designate ONE Ace per squad — when active, matching-type moves deal 2.25× stacked S.T.A.B.!",
-              "Clear Floor 10 to claim ₽25,000,000 Pokédollars ($2,500 USD)!"
+              "Clear Floor 10 to claim ₽25,000,000 Pokédollars!"
             ]
         ),
         NpcDef(
@@ -528,7 +528,7 @@ public enum CanonicalData {
             funnyQuips: [
               "AKSHAJ!! AKSHAJ!! AKSHAAAAAJ!! (Yes, my voice caries across the entire ocean.)",
               "Walk within 8 meters of me on the boardwalk and it's an instant cardio workout!",
-              "Complete all 6 episodes of The Anika Series for ₽54,000,000 Pokédollars ($5,400 USD)!"
+              "Complete all 6 episodes of The Anika Series for ₽54,000,000 Pokédollars!"
             ],
             tips: [
               "Caught the Anika Virus? Your character flops and revives 6 times — completely harmless to your 3 real lives!",
@@ -587,27 +587,27 @@ public enum CanonicalData {
 
     public static let weapons: [WeaponDef] = [
         // Ancient Relic Series
-        WeaponDef(id: .ancientShards, name: "Ancient Shards", category: "Ancient Relic", rangeTag: .mid, atkBonus: 22, defBonus: 4, spdBonus: 8, critBonus: 0.09, pricePoke: 4_500_000, usdPrice: 450, isAncientSeries: true, isOriginal17: false, priceNote: "≈ $450 USD", description: "Orbiting cluster of sharp golden-rune relic fragments hurled at mid-range."),
-        WeaponDef(id: .ancientShield, name: "Ancient-Shield", category: "Ancient Relic", rangeTag: .close, atkBonus: 12, defBonus: 36, spdBonus: -2, critBonus: 0.04, pricePoke: 14_000_000, usdPrice: 1_400, isAncientSeries: true, isOriginal17: true, priceNote: "≈ $1,400 USD", description: "Original canonical Aegis forged from gilded monolith slabs."),
-        WeaponDef(id: .ancientSwitchblade, name: "Ancient-Switchblade", category: "Ancient Relic", rangeTag: .close, atkBonus: 32, defBonus: 6, spdBonus: 14, critBonus: 0.15, pricePoke: 18_000_000, usdPrice: 1_800, isAncientSeries: true, isOriginal17: true, priceNote: "≈ $1,800 USD", description: "Spring-loaded golden relic dagger with absurd flick speed."),
-        WeaponDef(id: .ancientSword, name: "Ancient Sword", category: "Ancient Relic", rangeTag: .close, atkBonus: 44, defBonus: 12, spdBonus: 4, critBonus: 0.16, pricePoke: PokeCurrency.ancientSwordPokedollars, usdPrice: PokeCurrency.oneTbRamUSD, isAncientSeries: true, isOriginal17: false, priceNote: "= 1 TB DDR5 ECC RAM ($8,500 USD)!", description: "Priced directly to 1 TB of enterprise DDR5 ECC server RAM in USD, converted to ultra-weak Pokédollars (₽85,000,000)!"),
-        WeaponDef(id: .ancientGreatsword, name: "Ancient Greatsword", category: "Ancient Relic", rangeTag: .close, atkBonus: 58, defBonus: 16, spdBonus: -4, critBonus: 0.20, pricePoke: 125_000_000, usdPrice: 12_500, isAncientSeries: true, isOriginal17: false, priceNote: "≈ $12,500 USD", description: "Colossal two-handed sun-forged slab that shakes the penthouse floor."),
+        WeaponDef(id: .ancientShards, name: "Ancient Shards", category: "Ancient Relic", rangeTag: .mid, atkBonus: 22, defBonus: 4, spdBonus: 8, critBonus: 0.09, pricePoke: 4_500_000, isAncientSeries: true, isOriginal17: false, priceNote: nil, description: "Orbiting cluster of sharp golden-rune relic fragments hurled at mid-range."),
+        WeaponDef(id: .ancientShield, name: "Ancient-Shield", category: "Ancient Relic", rangeTag: .close, atkBonus: 12, defBonus: 36, spdBonus: -2, critBonus: 0.04, pricePoke: 14_000_000, isAncientSeries: true, isOriginal17: true, priceNote: nil, description: "Original canonical Aegis forged from gilded monolith slabs."),
+        WeaponDef(id: .ancientSwitchblade, name: "Ancient-Switchblade", category: "Ancient Relic", rangeTag: .close, atkBonus: 32, defBonus: 6, spdBonus: 14, critBonus: 0.15, pricePoke: 18_000_000, isAncientSeries: true, isOriginal17: true, priceNote: nil, description: "Spring-loaded golden relic dagger with absurd flick speed."),
+        WeaponDef(id: .ancientSword, name: "Ancient Sword", category: "Ancient Relic", rangeTag: .close, atkBonus: 44, defBonus: 12, spdBonus: 4, critBonus: 0.16, pricePoke: PokeCurrency.ancientSwordPokedollars, isAncientSeries: true, isOriginal17: false, priceNote: "= 1 TB DDR5 ECC RAM!", description: "Priced directly to 1 TB of enterprise DDR5 ECC server RAM — ₽85,000,000 of pure shopkeeper sincerity."),
+        WeaponDef(id: .ancientGreatsword, name: "Ancient Greatsword", category: "Ancient Relic", rangeTag: .close, atkBonus: 58, defBonus: 16, spdBonus: -4, critBonus: 0.20, pricePoke: 125_000_000, isAncientSeries: true, isOriginal17: false, priceNote: nil, description: "Colossal two-handed sun-forged slab that shakes the penthouse floor."),
         // Remaining 15 Original Canonical Weapons
-        WeaponDef(id: .chanook, name: "Chanook", category: "Blade", rangeTag: .close, atkBonus: 10, defBonus: 2, spdBonus: 4, critBonus: 0.04, pricePoke: 150_000, usdPrice: nil, isAncientSeries: false, isOriginal17: true, priceNote: nil, description: "Agile curved starter blade."),
-        WeaponDef(id: .knife, name: "Knife", category: "Blade", rangeTag: .close, atkBonus: 12, defBonus: 0, spdBonus: 6, critBonus: 0.06, pricePoke: 220_000, usdPrice: nil, isAncientSeries: false, isOriginal17: true, priceNote: nil, description: "Compact quick-draw tactical knife."),
-        WeaponDef(id: .switchblade, name: "Switchblade", category: "Blade", rangeTag: .close, atkBonus: 15, defBonus: 0, spdBonus: 8, critBonus: 0.08, pricePoke: 380_000, usdPrice: nil, isAncientSeries: false, isOriginal17: true, priceNote: nil, description: "Fast folding street blade."),
-        WeaponDef(id: .kunai, name: "Kunai", category: "Thrown", rangeTag: .mid, atkBonus: 14, defBonus: 0, spdBonus: 9, critBonus: 0.07, pricePoke: 420_000, usdPrice: nil, isAncientSeries: false, isOriginal17: true, priceNote: nil, description: "Balanced mid-range throwing spike."),
-        WeaponDef(id: .shuriken, name: "Shuriken", category: "Thrown", rangeTag: .mid, atkBonus: 16, defBonus: 0, spdBonus: 10, critBonus: 0.09, pricePoke: 560_000, usdPrice: nil, isAncientSeries: false, isOriginal17: true, priceNote: nil, description: "Four-point gilded steel star."),
-        WeaponDef(id: .pistol, name: "Pistol", category: "Firearm", rangeTag: .mid, atkBonus: 18, defBonus: 0, spdBonus: 5, critBonus: 0.08, pricePoke: 780_000, usdPrice: nil, isAncientSeries: false, isOriginal17: true, priceNote: nil, description: "Reliable sidearm calibrated for mid-range duels."),
-        WeaponDef(id: .doctorsKnife, name: "Doctor's Knife", category: "Surgical", rangeTag: .close, atkBonus: 16, defBonus: 6, spdBonus: 6, critBonus: 0.10, pricePoke: 920_000, usdPrice: nil, isAncientSeries: false, isOriginal17: true, priceNote: nil, description: "Laser-precise scalpel blade favored by Doctors."),
-        WeaponDef(id: .axe, name: "Axe", category: "Heavy", rangeTag: .close, atkBonus: 24, defBonus: 4, spdBonus: -2, critBonus: 0.07, pricePoke: 1_200_000, usdPrice: nil, isAncientSeries: false, isOriginal17: true, priceNote: nil, description: "Heavy cleaving brass-handled axe."),
-        WeaponDef(id: .depins, name: "DEPINS", category: "Thrown", rangeTag: .long, atkBonus: 21, defBonus: 2, spdBonus: 7, critBonus: 0.11, pricePoke: 1_650_000, usdPrice: nil, isAncientSeries: false, isOriginal17: true, priceNote: nil, description: "Canonical long-range piercing darts."),
-        WeaponDef(id: .greatsword, name: "Greatsword", category: "Heavy", rangeTag: .close, atkBonus: 28, defBonus: 6, spdBonus: -3, critBonus: 0.09, pricePoke: 2_100_000, usdPrice: nil, isAncientSeries: false, isOriginal17: true, priceNote: nil, description: "Tower-forged broad steel greatsword."),
-        WeaponDef(id: .cursedAnchor, name: "Cursed Anchor", category: "Heavy", rangeTag: .close, atkBonus: 31, defBonus: 10, spdBonus: -5, critBonus: 0.08, pricePoke: 2_800_000, usdPrice: nil, isAncientSeries: false, isOriginal17: true, priceNote: nil, description: "Haunted marina anchor dragged off the boardwalk."),
-        WeaponDef(id: .scythe, name: "Scythe", category: "Reaper", rangeTag: .mid, atkBonus: 30, defBonus: 4, spdBonus: 4, critBonus: 0.12, pricePoke: 3_400_000, usdPrice: nil, isAncientSeries: false, isOriginal17: true, priceNote: nil, description: "Canonical Necromancer crescent scythe."),
-        WeaponDef(id: .ak47, name: "AK-47", category: "Firearm", rangeTag: .long, atkBonus: 33, defBonus: 0, spdBonus: 2, critBonus: 0.11, pricePoke: 4_200_000, usdPrice: nil, isAncientSeries: false, isOriginal17: true, priceNote: nil, description: "Long-range rapid burst rifle."),
-        WeaponDef(id: .lavaSword, name: "Lava-Sword", category: "Elemental", rangeTag: .close, atkBonus: 36, defBonus: 4, spdBonus: 2, critBonus: 0.13, pricePoke: 5_200_000, usdPrice: nil, isAncientSeries: false, isOriginal17: true, priceNote: nil, description: "Superheated obsidian blade glowing magma-orange."),
-        WeaponDef(id: .isoluney, name: "Isoluney", category: "Mythic", rangeTag: .long, atkBonus: 38, defBonus: 8, spdBonus: 6, critBonus: 0.14, pricePoke: 6_500_000, usdPrice: nil, isAncientSeries: false, isOriginal17: true, priceNote: nil, description: "Moon-crystal artifact emitting frigid beams.")
+        WeaponDef(id: .chanook, name: "Chanook", category: "Blade", rangeTag: .close, atkBonus: 10, defBonus: 2, spdBonus: 4, critBonus: 0.04, pricePoke: 150_000, isAncientSeries: false, isOriginal17: true, priceNote: nil, description: "Agile curved starter blade."),
+        WeaponDef(id: .knife, name: "Knife", category: "Blade", rangeTag: .close, atkBonus: 12, defBonus: 0, spdBonus: 6, critBonus: 0.06, pricePoke: 220_000, isAncientSeries: false, isOriginal17: true, priceNote: nil, description: "Compact quick-draw tactical knife."),
+        WeaponDef(id: .switchblade, name: "Switchblade", category: "Blade", rangeTag: .close, atkBonus: 15, defBonus: 0, spdBonus: 8, critBonus: 0.08, pricePoke: 380_000, isAncientSeries: false, isOriginal17: true, priceNote: nil, description: "Fast folding street blade."),
+        WeaponDef(id: .kunai, name: "Kunai", category: "Thrown", rangeTag: .mid, atkBonus: 14, defBonus: 0, spdBonus: 9, critBonus: 0.07, pricePoke: 420_000, isAncientSeries: false, isOriginal17: true, priceNote: nil, description: "Balanced mid-range throwing spike."),
+        WeaponDef(id: .shuriken, name: "Shuriken", category: "Thrown", rangeTag: .mid, atkBonus: 16, defBonus: 0, spdBonus: 10, critBonus: 0.09, pricePoke: 560_000, isAncientSeries: false, isOriginal17: true, priceNote: nil, description: "Four-point gilded steel star."),
+        WeaponDef(id: .pistol, name: "Pistol", category: "Firearm", rangeTag: .mid, atkBonus: 18, defBonus: 0, spdBonus: 5, critBonus: 0.08, pricePoke: 780_000, isAncientSeries: false, isOriginal17: true, priceNote: nil, description: "Reliable sidearm calibrated for mid-range duels."),
+        WeaponDef(id: .doctorsKnife, name: "Doctor's Knife", category: "Surgical", rangeTag: .close, atkBonus: 16, defBonus: 6, spdBonus: 6, critBonus: 0.10, pricePoke: 920_000, isAncientSeries: false, isOriginal17: true, priceNote: nil, description: "Laser-precise scalpel blade favored by Doctors."),
+        WeaponDef(id: .axe, name: "Axe", category: "Heavy", rangeTag: .close, atkBonus: 24, defBonus: 4, spdBonus: -2, critBonus: 0.07, pricePoke: 1_200_000, isAncientSeries: false, isOriginal17: true, priceNote: nil, description: "Heavy cleaving brass-handled axe."),
+        WeaponDef(id: .depins, name: "DEPINS", category: "Thrown", rangeTag: .long, atkBonus: 21, defBonus: 2, spdBonus: 7, critBonus: 0.11, pricePoke: 1_650_000, isAncientSeries: false, isOriginal17: true, priceNote: nil, description: "Canonical long-range piercing darts."),
+        WeaponDef(id: .greatsword, name: "Greatsword", category: "Heavy", rangeTag: .close, atkBonus: 28, defBonus: 6, spdBonus: -3, critBonus: 0.09, pricePoke: 2_100_000, isAncientSeries: false, isOriginal17: true, priceNote: nil, description: "Tower-forged broad steel greatsword."),
+        WeaponDef(id: .cursedAnchor, name: "Cursed Anchor", category: "Heavy", rangeTag: .close, atkBonus: 31, defBonus: 10, spdBonus: -5, critBonus: 0.08, pricePoke: 2_800_000, isAncientSeries: false, isOriginal17: true, priceNote: nil, description: "Haunted marina anchor dragged off the boardwalk."),
+        WeaponDef(id: .scythe, name: "Scythe", category: "Reaper", rangeTag: .mid, atkBonus: 30, defBonus: 4, spdBonus: 4, critBonus: 0.12, pricePoke: 3_400_000, isAncientSeries: false, isOriginal17: true, priceNote: nil, description: "Canonical Necromancer crescent scythe."),
+        WeaponDef(id: .ak47, name: "AK-47", category: "Firearm", rangeTag: .long, atkBonus: 33, defBonus: 0, spdBonus: 2, critBonus: 0.11, pricePoke: 4_200_000, isAncientSeries: false, isOriginal17: true, priceNote: nil, description: "Long-range rapid burst rifle."),
+        WeaponDef(id: .lavaSword, name: "Lava-Sword", category: "Elemental", rangeTag: .close, atkBonus: 36, defBonus: 4, spdBonus: 2, critBonus: 0.13, pricePoke: 5_200_000, isAncientSeries: false, isOriginal17: true, priceNote: nil, description: "Superheated obsidian blade glowing magma-orange."),
+        WeaponDef(id: .isoluney, name: "Isoluney", category: "Mythic", rangeTag: .long, atkBonus: 38, defBonus: 8, spdBonus: 6, critBonus: 0.14, pricePoke: 6_500_000, isAncientSeries: false, isOriginal17: true, priceNote: nil, description: "Moon-crystal artifact emitting frigid beams.")
     ]
 
     public static func weapon(_ id: WeaponID) -> WeaponDef? {
@@ -732,6 +732,6 @@ public enum CanonicalData {
         ExamQuestionDef(id: "q9", prompt: "What is the type multiplier of Ice against Dragon / Flying?", choices: ["1×", "2×", "4×", "0×"], correctIndex: 2, explanation: "Ice is 2× vs Dragon and 2× vs Flying = 4× ULTRA EFFECTIVE!"),
         ExamQuestionDef(id: "q10", prompt: "What is Electric's effectiveness against Ground?", choices: ["0× (Immune)", "0.5×", "1×", "2×"], correctIndex: 0, explanation: "Ground is completely immune (0×) to Electric moves."),
         ExamQuestionDef(id: "q11", prompt: "How many canonical Real-Time Battle T.O.W.E.R. Fakémon exist?", choices: ["6", "18", "23", "29"], correctIndex: 2, explanation: "Exactly 23 canonical Real-Time Fakémon — zero invented species!"),
-        ExamQuestionDef(id: "q12", prompt: "What is the Ancient Sword benchmarked to in real USD?", choices: ["$50 gift card", "1 TB DDR5 ECC RAM ($8,500)", "$100,000 yacht", "$12 lunch"], correctIndex: 1, explanation: "$8,500 USD (1 TB server RAM) × ₽10,000 = ₽85,000,000 Pokédollars!")
+        ExamQuestionDef(id: "q12", prompt: "What is the Ancient Sword benchmarked to?", choices: ["A fancy lunch", "1 TB DDR5 ECC RAM", "A small yacht", "A bag of beans"], correctIndex: 1, explanation: "1 TB of enterprise DDR5 server RAM — priced to exactly ₽85,000,000 Pokédollars!"),
     ]
 }
