@@ -119,6 +119,19 @@ See **`unreal/BattleTowerUE5/README_UE5.md`** for step-by-step setup in Unreal E
 ## Note on Scope ("1/5 of GTA 6")
 For transparency: a AAA open-world release like GTA 6 spans millions of lines of proprietary engine/gameplay code, thousands of person-years, and hundreds of gigabytes of photogrammetry, mocap, and licensed audio. Rather than generating fake or bloated filler files, this project focuses on **clean, working, hand-architected code** delivering every requested feature in an immediately playable 3D WebGL RPG — plus a modular UE5.4+ C++ & DataTable foundation ready to scale with Fab/Quixel Megascans and high-poly assets on a workstation GPU.
 
+## 🟩 v6.0 — The Golden Plains (iOS only, Minecraft-scale)
+
+The seawall is no longer the edge of the world. Past ±112 lies **THE GOLDEN PLAINS** — a seeded, procedurally generated continent of chunky savanna that stretches the playable map from an already-9× footprint (**±106 → ±320 in every direction, ~9× the walkable area**), streaming in and out by distance so memory stays flat:
+
+- **Seeded chunks** (24×24u, hash-stable): blocky trees, voxel boulders, stillwater ponds, poppy patches, glow-mushroom-adjacent poppy gold, and layered **mesa mountains** for horizon silhouettes — identical world every launch
+- One great **grass continent slab** with a hand-chunked 96px noise texture (stretches to Minecraft pixels), biome-free golden savanna palette
+- **16 slab clouds** endlessly drifting east; fog retuned (520 end, softer exponent) so the horizon melts into golden haze
+- A fixed purple "**THE VICE DIMENSION**" portal at the far north (obsidian + violet glow, collider-backed, signed: LICENSED VICES ONLY)
+- Chunks hide beyond ~185u; the island city core is untouched (zero collision or rendering changes inside ±116)
+- New structures carry no wilds colliders (trees/rocks are pass-through) — wild collision is a future pass
+
+**Bounds now ±320 in all directions.** Cars can be driven clean off the boulevard into the savanna. Web build unchanged (v5.8). iOS ships as **v6.0 · Build 60**.
+
 ## 🤖 v5.9 — Roblox-Style Blocky Cast (iOS only)
 
 The whole human cast now builds from a recreated **Roblox "noob" avatar** — box head with 2×2 studs and a big smile decal, slab torso with chest emblem and waist trim, green (or palette-matched) chunky legs, classic yellow skin — generated fully in code (`BlockyAvatar.swift`), no external model files, no licensing anywhere. THE OWNER keeps his crown; canonical outfit colors still dress each of the 7 user-given NPCs and the player. The promenade also gained a **living ambient crowd** — 14 wandering blocky citizens on waypoint walks with limb swing, bob and wall-avoidance (pure cosmetic, zero combat).

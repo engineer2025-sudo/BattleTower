@@ -250,7 +250,9 @@ public final class CitySceneController: NSObject, SCNSceneRendererDelegate {
         (-88.5, -75.5, -22.5, -9.5), // Gilded Vice Row west tower
         (75.5, 88.5, -22.5, -9.5),  // Gilded Vice Row east tower
         (-7.6, -4.9, 46.2, 48.8),   // South welcome-gate pillar west
-        (4.9, 7.6, 46.2, 48.8)      // South welcome-gate pillar east
+        (4.9, 7.6, 46.2, 48.8),     // South welcome-gate pillar east
+        (-3.7, -1.5, -293.6, -290.4), // VICE DIMENSION portal pillar west
+        (1.5, 3.7, -293.6, -290.4)    // VICE DIMENSION portal pillar east
     ]
 
     public init(store: GameStore) {
@@ -484,8 +486,8 @@ public final class CitySceneController: NSObject, SCNSceneRendererDelegate {
 
     private func buildWorld() {
         scene.fogStartDistance = 120
-        scene.fogEndDistance = 380
-        scene.fogDensityExponent = 1.2
+        scene.fogEndDistance = 520
+        scene.fogDensityExponent = 1.05
 
         // Camera
         let cam = SCNCamera()
@@ -1008,6 +1010,11 @@ public final class CitySceneController: NSObject, SCNSceneRendererDelegate {
         // ——— Roblox-style ambient crowd for the promenade (cosmetic wanderers, no combat)
         spawnCrowd()
 
+        // ————— THE GOLDEN PLAINS — seeded procedural continent (Minecraft-scale) beyond the seawall
+        buildGoldenPlains()
+        buildPlainsPortal()
+        buildPlainsClouds()
+
         // Player & Companion nodes
         playerNode.addChildNode(playerBodyNode)
         playerBodyNode.addChildNode(playerWeaponSlot)
@@ -1155,6 +1162,239 @@ public final class CitySceneController: NSObject, SCNSceneRendererDelegate {
             c.leftArm.eulerAngles.x = -swing * 0.8
             c.rightArm.eulerAngles.x = swing * 0.8
             crowd[i] = c
+        }
+    }
+
+    // MARK: - The Golden Plains (seeded procedural Minecraft-scale continent)
+
+    private struct SplitMix64 {
+        var state: UInt64
+        init(seed: UInt64) { state = seed }
+        mutating func next() -> UInt64 {
+            state = state &+ 0x9E3779B97F4A7C15
+            var z = state
+            z = (z ^ (z >> 30)) &* 0xBF58476D1CE4E5B9
+            z = (z ^ (z >> 27)) &* 0x94D049BB133111EB
+            return z ^ (z >> 31)
+        }
+        mutating func unit() -> Float { Float(next() >> 11) / Float(UInt64(1) << 53) }
+        mutating func range(_ a: Float, _ b: Float) -> Float { a + unit() * (b - a) }
+        mutating func chance(_ p: Float) -> Bool { unit() < p }
+    }
+
+    private static func hashChunk(_ cx: Int, _ cz: Int) -> UInt64 {
+        var h: UInt64 = 0x9E3779B97F4A7C15
+        h ^= UInt64(truncatingIfNeeded: Int64(cx) &* Int64(0xC2B2AE3D27D4EB4F))
+        h = (h ^ (h >> 29)) &* 0x165667B19E3779F9
+        h ^= UInt64(truncatingIfNeeded: Int64(cz) &* Int64(0x85EBCA6B))
+        h = (h ^ (h >> 32)) &* 0x27D4EB2F165667C5
+        return h ^ (h >> 29)
+    }
+
+    private struct GoldenPlainsChunk {
+        let node: SCNNode
+        let x: Float
+        let z: Float
+    }
+
+    private var plainsChunks: [GoldenPlainsChunk] = []
+    private var plainsClouds: [SCNNode] = []
+    private var wildsTick: Double = 0
+    private let plainsCloudSpeed: Float = 1.35
+
+    /// Chunky 24×24 grass-pixel noise — stretched across the continent, it reads as Minecraft savanna.
+    private static func makeGrassImage() -> UIImage {
+        let size = 96
+        return UIGraphicsImageRenderer(size: CGSize(width: size, height: size)).image { ctx in
+            var rng = SplitMix64(seed: 0x6A55)
+            let palette: [UIColor] = [
+                UIColor(hex: 0x3F6212), UIColor(hex: 0x3F6212),
+                UIColor(hex: 0x4D7C0F), UIColor(hex: 0x4D7C0F),
+                UIColor(hex: 0x65A30D),
+                UIColor(hex: 0xA16207), // dry golden fleck
+            ]
+            let cell = size / 24
+            for gy in 0..<24 {
+                for gx in 0..<24 {
+                    palette[Int(rng.next() % UInt64(palette.count))].setFill()
+                    ctx.fill(CGRect(x: gx * cell, y: gy * cell, width: cell, height: cell))
+                }
+            }
+        }
+    }
+
+    private func buildGoldenPlains() {
+        // One great continent slab beneath the whole map — outside the island it IS the world.
+        let grassMat = SCNMaterial()
+        grassMat.lightingModel = .physicallyBased
+        grassMat.diffuse.contents = Self.makeGrassImage()
+        grassMat.roughness.contents = 0.92
+        grassMat.metalness.contents = 0.0
+        let ground = SCNNode(geometry: SCNBox(width: 672, height: 0.2, length: 672, chamferRadius: 0))
+        ground.geometry?.materials = [grassMat]
+        ground.position = SCNVector3(0, -0.105, 0)
+        scene.rootNode.addChildNode(ground)
+
+        // Shared geometry & materials — memory stays flat no matter how many chunks reference them
+        let trunkGeo = SCNCylinder(radius: 0.42, height: 3.4)
+        let leafGeoA = SCNBox(width: 2.6, height: 2.0, length: 2.6, chamferRadius: 0.15)
+        let leafGeoB = SCNBox(width: 1.7, height: 1.4, length: 1.7, chamferRadius: 0.12)
+        let stoneGeo = SCNBox(width: 1.4, height: 1.4, length: 1.4, chamferRadius: 0.1)
+        let mesaGeo = SCNBox(width: 6.5, height: 5.0, length: 6.5, chamferRadius: 0.3)
+        let pondGeo = SCNCylinder(radius: 3.4, height: 0.06)
+        let poppyGeo = SCNBox(width: 0.22, height: 0.22, length: 0.22, chamferRadius: 0.03)
+
+        let trunkMat = pbrMat(hex: 0x4A3222, roughness: 0.95)
+        let leafMat = pbrMat(hex: 0x2F5233, roughness: 0.8)
+        let leafMat2 = pbrMat(hex: 0x3E6B35, roughness: 0.8)
+        let stoneMat = pbrMat(hex: 0x6B7280, roughness: 0.9)
+        let mesaMat = pbrMat(hex: 0x78716C, roughness: 0.88)
+        let pondMat = pbrMat(hex: 0x1D4ED8, metalness: 0.1, roughness: 0.18, emission: 0x1E3A8A)
+        let poppyMat = pbrMat(hex: 0xEF4444, emission: 0x991B1B, roughness: 0.5)
+        let poppyGold = pbrMat(hex: 0xFDE047, emission: 0xA16207, roughness: 0.5)
+
+        let chunk: Float = 24
+        let minCell = -14  // ±336 on a 24u grid
+        let maxCell = 13
+        for gx in minCell...maxCell {
+            for gz in minCell...maxCell {
+                let cx = Float(gx) * chunk + chunk / 2
+                let cz = Float(gz) * chunk + chunk / 2
+                if abs(cx) < 116 && abs(cz) < 116 { continue } // the City of Gold core stays untouched
+                var rng = SplitMix64(seed: Self.hashChunk(gx, gz))
+                let root = SCNNode()
+                root.position = SCNVector3(cx, 0, cz)
+
+                // Blocky savanna trees
+                if rng.chance(0.45) {
+                    let trees = 1 + Int(rng.range(0, 3))
+                    for _ in 0..<trees {
+                        let tx = rng.range(-9, 9), tz = rng.range(-9, 9)
+                        let t = SCNNode(geometry: trunkGeo)
+                        t.geometry?.materials = [trunkMat]
+                        t.position = SCNVector3(tx, 1.7, tz)
+                        root.addChildNode(t)
+                        let leafA = SCNNode(geometry: leafGeoA)
+                        leafA.geometry?.materials = [rng.chance(0.5) ? leafMat : leafMat2]
+                        leafA.position = SCNVector3(tx, 4.15, tz)
+                        root.addChildNode(leafA)
+                        let leafB = SCNNode(geometry: leafGeoB)
+                        leafB.geometry?.materials = [rng.chance(0.5) ? leafMat2 : leafMat]
+                        leafB.position = SCNVector3(tx, 5.6, tz)
+                        root.addChildNode(leafB)
+                    }
+                }
+                // Voxel boulders
+                if rng.chance(0.30) {
+                    let rocks = 1 + Int(rng.range(0, 2))
+                    for _ in 0..<rocks {
+                        let rock = SCNNode(geometry: stoneGeo)
+                        rock.geometry?.materials = [stoneMat]
+                        rock.position = SCNVector3(rng.range(-8, 8), 0.7, rng.range(-8, 8))
+                        rock.eulerAngles.y = rng.range(0, 3.14)
+                        let rs = SCNVector3(rng.range(0.6, 1.8), rng.range(0.6, 2.4), rng.range(0.6, 1.8))
+                        rock.scale = rs
+                        root.addChildNode(rock)
+                    }
+                }
+                // Pond stillwater
+                if rng.chance(0.14) {
+                    let pond = SCNNode(geometry: pondGeo)
+                    pond.geometry?.materials = [pondMat]
+                    pond.position = SCNVector3(rng.range(-5, 5), 0.03, rng.range(-5, 5))
+                    root.addChildNode(pond)
+                }
+                // Poppy patches
+                if rng.chance(0.30) {
+                    for _ in 0..<4 {
+                        let poppy = SCNNode(geometry: poppyGeo)
+                        poppy.geometry?.materials = [rng.chance(0.6) ? poppyMat : poppyGold]
+                        poppy.position = SCNVector3(rng.range(-10, 10), 0.32, rng.range(-10, 10))
+                        root.addChildNode(poppy)
+                    }
+                }
+                // Mesas — the skyline silhouettes far from the tower
+                if rng.chance(0.20) {
+                    var my: Float = 0
+                    var size: Float = 1.0
+                    let tiers = 2 + Int(rng.range(0, 2))
+                    for _ in 0..<tiers {
+                        let tier = SCNNode(geometry: mesaGeo)
+                        tier.geometry?.materials = [mesaMat]
+                        let th = 5.0 * size
+                        tier.position = SCNVector3(rng.range(-3, 3), my + th / 2, rng.range(-3, 3))
+                        tier.scale = SCNVector3(size, size, size)
+                        root.addChildNode(tier)
+                        my += th * 0.78
+                        size *= 0.66
+                    }
+                }
+                scene.rootNode.addChildNode(root)
+                plainsChunks.append(GoldenPlainsChunk(node: root, x: cx, z: cz))
+            }
+        }
+    }
+
+    /// The fixed landmark at the far north edge — pure ceremonial portal-poking.
+    private func buildPlainsPortal() {
+        let portal = SCNNode()
+        portal.position = SCNVector3(0, 0, -292)
+        let obsidian = pbrMat(hex: 0x14101F, metalness: 0.1, roughness: 0.35, emission: 0x7C3AED)
+        for px in [Float(-2.6), Float(2.6)] {
+            let pillar = SCNNode(geometry: SCNBox(width: 1.5, height: 6.4, length: 1.5, chamferRadius: 0.2))
+            pillar.geometry?.materials = [obsidian]
+            pillar.position = SCNVector3(px, 3.2, 0)
+            portal.addChildNode(pillar)
+        }
+        let lintel = SCNNode(geometry: SCNBox(width: 6.7, height: 1.3, length: 1.5, chamferRadius: 0.2))
+        lintel.geometry?.materials = [obsidian]
+        lintel.position = SCNVector3(0, 6.9, 0)
+        portal.addChildNode(lintel)
+        let innerMat = SCNMaterial()
+        innerMat.lightingModel = .constant
+        innerMat.diffuse.contents = UIColor(red: 0.10, green: 0.0, blue: 0.22, alpha: 1)
+        let inner = SCNNode(geometry: SCNPlane(width: 3.8, height: 5.6))
+        inner.geometry?.materials = [innerMat]
+        inner.position = SCNVector3(0, 3.35, 0)
+        portal.addChildNode(inner)
+        scene.rootNode.addChildNode(portal)
+        addSign("THE VICE DIMENSION", "LICENSED VICES ONLY — DO NOT ENTER", bg: 0x14101F, border: 0x7C3AED, pos: SCNVector3(0, 2.0, -289.1), rotY: 0, w: 6.6, h: 1.5)
+    }
+
+    /// Sixteen slab clouds drifting east, wrapping forever — the blocky sky stays stocked.
+    private func buildPlainsClouds() {
+        var rng = SplitMix64(seed: 0xC10D5EED)
+        let cloudMat = SCNMaterial()
+        cloudMat.lightingModel = .constant
+        cloudMat.diffuse.contents = UIColor(white: 1.0, alpha: 0.85)
+        cloudMat.transparency = 0.82
+        for _ in 0..<16 {
+            let w = rng.range(10, 24)
+            let d = rng.range(5, 9)
+            let cloud = SCNNode(geometry: SCNBox(width: CGFloat(w), height: 2.4, length: CGFloat(d), chamferRadius: 1.1))
+            cloud.geometry?.materials = [cloudMat]
+            cloud.position = SCNVector3(rng.range(-300, 300), rng.range(46, 62), rng.range(-300, 300))
+            scene.rootNode.addChildNode(cloud)
+            plainsClouds.append(cloud)
+        }
+    }
+
+    private func updateGoldenPlains(_ fdt: Float) {
+        wildsTick += Double(fdt)
+        if wildsTick >= 0.5 {
+            wildsTick = 0
+            let rr: Float = 185
+            let px = playerPos.x
+            let pz = playerPos.z
+            for chunk in plainsChunks {
+                let dx = chunk.x - px
+                let dz = chunk.z - pz
+                chunk.node.isHidden = (dx * dx + dz * dz) > rr * rr
+            }
+        }
+        for cloud in plainsClouds {
+            cloud.position.x += plainsCloudSpeed * fdt
+            if cloud.position.x > 340 { cloud.position.x = -340 }
         }
     }
 
@@ -1346,8 +1586,8 @@ public final class CitySceneController: NSObject, SCNSceneRendererDelegate {
     }
 
     private func clampedPosition(x: Float, z: Float) -> SCNVector3 {
-        var nx = max(-106, min(106, x))
-        var nz = max(-110, min(100, z))
+        var nx = max(-320, min(320, x))
+        var nz = max(-320, min(320, z))
         for (minX, maxX, minZ, maxZ) in colliders {
             if nx > minX && nx < maxX && nz > minZ && nz < maxZ {
                 let dLeft = abs(nx - minX)
@@ -1391,6 +1631,7 @@ public final class CitySceneController: NSObject, SCNSceneRendererDelegate {
         }
 
         updateCrowd(fdt)
+        updateGoldenPlains(fdt)
 
         // FPS measurement
         fpsFrames += 1

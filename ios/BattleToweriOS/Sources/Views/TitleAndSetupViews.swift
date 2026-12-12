@@ -702,7 +702,7 @@ public struct TitleScreenView: View {
                 VStack(spacing: 0) {
                     GoldLiveWireTicker()
                     HStack {
-                        Text("v5.9 · BUILD 59")
+                        Text("v6.0 · BUILD 60")
                             .font(.system(size: 7, weight: .bold, design: .monospaced))
                             .foregroundColor(.white.opacity(0.4))
                         Spacer()

@@ -67,6 +67,10 @@ Located in **`ios/BattleToweriOS/`** — a 100% native iOS 16+ Swift codebase wi
   - **Live Auto-FPS Dynamic Resolution Scaler** + **⚡ 60 FPS Turbo** preset in Graphics Studio (`[G]`).
   - Existing saves with slow defaults are automatically tuned once on first load.
 
+## 🟩 v6.0 — The Golden Plains (iOS)
+
+Playable bounds are now **±320 in every direction** (from ±106) — 9× the walkable area. Past the seawall lies THE GOLDEN PLAINS: a seeded, procedural chunky savanna continent (trees, voxel boulders, ponds, poppies, mesa mountains), a drifting-slab cloud layer, and one ceremonial purple **VICE DIMENSION** portal far north. Chunks stream in/out by distance (hidden beyond ~185u), the city core is byte-identical, and fog was retuned for a hazy endless horizon. Wilderness props have no collision yet. Expect **v6.0 · BUILD 60** on the title screen.
+
 ## 🤖 v5.9 — Roblox-Style Blocky Cast (iOS)
 
 All human characters now render as code-built **Roblox "noobs"** (box head, 2×2 studs, smile decal, slab torso, chunky green legs) — NPCs, the player body, and a new **14-citizen ambient crowd** wandering 16 promenade waypoints (walk swing, bob, wall-avoidance — cosmetic only). THE OWNER keeps the gold crown. New district: **GILDED VICE ROW** — west (hot pink) and east (cyan) gated towers with neon crowns and giant signs, a **CITY OF GOLD south welcome arch** (gold pillars, front/back signs), four neon billboards (ANIKA SPEEDWAY / EL DORADO GRANDE / GILDED VICE ROW / CITY OF GOLD). New structures are collider-backed. Playable bounds remain ±106 (cell-streaming partition) — full area expansion is a separate task. Expect **v5.9 · BUILD 59** on the title screen.
