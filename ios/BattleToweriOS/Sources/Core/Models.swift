@@ -599,6 +599,12 @@ public struct GameSaveState: Codable, Sendable {
     public var ownerVoiceAuthorized: Bool? = nil
     /// File name (in Documents) of the auto-generated Radiance–Senior Covenant PDF, if any.
     public var covenantPDFFilename: String? = nil
+    /// In-person Party 2 (Developer a.k.a. “Senior”) signature typed on this device, if stamped in.
+    public var partyTwoSignature: String? = nil
+    public var partyTwoSignedAt: Date? = nil
+    /// THE OWNER's optional countersign typed on this device, if stamped in.
+    public var ownerSignature: String? = nil
+    public var ownerSignedAt: Date? = nil
 
     public init(username: String, starter: OwnedVice, levelMethodLabel: String) {
         self.username = username

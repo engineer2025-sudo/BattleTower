@@ -164,6 +164,23 @@ public final class GameStore: ObservableObject {
         }
     }
 
+    /// Stamps the in-person signature blocks (Party 2 / Developer and THE OWNER) into the
+    /// save and re-issues the Covenant PDF so the execution copy carries them.
+    public func stampCovenantSignatures(partyTwo: String, owner: String) {
+        guard var s = save else { return }
+        let p = partyTwo.trimmingCharacters(in: .whitespacesAndNewlines)
+        let o = owner.trimmingCharacters(in: .whitespacesAndNewlines)
+        s.partyTwoSignature = p.isEmpty ? nil : p
+        s.ownerSignature = o.isEmpty ? nil : o
+        if !p.isEmpty && s.partyTwoSignedAt == nil { s.partyTwoSignedAt = Date() }
+        if p.isEmpty { s.partyTwoSignedAt = nil }
+        if !o.isEmpty && s.ownerSignedAt == nil { s.ownerSignedAt = Date() }
+        if o.isEmpty { s.ownerSignedAt = nil }
+        save = s
+        persistSave()
+        _ = writeCovenantPDF()
+    }
+
     public init() {
         loadExistingCheck()
     }
@@ -207,7 +224,7 @@ public final class GameStore: ObservableObject {
 
     public func startNewGame(username: String, starterID: FakemonID, level: Int, methodLabel: String, legalName: String, signature: String) {
         let clean = username.trimmingCharacters(in: .whitespacesAndNewlines)
-        let finalName = clean.isEmpty ? "Akshaj" : clean
+        let finalName = clean.isEmpty ? "New Legend" : clean
         let legal = legalName.trimmingCharacters(in: .whitespacesAndNewlines)
         let sig = signature.trimmingCharacters(in: .whitespacesAndNewlines)
         let starter = BattleEngine.makeOwnedVice(speciesID: starterID, level: level, stage: 1)

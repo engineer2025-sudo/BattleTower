@@ -67,9 +67,17 @@ Located in **`ios/BattleToweriOS/`** — a 100% native iOS 16+ Swift codebase wi
   - **Live Auto-FPS Dynamic Resolution Scaler** + **⚡ 60 FPS Turbo** preset in Graphics Studio (`[G]`).
   - Existing saves with slow defaults are automatically tuned once on first load.
 
+## 📜 v5.8 — A Real Opening, and the Covenant on Paper AND in Person (iOS)
+
+**Opening screen:** fully procedural Canvas-rendered City of Gold backdrop (stars, breathing sun, three-layer art-deco skyline with flickering windows, hero Battle Tower with gold pinstripes, sweeping spire beacon, twin rooftop searchlights) plus a **HOW TO ENTER** plaque row. No more "nothing but the orbiting camera."
+
+**Registration:** generic placeholders and quick-pick chips (no example names), the Terms document renders every section in uniform plain text (no gold tint, no bold, no section highlights), and the agreement tick no longer names individual sections.
+
+**In-person execution blocks:** TOWER REGISTRY now includes *EXECUTION IN PERSON — Party 2 & the Owner*: type Party 2's (Developer a.k.a. Senior) signature and THE OWNER's countersign, tap **Stamp & Re-Issue the Covenant PDF** — the signature dates are recorded and the Covenant PDF is re-generated on-device with them applied. Files app (**Files → On My iPhone → Battle Tower**) is the share path; the in-app ShareLink button is gone. Expect `v5.8 · BUILD 58` on the title screen.
+
 ## 📜 v5.7 — The Covenant, On Paper (iOS)
 
-The Radiance–Senior Covenant now covers **in person** as well as the game, and qualifying (§19) registrations **auto-generate a ceremonial PDF** — *THE RADIANCE–SENIOR COVENANT* — with both parties, Articles I–VIII (in-game + in-person scope, mandatory 6-month hold, return ceremony, THE OWNER's voice clause, and an Article VII "no legal effect — parody covenant" disclaimer), Radiance's registration signature applied in script, and a live STATUS stamp re-rendered after every ceremony step. Stored in the app's Documents; re-share or print anytime from **TOWER REGISTRY → SHARE / PRINT THE COVENANT PDF**. Article VII means what it says: ceremonial, not enforceable.
+The Radiance–Senior Covenant now covers **in person** as well as the game, and qualifying (§19) registrations **auto-generate a ceremonial PDF** — *THE RADIANCE–SENIOR COVENANT* — with both parties, Articles I–VIII (in-game + in-person scope, mandatory 6-month hold, return ceremony, THE OWNER's voice clause, and an Article VII "no legal effect — parody covenant" disclaimer), Radiance's registration signature applied in script, and a live STATUS stamp re-rendered after every ceremony step. Stored in the app's Documents; re-share or print anytime from **Files → On My iPhone → Battle Tower**. Article VII means what it says: ceremonial, not enforceable.
 
 ## 📜 v5.6 — The BATTLE TOWER Registry (iOS)
 

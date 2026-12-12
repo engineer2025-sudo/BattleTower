@@ -5,7 +5,7 @@ import Foundation
 public enum CanonicalData {
 
     public static let suggestedPlayerNames: [String] = [
-        "Akshaj", "Car", "Fabian", "Radiance", "Senior", "Noob"
+        "GoldAce", "TowerWarden", "SevenUp", "MidnightRoll", "ViceViper", "NewLegend"
     ]
 
     public static let anikaChaseLines: [String] = [

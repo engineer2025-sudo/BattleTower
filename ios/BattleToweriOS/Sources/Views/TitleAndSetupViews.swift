@@ -149,7 +149,348 @@ public struct GoldLiveWireTicker: View {
     }
 }
 
-// MARK: - Luxury Art-Deco Title Screen (Live Metal 3D City Backdrop!)
+// MARK: - Procedural "City of Gold" Skyline (Canvas-drawn, seeded — no external art)
+
+private struct SeededRand {
+    var state: UInt64
+    init(seed: UInt64) { self.state = seed }
+    mutating func next() -> UInt64 {
+        state = state &+ 0x9E3779B97F4A7C15
+        var z = state
+        z = (z ^ (z >> 30)) &* 0xBF58476D1CE4E5B9
+        z = (z ^ (z >> 27)) &* 0x94D049BB133111EB
+        return z ^ (z >> 31)
+    }
+    mutating func unit() -> CGFloat { CGFloat(next() >> 11) / CGFloat(UInt64(1) << 53) }
+    mutating func range(_ a: CGFloat, _ b: CGFloat) -> CGFloat { a + unit() * (b - a) }
+}
+
+private struct SkylineWindow {
+    var dx: CGFloat          // 0..1 across the building width
+    var dy: CGFloat          // 0..1 down the building body
+    var phase: CGFloat       // flicker phase
+    var speed: CGFloat       // flicker speed
+    var lit: Bool
+}
+
+private struct SkylineBuilding {
+    var x: CGFloat           // 0..1 across canvas width
+    var w: CGFloat           // building width as fraction of canvas width
+    var h: CGFloat           // building height in points (design space ~844)
+    var roof: Int            // 0 flat · 1 stepped · 2 dome · 3 antenna fin
+    var windows: [SkylineWindow]
+}
+
+private struct SkylineLayer {
+    var buildings: [SkylineBuilding]
+    var color: Color
+    var windowColor: Color
+    var seedHeights: Void
+}
+
+private enum Skylines {
+    private static func layer(seed: UInt64, minH: CGFloat, maxH: CGFloat,
+                              minW: CGFloat, maxW: CGFloat, density: CGFloat,
+                              color: Color, windowColor: Color) -> SkylineLayer {
+        var rng = SeededRand(seed: seed)
+        var bs: [SkylineBuilding] = []
+        var x: CGFloat = -0.06
+        var guardCount = 0
+        while x < 1.08 && guardCount < 64 {
+            guardCount += 1
+            let w = rng.range(minW, maxW)
+            let h = rng.range(minH, maxH)
+            let roofPool = [0, 0, 0, 1, 1, 2, 3]
+            let roof = roofPool[Int(rng.next() % UInt64(roofPool.count))]
+            var ws: [SkylineWindow] = []
+            let cols = max(1, Int(w * 1100 / 16))
+            let rows = max(2, Int(h / 26))
+            for c in 0..<cols {
+                for r in 0..<rows {
+                    if rng.unit() < density {
+                        ws.append(SkylineWindow(dx: (CGFloat(c) + 0.5) / CGFloat(cols),
+                                                dy: (CGFloat(r) + 0.6) / CGFloat(rows),
+                                                phase: rng.range(0, 6.2832),
+                                                speed: rng.range(0.35, 1.5),
+                                                lit: rng.unit() < 0.78))
+                    }
+                }
+            }
+            bs.append(SkylineBuilding(x: x, w: w, h: h, roof: roof, windows: ws))
+            x += w + rng.range(0.012, 0.055)
+        }
+        return SkylineLayer(buildings: bs, color: color, windowColor: windowColor, seedHeights: ())
+    }
+
+    static let far = layer(seed: 11, minH: 90, maxH: 220, minW: 0.05, maxW: 0.115,
+                           density: 0.16,
+                           color: Color(hex: 0x241A38),
+                           windowColor: Color(hex: 0x8F7BA8))
+    static let mid = layer(seed: 29, minH: 130, maxH: 330, minW: 0.055, maxW: 0.12,
+                           density: 0.20,
+                           color: Color(hex: 0x1A1330),
+                           windowColor: Color(hex: 0xD9B45A))
+    static let near = layer(seed: 47, minH: 170, maxH: 420, minW: 0.07, maxW: 0.16,
+                            density: 0.24,
+                            color: Color(hex: 0x100C20),
+                            windowColor: Color(hex: 0xFFD97A))
+    static let stars: [(x: CGFloat, y: CGFloat, r: CGFloat, phase: CGFloat, speed: CGFloat)] = {
+        var rng = SeededRand(seed: 99)
+        return (0..<90).map { _ in
+            (rng.unit(), rng.range(0.02, 0.42), rng.range(0.5, 1.5), rng.range(0, 6.2832), rng.range(0.5, 1.8))
+        }
+    }()
+}
+
+public struct ArtDecoCityBackdrop: View {
+    public init() {}
+
+    public var body: some View {
+        GeometryReader { geo in
+            let w = max(1, geo.size.width)
+            let h = max(1, geo.size.height)
+            let designScale = h / 844
+            let horizon = h * 0.78          // skyline baseline
+            let sunCenter = CGPoint(x: w / 2, y: h * 0.60)
+            let sunRadius = min(w, h) * 0.30
+
+            ZStack {
+                // Dusk gradient sky — indigo to amber horizon
+                LinearGradient(
+                    stops: [
+                        .init(color: Color(hex: 0x0B0716), location: 0.0),
+                        .init(color: Color(hex: 0x241331), location: 0.30),
+                        .init(color: Color(hex: 0x4A2135), location: 0.47),
+                        .init(color: Color(hex: 0x8A4030), location: 0.545),
+                        .init(color: Color(hex: 0xC96A2E), location: 0.60),
+                        .init(color: Color(hex: 0xE9A83F), location: 0.645),
+                        .init(color: Color(hex: 0xF5CF7A), location: 0.675),
+                        .init(color: Color(hex: 0x7A3A22), location: 0.72),
+                        .init(color: Color(hex: 0x1A1024), location: 0.82),
+                        .init(color: Color(hex: 0x0B0716), location: 1.0),
+                    ],
+                    startPoint: .top,
+                    endPoint: .bottom
+                )
+
+                TimelineView(.animation(minimumInterval: 1.0 / 30.0)) { timeline in
+                    let t = timeline.date.timeIntervalSinceReferenceDate
+                    Canvas { context, size in
+                        let wF = size.width
+                        let hF = size.height
+                        let horizonF = hF * 0.78
+
+                        // ——— Stars (upper sky only)
+                        for star in Skylines.stars {
+                            let tw = 0.55 + 0.45 * sin(t * star.speed + star.phase)
+                            let r = star.r * (0.7 + 0.5 * tw)
+                            let rect = CGRect(x: star.x * wF - r, y: star.y * hF - r, width: r * 2, height: r * 2)
+                            context.fill(Path(ellipseIn: rect), with: .color(.white.opacity(Double(0.28 + 0.62 * tw))))
+                        }
+
+                        // ——— The giant City of Gold sun, breathing slowly
+                        let pulse = 1 + 0.025 * sin(t * 0.45)
+                        let sr = sunRadius * pulse
+                        var sunCircle = Path()
+                        sunCircle.addEllipse(in: CGRect(x: sunCenter.x - sr, y: sunCenter.y - sr, width: sr * 2, height: sr * 2))
+                        let sunGrad = Gradient(stops: [
+                            .init(color: Color.white, location: 0.0),
+                            .init(color: Color(hex: 0xFFF3C4), location: 0.30),
+                            .init(color: Color(hex: 0xFFD053), location: 0.55),
+                            .init(color: Color(hex: 0xE8923A), location: 0.78),
+                            .init(color: Color(hex: 0xE8923A).opacity(0), location: 1.0),
+                        ])
+                        context.fill(sunCircle, with: .radialGradient(sunGrad, center: sunCenter, startRadius: 0, endRadius: sr))
+
+                        // ——— Skyline layers, far → near
+                        func drawLayer(_ layer: SkylineLayer, flickerWindow: Bool) {
+                            for b in layer.buildings {
+                                let bw = b.w * wF
+                                let bx = b.x * wF
+                                let bh = b.h * designScale
+                                let by = horizonF - bh
+                                // body
+                                var body = Path()
+                                body.addRect(CGRect(x: bx, y: by, width: bw, height: bh))
+                                // roof treatments — art-deco silhouettes
+                                switch b.roof {
+                                case 1: // stepped ziggurat top
+                                    let stepW = bw * 0.22
+                                    body.addRect(CGRect(x: bx + bw * 0.5 - stepW / 2, y: by - 10 * designScale, width: stepW, height: 10 * designScale))
+                                    let stepW2 = bw * 0.12
+                                    body.addRect(CGRect(x: bx + bw * 0.5 - stepW2 / 2, y: by - 18 * designScale, width: stepW2, height: 9 * designScale))
+                                case 2: // dome
+                                    let domeR = bw * 0.32
+                                    var dome = Path()
+                                    dome.addArc(center: CGPoint(x: bx + bw / 2, y: by), radius: domeR, startAngle: .degrees(180), endAngle: .degrees(360), clockwise: false)
+                                    body.addPath(dome)
+                                case 3: // antenna fin
+                                    let finHalf = bw * 0.05
+                                    body.addRect(CGRect(x: bx + bw * 0.5 - finHalf, y: by - 26 * designScale, width: finHalf * 2, height: 14 * designScale))
+                                default: break
+                                }
+                                context.fill(body, with: .color(layer.color))
+
+                                // windows — a city that never sleeps
+                                if !b.windows.isEmpty {
+                                    for win in b.windows {
+                                        let wx = bx + win.dx * bw
+                                        let wy = by + win.dy * bh
+                                        let ww: CGFloat = 2.0 * designScale + 1.2
+                                        let wh: CGFloat = 2.6 * designScale + 1.4
+                                        let rect = CGRect(x: wx - ww / 2, y: wy - wh / 2, width: ww, height: wh)
+                                        if win.lit {
+                                            let a: CGFloat = flickerWindow
+                                                ? 0.55 + 0.45 * sin(t * win.speed + win.phase)
+                                                : 0.75
+                                            context.fill(Path(rect), with: .color(layer.windowColor.opacity(Double(max(0.18, a)))))
+                                        } else {
+                                            context.fill(Path(rect), with: .color(Color(hex: 0x05030A).opacity(0.7)))
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                        drawLayer(Skylines.far, flickerWindow: false)
+                        drawLayer(Skylines.mid, flickerWindow: true)
+
+                        // ——— The Battle Tower itself (center, hero spire)
+                        let towerBaseW = wF * 0.185
+                        let towerX = wF * 0.5
+                        let t1 = 120 * designScale, t2 = 88 * designScale, t3 = 64 * designScale
+                        let base1 = horizonF, base2 = horizonF - t1, base3 = horizonF - t1 - t2
+                        var tower = Path()
+                        tower.addRect(CGRect(x: towerX - towerBaseW / 2, y: base2, width: towerBaseW, height: t1))
+                        let w2 = towerBaseW * 0.72
+                        tower.addRect(CGRect(x: towerX - w2 / 2, y: base3, width: w2, height: t2))
+                        let w3 = towerBaseW * 0.48
+                        tower.addRect(CGRect(x: towerX - w3 / 2, y: base3 - t3, width: w3, height: t3))
+                        // crown tiers
+                        let w4 = towerBaseW * 0.26
+                        tower.addRect(CGRect(x: towerX - w4 / 2, y: base3 - t3 - 26 * designScale, width: w4, height: 26 * designScale))
+                        context.fill(tower, with: .color(Color(hex: 0x0C0918)))
+
+                        // gold pinstripes on the tower edges
+                        var pinstripes = Path()
+                        pinstripes.move(to: CGPoint(x: towerX - towerBaseW / 2 + 3, y: base2 + 6))
+                        pinstripes.addLine(to: CGPoint(x: towerX - towerBaseW / 2 + 3, y: base1))
+                        pinstripes.move(to: CGPoint(x: towerX + towerBaseW / 2 - 3, y: base2 + 6))
+                        pinstripes.addLine(to: CGPoint(x: towerX + towerBaseW / 2 - 3, y: base1))
+                        pinstripes.move(to: CGPoint(x: towerX - w2 / 2 + 2, y: base3 + 4))
+                        pinstripes.addLine(to: CGPoint(x: towerX - w2 / 2 + 2, y: base2))
+                        pinstripes.move(to: CGPoint(x: towerX + w2 / 2 - 2, y: base3 + 4))
+                        pinstripes.addLine(to: CGPoint(x: towerX + w2 / 2 - 2, y: base2))
+                        context.stroke(pinstripes, with: .color(Color.towerGold.opacity(0.5)), style: StrokeStyle(lineWidth: 1.4))
+
+                        // spire + antenna
+                        let spireTop = base3 - t3 - 26 * designScale - 88 * designScale
+                        var spire = Path()
+                        spire.move(to: CGPoint(x: towerX, y: spireTop))
+                        spire.addLine(to: CGPoint(x: towerX - w4 * 0.42, y: base3 - t3 - 26 * designScale))
+                        spire.addLine(to: CGPoint(x: towerX + w4 * 0.42, y: base3 - t3 - 26 * designScale))
+                        spire.closeSubpath()
+                        context.fill(spire, with: .color(Color(hex: 0x0C0918)))
+                        var antenna = Path()
+                        antenna.move(to: CGPoint(x: towerX, y: spireTop))
+                        antenna.addLine(to: CGPoint(x: towerX, y: spireTop - 22 * designScale))
+                        context.stroke(antenna, with: .color(Color(hex: 0x0C0918)), style: StrokeStyle(lineWidth: 2.4))
+
+                        let tip = CGPoint(x: towerX, y: spireTop - 22 * designScale)
+
+                        // ——— Beacon: rotating searchlight fan from the spire tip
+                        let sweep = CGFloat(sin(t * 0.34)) * 0.62
+                        for sign in [CGFloat(-1), CGFloat(1)] {
+                            let ang = sweep * sign
+                            var beam = Path()
+                            beam.move(to: tip)
+                            let spread: CGFloat = 0.16
+                            beam.addLine(to: CGPoint(x: tip.x + sin(ang - spread) * hF * 0.9, y: tip.y - cos(ang - spread) * hF * 0.9))
+                            beam.addLine(to: CGPoint(x: tip.x + sin(ang + spread) * hF * 0.9, y: tip.y - cos(ang + spread) * hF * 0.9))
+                            beam.closeSubpath()
+                            context.blendMode = .plusLighter
+                            context.fill(beam, with: .color(Color(hex: 0xFFE98A).opacity(0.16)))
+                            context.blendMode = .normal
+                        }
+
+                        // tower windows (hero grid, warm gold)
+                        let towerWinCols = 3
+                        var tierIdx = 0
+                        for (tw, tBase, tH) in [(towerBaseW, base2, t1), (w2, base3, t2), (w3, base3 - t3, t3)] as [(CGFloat, CGFloat, CGFloat)] {
+                            tierIdx += 1
+                            let cols = tierIdx == 1 ? 4 : (tierIdx == 2 ? 3 : 2)
+                            let rows = max(2, Int(tH / 26))
+                            for c in 0..<cols {
+                                for r in 0..<rows {
+                                    let rngV = Double((c * 37 + r * 61 + tierIdx * 13) % 97) / 97.0
+                                    if rngV < 0.30 { continue } // some dark
+                                    let phase = CGFloat(rngV * 6.2832)
+                                    let a = 0.6 + 0.4 * sin(t * 0.9 + phase)
+                                    let wwx: CGFloat = 5 * designScale
+                                    let hwx: CGFloat = 7 * designScale
+                                    let wx = towerX - tw / 2 + tw * (CGFloat(c) + 0.5) / CGFloat(cols)
+                                    let wy = tBase + tH * (CGFloat(r) + 0.6) / CGFloat(rows)
+                                    context.fill(Path(CGRect(x: wx - wwx / 2, y: wy - hwx / 2, width: wwx, height: hwx)),
+                                                 with: .color(Color(hex: 0xFFD97A).opacity(Double(max(0.25, a)))))
+                                }
+                            }
+                        }
+                        _ = towerWinCols
+
+                        // the beacon orb on the spire tip — white-hot
+                        let orbR = 5.2 * designScale * (1 + 0.3 * sin(t * 2.1))
+                        var orb = Path()
+                        orb.addEllipse(in: CGRect(x: tip.x - orbR, y: tip.y - orbR, width: orbR * 2, height: orbR * 2))
+                        context.blendMode = .plusLighter
+                        context.fill(orb, with: .color(Color(hex: 0xFFF6C8)))
+                        let halo = orbR * 4.4
+                        var haloPath = Path()
+                        haloPath.addEllipse(in: CGRect(x: tip.x - halo, y: tip.y - halo, width: halo * 2, height: halo * 2))
+                        let haloGrad = Gradient(stops: [
+                            .init(color: Color(hex: 0xFFE98A).opacity(0.75), location: 0.0),
+                            .init(color: Color(hex: 0xFFE98A).opacity(0.0), location: 1.0),
+                        ])
+                        context.fill(haloPath, with: .radialGradient(haloGrad, center: tip, startRadius: 0, endRadius: halo))
+                        context.blendMode = .normal
+
+                        // ——— Flanking rooftop searchlights (slow counter-sweeps)
+                        for side in [CGFloat(-1), CGFloat(1)] {
+                            let base = CGPoint(x: towerX + side * wF * 0.36, y: horizonF - 120 * designScale)
+                            let ang = CGFloat(sin(t * 0.22 + (side > 0 ? 1.7 : 0))) * 0.5
+                            var beam = Path()
+                            beam.move(to: base)
+                            let spread: CGFloat = 0.09
+                            beam.addLine(to: CGPoint(x: base.x + sin(ang * side - spread) * hF, y: base.y - abs(cos(ang * side - spread)) * hF))
+                            beam.addLine(to: CGPoint(x: base.x + sin(ang * side + spread) * hF, y: base.y - abs(cos(ang * side + spread)) * hF))
+                            beam.closeSubpath()
+                            context.blendMode = .plusLighter
+                            context.fill(beam, with: .color(Color(hex: 0xBFE6FF).opacity(0.10)))
+                            context.blendMode = .normal
+                        }
+
+                        // ——— Ground haze at the skyline base
+                        let hazeH: CGFloat = 60 * designScale
+                        let haze = Gradient(stops: [
+                            .init(color: Color(hex: 0xE9A83F).opacity(0.0), location: 0.0),
+                            .init(color: Color(hex: 0xE9A83F).opacity(0.35), location: 0.55),
+                            .init(color: Color(hex: 0xE9A83F).opacity(0.0), location: 1.0),
+                        ])
+                        var hazeRect = Path()
+                        hazeRect.addRect(CGRect(x: 0, y: horizonF - hazeH / 2, width: wF, height: hazeH))
+                        context.fill(hazeRect, with: .linearGradient(haze, startPoint: CGPoint(x: 0, y: horizonF - hazeH / 2), endPoint: CGPoint(x: 0, y: horizonF + hazeH / 2)))
+                    }
+                }
+
+                // Bottom vignette so UI stays readable
+                LinearGradient(colors: [.clear, Color.black.opacity(0.28), Color.black.opacity(0.72)], startPoint: .top, endPoint: .bottom)
+                    .opacity(0.9)
+            }
+        }
+        .ignoresSafeArea()
+        .allowsHitTesting(false)
+    }
+}
+
+// MARK: - Luxury Art-Deco Title Screen (Procedural City of Gold backdrop)
 
 public struct TitleScreenView: View {
     @ObservedObject var store: GameStore
@@ -162,12 +503,7 @@ public struct TitleScreenView: View {
 
     public var body: some View {
         ZStack {
-            LinearGradient(
-                colors: [Color.black.opacity(0.30), Color.black.opacity(0.10), Color.black.opacity(0.82)],
-                startPoint: .top,
-                endPoint: .bottom
-            )
-            .ignoresSafeArea()
+            ArtDecoCityBackdrop()
 
             GoldEmberField()
 
@@ -189,9 +525,9 @@ public struct TitleScreenView: View {
                         }
                     }
                     Spacer()
-                    Text("APPLE METAL · 60 FPS")
-                        .font(.system(size: 8, weight: .black, design: .monospaced))
-                        .tracking(1.6)
+                    Text("AUREL PROVINCE · EST. THE FIRST ROLL")
+                        .font(.system(size: 7, weight: .bold, design: .monospaced))
+                        .tracking(1.4)
                         .foregroundColor(.white.opacity(0.62))
                         .padding(.horizontal, 9)
                         .padding(.vertical, 4)
@@ -249,11 +585,20 @@ public struct TitleScreenView: View {
 
                     Text("Bond with your Vice · Roll 1–100 · Ascend 10 gilded floors")
                         .font(.system(size: 11, weight: .medium))
-                        .foregroundColor(Color(hex: 0xFFC46B).opacity(0.9))
+                        .foregroundColor(Color(hex: 0xFFC46B).opacity(0.95))
                         .multilineTextAlignment(.center)
                 }
 
                 Spacer()
+
+                // How to enter — three plaques
+                HStack(spacing: 8) {
+                    howToPlaque(num: "Ⅰ", title: "REGISTER", detail: "Sign the Registry first")
+                    howToPlaque(num: "Ⅱ", title: "ROLL", detail: "1–100 for your Vice")
+                    howToPlaque(num: "Ⅲ", title: "ASCEND", detail: "10 gilded floors")
+                }
+                .padding(.horizontal, 18)
+                .padding(.bottom, 10)
 
                 // NPC cast strip — strictly the 7 user-given characters
                 ScrollView(.horizontal, showsIndicators: false) {
@@ -357,7 +702,7 @@ public struct TitleScreenView: View {
                 VStack(spacing: 0) {
                     GoldLiveWireTicker()
                     HStack {
-                        Text("v5.7 · BUILD 57")
+                        Text("v5.8 · BUILD 58")
                             .font(.system(size: 7, weight: .bold, design: .monospaced))
                             .foregroundColor(.white.opacity(0.4))
                         Spacer()
@@ -377,6 +722,30 @@ public struct TitleScreenView: View {
         .sheet(isPresented: $showRegistry) {
             AdminRegistryView(store: store)
         }
+    }
+
+    private func howToPlaque(num: String, title: String, detail: String) -> some View {
+        VStack(spacing: 3) {
+            Text(num)
+                .font(.system(size: 12, weight: .black, design: .serif))
+                .foregroundColor(.towerGold)
+            Text(title)
+                .font(.system(size: 9, weight: .black, design: .monospaced))
+                .tracking(1.4)
+                .foregroundColor(.white.opacity(0.92))
+            Text(detail)
+                .font(.system(size: 6.5, weight: .medium))
+                .foregroundColor(.white.opacity(0.5))
+                .multilineTextAlignment(.center)
+                .lineLimit(2)
+                .minimumScaleFactor(0.8)
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, 7)
+        .padding(.horizontal, 4)
+        .background(Color.black.opacity(0.62))
+        .clipShape(RoundedRectangle(cornerRadius: 12))
+        .overlay(RoundedRectangle(cornerRadius: 12).stroke(Color.towerGold.opacity(0.4), lineWidth: 1))
     }
 }
 
@@ -538,7 +907,7 @@ public struct SetupWizardView: View {
                 .foregroundColor(.white.opacity(0.65))
                 .multilineTextAlignment(.center)
 
-            TextField("Battle Tower username (e.g. Radiance)", text: $username)
+            TextField("Battle Tower username", text: $username)
                 .textFieldStyle(.plain)
                 .font(.system(size: 17, weight: .bold))
                 .foregroundColor(.white)
@@ -549,7 +918,7 @@ public struct SetupWizardView: View {
                 .overlay(RoundedRectangle(cornerRadius: 12).stroke(Color.towerGold.opacity(0.5), lineWidth: 1.2))
                 .frame(maxWidth: 430)
 
-            TextField("Legal name (e.g. Akshaj Iyengar)", text: $legalName)
+            TextField("Legal name (first and last)", text: $legalName)
                 .textFieldStyle(.plain)
                 .font(.system(size: 17, weight: .bold))
                 .foregroundColor(.white)
@@ -584,7 +953,7 @@ public struct SetupWizardView: View {
                     Text("TERMS OF REGISTRATION & CONDITIONS")
                         .font(.system(size: 10, weight: .black, design: .monospaced))
                         .tracking(1.2)
-                        .foregroundColor(.towerGold)
+                        .foregroundColor(.white.opacity(0.82))
                     Spacer()
                     Text("26 SECTIONS")
                         .font(.system(size: 8, weight: .bold, design: .monospaced))
@@ -596,13 +965,13 @@ public struct SetupWizardView: View {
                             .font(.system(size: 10, weight: .black, design: .monospaced))
                             .foregroundColor(.white.opacity(0.85))
                         Text("EFFECTIVE: UPON YOUR SIGNATURE · APPLIES TO EVERY CITIZEN · SURVIVES SAVE DELETION (§24)")
-                            .font(.system(size: 7, weight: .bold, design: .monospaced))
-                            .foregroundColor(.towerGold.opacity(0.8))
+                            .font(.system(size: 7, weight: .semibold, design: .monospaced))
+                            .foregroundColor(.white.opacity(0.55))
                         ForEach(legalTermsDocument, id: \.self) { clause in
                             Text(clause)
                                 .font(.system(size: 8.5))
-                                .foregroundColor(clause.hasPrefix("§19") || clause.hasPrefix("§20") ? Color(hex: 0xFFD86B) : .white.opacity(0.78))
-                                .fontWeight(clause.hasPrefix("§19") || clause.hasPrefix("§20") ? .bold : .regular)
+                                .fontWeight(.regular)
+                                .foregroundColor(.white.opacity(0.78))
                                 .fixedSize(horizontal: false, vertical: true)
                         }
                         Text("— END OF DOCUMENT · SIGN BELOW —")
@@ -626,7 +995,7 @@ public struct SetupWizardView: View {
                         Image(systemName: agreed ? "checkmark.square.fill" : "square")
                             .font(.system(size: 20, weight: .bold))
                             .foregroundColor(agreed ? .towerGold : .white.opacity(0.4))
-                        Text("I HAVE READ, UNDERSTOOD AND AGREE TO ALL 26 SECTIONS — INCLUDING §19 (ADMINISTRATIVE TRANSFER) AND §20 (THE OWNER'S VOICE).")
+                        Text("I HAVE READ, UNDERSTOOD AND AGREE TO ALL TWENTY-SIX (26) SECTIONS OF THE REGISTRY DOCUMENT.")
                             .font(.system(size: 9, weight: .bold))
                             .foregroundColor(agreed ? .white : .white.opacity(0.6))
                             .multilineTextAlignment(.leading)
@@ -816,7 +1185,7 @@ public struct SetupWizardView: View {
                 HStack(spacing: 14) {
                     FakemonAvatar(speciesID: selectedID, size: 54)
                     VStack(alignment: .leading, spacing: 3) {
-                        Text("\(username.trimmingCharacters(in: .whitespaces).isEmpty ? "Akshaj" : username) · \(sp.name)")
+                        Text("\(username.trimmingCharacters(in: .whitespaces).isEmpty ? "New Legend" : username) · \(sp.name)")
                             .font(.system(size: 14, weight: .black))
                             .foregroundColor(.white)
                         Text("HP \(st.maxHP) · ATK \(st.atk) · DEF \(st.def) · SPD \(st.spd)")
@@ -844,6 +1213,8 @@ public struct AdminRegistryView: View {
 
     @State private var seniorSignature: String = ""
     @State private var registrantSignature: String = ""
+    @State private var partyTwoSignature: String = ""
+    @State private var ownerSignature: String = ""
     @State private var notice: String? = nil
 
     private var longDate: DateFormatter {
@@ -908,6 +1279,7 @@ public struct AdminRegistryView: View {
                                 transferCard(transfer)
                                 actionSection(transfer)
                                 covenantSection(save, transfer: transfer)
+                                inPersonSignatureSection(save)
                             } else {
                                 noTransferCard
                             }
@@ -935,6 +1307,10 @@ public struct AdminRegistryView: View {
                     .padding(.bottom, 26)
                 }
             }
+        }
+        .onAppear {
+            if partyTwoSignature.isEmpty { partyTwoSignature = store.save?.partyTwoSignature ?? "" }
+            if ownerSignature.isEmpty { ownerSignature = store.save?.ownerSignature ?? "" }
         }
     }
 
@@ -1061,6 +1437,94 @@ public struct AdminRegistryView: View {
         .background(Color(hex: 0x14101F))
         .clipShape(RoundedRectangle(cornerRadius: 14))
         .overlay(RoundedRectangle(cornerRadius: 14).stroke(Color.towerGold.opacity(0.4), lineWidth: 1.2))
+    }
+
+    /// In-person execution blocks for Party 2 (Developer a.k.a. "Senior") and THE OWNER.
+    /// Typing here IS the signature (§21); stamping re-issues the Covenant PDF with these applied.
+    @ViewBuilder
+    private func inPersonSignatureSection(_ save: GameSaveState) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack(spacing: 8) {
+                Image(systemName: "signature")
+                    .foregroundColor(.towerGold)
+                Text("EXECUTION IN PERSON — PARTY 2 & THE OWNER")
+                    .font(.system(size: 9, weight: .black, design: .monospaced))
+                    .foregroundColor(.towerGold)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.7)
+            }
+            Text("Typing a name here IS the signature (§21). Stamping saves it into the Execution Copy and re-issues the PDF — the same file you share via Files → On My iPhone → Battle Tower.")
+                .font(.system(size: 8))
+                .foregroundColor(.white.opacity(0.55))
+                .fixedSize(horizontal: false, vertical: true)
+
+            inPersonSignatureField(
+                label: "PARTY 2 · DEVELOPER — ARNAV KOCHAR a.k.a. SENIOR",
+                placeholder: "Type Party 2's / the Developer's signature",
+                text: $partyTwoSignature,
+                stamped: save.partyTwoSignature,
+                stampedAt: save.partyTwoSignedAt
+            )
+            inPersonSignatureField(
+                label: "THE OWNER · OPTIONAL COUNTERSIGN",
+                placeholder: "Type THE OWNER's countersign",
+                text: $ownerSignature,
+                stamped: save.ownerSignature,
+                stampedAt: save.ownerSignedAt
+            )
+
+            Button("Stamp & Re-Issue the Covenant PDF") {
+                SoundManager.shared.playClick()
+                store.stampCovenantSignatures(partyTwo: partyTwoSignature, owner: ownerSignature)
+                notice = "Stamped into the Execution Copy. Files → On My iPhone → Battle Tower."
+            }
+            .buttonStyle(GoldGradientButtonStyle())
+        }
+        .padding(14)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Color(hex: 0x14101F))
+        .clipShape(RoundedRectangle(cornerRadius: 14))
+        .overlay(RoundedRectangle(cornerRadius: 14).stroke(Color.towerGold.opacity(0.4), lineWidth: 1.2))
+    }
+
+    private func inPersonSignatureField(label: String, placeholder: String, text: Binding<String>, stamped: String?, stampedAt: Date?) -> some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text(label)
+                .font(.system(size: 7.5, weight: .black, design: .monospaced))
+                .foregroundColor(.white.opacity(0.6))
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
+            TextField(placeholder, text: text)
+                .textFieldStyle(.plain)
+                .font(.system(size: 18, weight: .medium, design: .serif).italic())
+                .foregroundColor(Color(hex: 0xFFE69A))
+                .autocorrectionDisabled()
+                .padding(.horizontal, 12)
+                .padding(.top, 6)
+                .padding(.bottom, 4)
+            Rectangle()
+                .fill(Color.towerGold.opacity(0.6))
+                .frame(height: 1.5)
+                .padding(.horizontal, 12)
+            HStack {
+                Text(stamped != nil ? "STAMPED ✓" : "UNSIGNED")
+                    .font(.system(size: 7, weight: .black, design: .monospaced))
+                    .foregroundColor(stamped != nil ? Color(hex: 0x52E594) : .white.opacity(0.4))
+                if let stamped, let stampedAt {
+                    Text("· \(stamped) · \(longDate.string(from: stampedAt))")
+                        .font(.system(size: 7, weight: .semibold))
+                        .foregroundColor(.white.opacity(0.45))
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.75)
+                }
+                Spacer()
+            }
+            .padding(.horizontal, 12)
+            .padding(.bottom, 2)
+        }
+        .background(Color.white.opacity(0.05))
+        .clipShape(RoundedRectangle(cornerRadius: 12))
+        .overlay(RoundedRectangle(cornerRadius: 12).stroke(stamped != nil ? Color(hex: 0x52E594).opacity(0.5) : Color.towerGold.opacity(0.3), lineWidth: 1))
     }
 
     private var noTransferCard: some View {

@@ -308,13 +308,17 @@ public enum RegistryContract {
                               scripted: save.signature,
                               dateText: longDate.string(from: registered))
             y += 8
-            drawSignatureRule(label: "ARNAV KOCHAR a.k.a. “SENIOR” · INCOMING ADMINISTRATOR (to be signed in person)",
-                              scripted: nil,
-                              dateText: "___________________________")
+            drawSignatureRule(label: save.partyTwoSignature == nil
+                                ? "ARNAV KOCHAR a.k.a. “SENIOR” · INCOMING ADMINISTRATOR · PARTY 2 / DEVELOPER (to be signed in person)"
+                                : "ARNAV KOCHAR a.k.a. “SENIOR” · INCOMING ADMINISTRATOR · PARTY 2 / DEVELOPER (signed in person)",
+                              scripted: save.partyTwoSignature,
+                              dateText: save.partyTwoSignedAt.map { longDate.string(from: $0) } ?? "___________________________")
             y += 8
-            drawSignatureRule(label: "THE OWNER · OPTIONAL COUNTERSIGN (silence is also a signature)",
-                              scripted: nil,
-                              dateText: "___________________________")
+            drawSignatureRule(label: save.ownerSignature == nil
+                                ? "THE OWNER · OPTIONAL COUNTERSIGN (silence is also a signature)"
+                                : "THE OWNER · OPTIONAL COUNTERSIGN (signed)",
+                              scripted: save.ownerSignature,
+                              dateText: save.ownerSignedAt.map { longDate.string(from: $0) } ?? "___________________________")
             y += 10
 
             drawFlowing(bodyText("Generated \(longDate.string(from: Date())) entirely on this device from the on-device BATTLE TOWER registry. Nothing about this Covenant leaves the phone unless you share it — and if you share it, it only makes the friendship louder. §26 CONTACT THE OWNER: Penthouse, Battle Tower, City of Gold — by carrier pigeon, nitro supercar, or smoke signal.", size: 7.4, color: UIColor(red: 0.40, green: 0.38, blue: 0.46, alpha: 1)), gap: 4)
