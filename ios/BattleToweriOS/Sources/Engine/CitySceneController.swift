@@ -251,8 +251,16 @@ public final class CitySceneController: NSObject, SCNSceneRendererDelegate {
         (75.5, 88.5, -22.5, -9.5),  // Gilded Vice Row east tower
         (-7.6, -4.9, 46.2, 48.8),   // South welcome-gate pillar west
         (4.9, 7.6, 46.2, 48.8),     // South welcome-gate pillar east
-        (-3.7, -1.5, -293.6, -290.4), // VICE DIMENSION portal pillar west
-        (1.5, 3.7, -293.6, -290.4)    // VICE DIMENSION portal pillar east
+        (-3.7, -1.5, -397.6, -394.4), // VICE DIMENSION portal pillar west
+        (1.5, 3.7, -397.6, -394.4),   // VICE DIMENSION portal pillar east
+        (242, 254, -187.5, -176.5),   // PIRATE'S COVE hold
+        (-265, -251, -159, -145),     // SENIOR'S VILLA estate
+        (165.9, 170.1, 210.9, 213.1), // ANIKA SPEEDWAY EXT pillar west
+        (189.9, 194.1, 210.9, 213.1), // ANIKA SPEEDWAY EXT pillar east
+        (-198.9, -193.1, 229.4, 234.6),// GONE FISHING shack
+        (291.5, 304.5, 56, 68),       // THE BLACK MARKET main
+        (305, 311, 67, 73),           // THE BLACK MARKET annex
+        (-325.5, -310.5, -24.5, -11.5)// VICE MINE 7 pit
     ]
 
     public init(store: GameStore) {
@@ -1015,6 +1023,11 @@ public final class CitySceneController: NSObject, SCNSceneRendererDelegate {
         buildPlainsPortal()
         buildPlainsClouds()
 
+        // ————— PUBG-style loot districts + drops + wilderness folk
+        buildPOIZones()
+        spawnPlainsCrowd()
+        spawnPlainsGuards()
+
         // Player & Companion nodes
         playerNode.addChildNode(playerBodyNode)
         playerBodyNode.addChildNode(playerWeaponSlot)
@@ -1201,6 +1214,15 @@ public final class CitySceneController: NSObject, SCNSceneRendererDelegate {
     private var plainsClouds: [SCNNode] = []
     private var wildsTick: Double = 0
     private let plainsCloudSpeed: Float = 1.35
+    private var plainsCrowd: [CrowdWalker] = []
+    private var supplyPlane: SCNNode? = nil
+    private var supplyRouteFrom = SCNVector3(0, 0, 0)
+    private var supplyRouteTo = SCNVector3(0, 0, 0)
+    private var supplyDropPoint: SCNVector3? = nil
+    private var supplyCrate: SCNNode? = nil
+    private var supplyBeam: SCNNode? = nil
+    private var supplyCrateVelY: Float = 0
+    private var supplyNextDropAt: Double = 25
 
     /// Chunky 24×24 grass-pixel noise — stretched across the continent, it reads as Minecraft savanna.
     private static func makeGrassImage() -> UIImage {
@@ -1230,7 +1252,7 @@ public final class CitySceneController: NSObject, SCNSceneRendererDelegate {
         grassMat.diffuse.contents = Self.makeGrassImage()
         grassMat.roughness.contents = 0.92
         grassMat.metalness.contents = 0.0
-        let ground = SCNNode(geometry: SCNBox(width: 672, height: 0.2, length: 672, chamferRadius: 0))
+        let ground = SCNNode(geometry: SCNBox(width: 960, height: 0.2, length: 960, chamferRadius: 0))
         ground.geometry?.materials = [grassMat]
         ground.position = SCNVector3(0, -0.105, 0)
         scene.rootNode.addChildNode(ground)
@@ -1254,8 +1276,8 @@ public final class CitySceneController: NSObject, SCNSceneRendererDelegate {
         let poppyGold = pbrMat(hex: 0xFDE047, emission: 0xA16207, roughness: 0.5)
 
         let chunk: Float = 24
-        let minCell = -14  // ±336 on a 24u grid
-        let maxCell = 13
+        let minCell = -19  // ±448 on a 24u grid
+        let maxCell = 18
         for gx in minCell...maxCell {
             for gz in minCell...maxCell {
                 let cx = Float(gx) * chunk + chunk / 2
@@ -1338,7 +1360,7 @@ public final class CitySceneController: NSObject, SCNSceneRendererDelegate {
     /// The fixed landmark at the far north edge — pure ceremonial portal-poking.
     private func buildPlainsPortal() {
         let portal = SCNNode()
-        portal.position = SCNVector3(0, 0, -292)
+        portal.position = SCNVector3(0, 0, -396)
         let obsidian = pbrMat(hex: 0x14101F, metalness: 0.1, roughness: 0.35, emission: 0x7C3AED)
         for px in [Float(-2.6), Float(2.6)] {
             let pillar = SCNNode(geometry: SCNBox(width: 1.5, height: 6.4, length: 1.5, chamferRadius: 0.2))
@@ -1358,7 +1380,7 @@ public final class CitySceneController: NSObject, SCNSceneRendererDelegate {
         inner.position = SCNVector3(0, 3.35, 0)
         portal.addChildNode(inner)
         scene.rootNode.addChildNode(portal)
-        addSign("THE VICE DIMENSION", "LICENSED VICES ONLY — DO NOT ENTER", bg: 0x14101F, border: 0x7C3AED, pos: SCNVector3(0, 2.0, -289.1), rotY: 0, w: 6.6, h: 1.5)
+        addSign("THE VICE DIMENSION", "LICENSED VICES ONLY — DO NOT ENTER", bg: 0x14101F, border: 0x7C3AED, pos: SCNVector3(0, 2.0, -393.1), rotY: 0, w: 6.6, h: 1.5)
     }
 
     /// Sixteen slab clouds drifting east, wrapping forever — the blocky sky stays stocked.
@@ -1395,6 +1417,345 @@ public final class CitySceneController: NSObject, SCNSceneRendererDelegate {
         for cloud in plainsClouds {
             cloud.position.x += plainsCloudSpeed * fdt
             if cloud.position.x > 340 { cloud.position.x = -340 }
+        }
+    }
+
+    // MARK: - PUBG-Style: POI loot districts, supply drops, wilderness folk
+
+    private static let plainsSpots: [(Float, Float)] = [
+        (248, -174), (236, -190), (180, 204), (192, 220), (-258, -146),
+        (-246, -160), (-188, 222), (-176, 236), (298, 56), (288, 74),
+        (-318, -12), (-306, -28), (118, -318), (128, -336), (-58, 320), (-46, 334)
+    ]
+
+    private func spawnPlainsCrowd() {
+        let palettes: [BlockyAvatar.Palette] = [.classic, .crimson, .teal, .cityGold, .guest]
+        for i in 0..<10 {
+            let spot = Self.plainsSpots[i * 3 % Self.plainsSpots.count]
+            let target = Self.plainsSpots[(i * 7 + 5) % Self.plainsSpots.count]
+            let handle = BlockyAvatar.makeHandle(palette: palettes[i % palettes.count])
+            handle.root.position = SCNVector3(spot.0, 0, spot.1)
+            handle.root.eulerAngles.y = Float.random(in: 0...(2.0 * .pi))
+            scene.rootNode.addChildNode(handle.root)
+            plainsCrowd.append(CrowdWalker(node: handle.root,
+                                           leftArm: handle.leftArm,
+                                           rightArm: handle.rightArm,
+                                           leftLeg: handle.leftLeg,
+                                           rightLeg: handle.rightLeg,
+                                           x: spot.0, z: spot.1,
+                                           tx: target.0, tz: target.1,
+                                           speed: Float.random(in: 1.5...2.3),
+                                           phase: Float.random(in: 0...6.28),
+                                           stuck: 0))
+        }
+    }
+
+    private func updatePlainsCrowd(_ fdt: Float) {
+        if plainsCrowd.isEmpty { return }
+        for i in plainsCrowd.indices {
+            var c = plainsCrowd[i]
+            var dx = c.tx - c.x
+            var dz = c.tz - c.z
+            let dist = (dx * dx + dz * dz).squareRoot()
+            if dist < 0.7 {
+                let t = Self.plainsSpots[Int.random(in: 0..<Self.plainsSpots.count)]
+                c.tx = t.0
+                c.tz = t.1
+                plainsCrowd[i] = c
+                continue
+            }
+            let inv = 1.0 / dist
+            dx *= inv
+            dz *= inv
+            let step = c.speed * fdt
+            let nx0 = c.x + dx * step
+            let nz0 = c.z + dz * step
+            let clamped = clampedPosition(x: nx0, z: nz0)
+            if clamped.x != nx0 || clamped.z != nz0 { c.stuck += fdt } else { c.stuck = 0 }
+            if c.stuck > 1.0 {
+                let t = Self.plainsSpots[Int.random(in: 0..<Self.plainsSpots.count)]
+                c.tx = t.0
+                c.tz = t.1
+                c.stuck = 0
+            }
+            c.x = clamped.x
+            c.z = clamped.z
+            c.phase += step * 2.9
+            let swing = sin(c.phase * 2.0) * 0.62
+            c.node.position = SCNVector3(c.x, Float(sin(c.phase * 4.0) * 0.03), c.z)
+            c.node.eulerAngles.y = Float(atan2(Double(dx), Double(dz)))
+            c.leftLeg.eulerAngles.x = swing
+            c.rightLeg.eulerAngles.x = -swing
+            c.leftArm.eulerAngles.x = -swing * 0.8
+            c.rightArm.eulerAngles.x = swing * 0.8
+            plainsCrowd[i] = c
+        }
+    }
+
+    /// Two silent guard pairs posted at the hottest districts (unnamed, cosmetic — the 7 canon NPCs stay untouched).
+    private func spawnPlainsGuards() {
+        let posts: [(Float, Float, Float, UInt32)] = [ // x, z, facingYaw, torsoHex
+            (291.5, 49.5, 0.3, 0x2A1B3D), (304.5, 74.5, 3.4, 0x2A1B3D),
+            (-265.5, -142.0, 0.6, 0xF4CF6A), (-250.5, -162.0, 2.6, 0xF4CF6A),
+        ]
+        for (px, pz, yaw, hex) in posts {
+            let handle = BlockyAvatar.makeHandle(palette: BlockyAvatar.Palette(skinHex: 0xF5CD30, torsoHex: hex, pantsHex: 0x241A38, trimHex: 0x111827))
+            handle.root.position = SCNVector3(px, 0, pz)
+            handle.root.eulerAngles.y = yaw
+            scene.rootNode.addChildNode(handle.root)
+        }
+    }
+
+    private func poiBox(x: Float, z: Float, w: CGFloat, h: CGFloat, d: CGFloat, hex: UInt32, emission: UInt32? = nil, yBase: Float = 0) {
+        let node = SCNNode(geometry: SCNBox(width: w, height: h, length: d, chamferRadius: 0.22))
+        node.geometry?.materials = [pbrMat(hex: hex, metalness: 0.08, roughness: 0.6, emission: emission)]
+        node.position = SCNVector3(x, yBase + Float(h) / 2, z)
+        node.castsShadow = true
+        scene.rootNode.addChildNode(node)
+    }
+
+    private func poiRoof(x: Float, z: Float, w: CGFloat, d: CGFloat, y: Float, hex: UInt32) {
+        let node = SCNNode(geometry: SCNBox(width: w + 1.1, height: 1.5, length: d + 1.1, chamferRadius: 0.08))
+        node.geometry?.materials = [pbrMat(hex: hex, roughness: 0.7)]
+        node.position = SCNVector3(x, y + 0.75, z)
+        scene.rootNode.addChildNode(node)
+    }
+
+    private func addAmberCrate(x: Float, z: Float) {
+        let crate = SCNNode(geometry: SCNBox(width: 1.3, height: 1.0, length: 1.3, chamferRadius: 0.1))
+        crate.geometry?.materials = [pbrMat(hex: 0xB45309, metalness: 0.45, roughness: 0.35, emission: 0x2A1503)]
+        crate.position = SCNVector3(x, 0.5, z)
+        let trim = SCNNode(geometry: SCNBox(width: 1.36, height: 0.24, length: 1.36, chamferRadius: 0.05))
+        trim.geometry?.materials = [pbrMat(hex: 0xF4CF6A, metalness: 0.85, roughness: 0.2, emission: 0x332401)]
+        trim.position = SCNVector3(0, 0.16, 0)
+        crate.addChildNode(trim)
+        scene.rootNode.addChildNode(crate)
+    }
+
+    /// Eight named drop districts scattered across the plains — buildings, signs, amber crates, colliders.
+    private func buildPOIZones() {
+        // 1) PIRATE'S COVE — bleached hoard at the eastern shoals
+        poiBox(x: 248, z: -182, w: 12, h: 8, d: 10, hex: 0xD8B06A)
+        poiRoof(x: 248, z: -182, w: 12, d: 10, y: 8, hex: 0x5B3A1E)
+        poiBox(x: 255.5, z: -175.5, w: 3.2, h: 2.2, d: 3.0, hex: 0x8B5A2B)
+        addSign("PIRATE'S COVE", "FREE ₽ FOR THE BOLD", bg: 0x5B3A1E, border: 0xFDE68A, pos: SCNVector3(248, 7.0, -176.9), rotY: 0, w: 9.4, h: 1.8)
+        addAmberCrate(x: 250.5, z: -173.5)
+
+        // 2) SENIOR'S VILLA — gold estate, his radiance resides here
+        poiBox(x: -258, z: -152, w: 14, h: 12, d: 14, hex: 0xF4CF6A, emission: 0x241A02)
+        poiRoof(x: -258, z: -152, w: 14, d: 14, y: 12, hex: 0xB45309)
+        poiBox(x: -250, z: -146, w: 2.4, h: 1.6, d: 8, hex: 0x2F5233)
+        poiBox(x: -266, z: -146, w: 2.4, h: 1.6, d: 8, hex: 0x2F5233)
+        addSign("SENIOR'S VILLA", "HIS RADIANCE RESIDES HERE", bg: 0x111827, border: 0xF4CF6A, pos: SCNVector3(-258, 8.2, -144.9), rotY: 0, w: 9.6, h: 1.8)
+        addAmberCrate(x: -253.5, z: -143.5)
+
+        // 3) ANIKA SPEEDWAY EXT. — drag gate on the eastern road out
+        poiBox(x: 168, z: 212, w: 2.2, h: 9, d: 2.2, hex: 0xEF4444, emission: 0x450A0A)
+        poiBox(x: 192, z: 212, w: 2.2, h: 9, d: 2.2, hex: 0xEF4444, emission: 0x450A0A)
+        let gateBeam = SCNNode(geometry: SCNBox(width: 26.5, height: 1.5, length: 1.6, chamferRadius: 0.1))
+        gateBeam.geometry?.materials = [pbrMat(hex: 0x111827, metalness: 0.7, roughness: 0.4, emission: 0xF59E0B)]
+        gateBeam.position = SCNVector3(180, 9.6, 212)
+        scene.rootNode.addChildNode(gateBeam)
+        addSign("ANIKA SPEEDWAY EXT.", "STRAIGHT SHOT TO THE CHASE", bg: 0xEF4444, border: 0x111827, pos: SCNVector3(180, 9.6, 213.0), rotY: 0, w: 10.4, h: 1.4)
+        addAmberCrate(x: 180, z: 204.5)
+
+        // 4) GONE FISHING — the quiet shack nobody talks about
+        poiBox(x: -188, z: 228, w: 16, h: 0.9, d: 6, hex: 0x8B5A2B)
+        poiBox(x: -196, z: 232, w: 5.5, h: 4, d: 5, hex: 0x6B4226)
+        poiRoof(x: -196, z: 232, w: 5.5, d: 5, y: 4, hex: 0x3F2A14)
+        addSign("GONE FISHING", "NO CONTEXT, ONLY CATCH", bg: 0x1E3A5F, border: 0xFDE68A, pos: SCNVector3(-196, 3.4, 234.7), rotY: 0, w: 8.2, h: 1.6)
+        addAmberCrate(x: -183.5, z: 226.5)
+
+        // 5) THE BLACK MARKET — no questions, only vices
+        poiBox(x: 298, z: 62, w: 13, h: 7, d: 12, hex: 0x2A1B3D, emission: 0x0F0518)
+        poiBox(x: 308, z: 70, w: 6, h: 5, d: 6, hex: 0x1E1B4B, emission: 0x7C3AED)
+        poiBox(x: 292, z: 58, w: 4, h: 2.4, d: 4, hex: 0x7C3AED, emission: 0x3B0764)
+        addSign("THE BLACK MARKET", "NO QUESTIONS, ONLY VICES", bg: 0x1E1B4B, border: 0xA78BFA, pos: SCNVector3(298, 5.4, 68.3), rotY: 0, w: 10.6, h: 1.8)
+        addAmberCrate(x: 302.5, z: 55.5)
+
+        // 6) VICE MINE 7 — stacked stone, questionable ore
+        poiBox(x: -318, z: -18, w: 14, h: 5, d: 12, hex: 0x6B7280)
+        poiBox(x: -318, z: -18, w: 9, h: 4.5, d: 8, hex: 0x6B7280, yBase: 5)
+        poiBox(x: -318, z: -18, w: 4.5, h: 4, d: 4, hex: 0x78716C, yBase: 9.5)
+        poiBox(x: -312.5, z: -10.5, w: 2.2, h: 1.6, d: 3.4, hex: 0x334155)
+        addSign("VICE MINE 7", "PAIN ORE, PURE", bg: 0x1F2937, border: 0xFDE68A, pos: SCNVector3(-318, 5.2, -11.9), rotY: 0, w: 8.6, h: 1.7)
+        addAmberCrate(x: -311.5, z: -14.5)
+
+        // 7) POPPY FIELDS — do not sneeze
+        for (px, pz, ps) in [(112.0, -322.0, 1.0), (118.0, -330.0, 1.4), (124.0, -318.0, 0.9), (130.0, -330.0, 1.2), (109.0, -335.0, 1.1), (127.0, -340.0, 1.3)] as [(Float, Float, Float)] {
+            let pop = SCNNode(geometry: SCNBox(width: CGFloat(0.9 * ps), height: CGFloat(1.6 * ps), length: CGFloat(0.9 * ps), chamferRadius: 0.1))
+            pop.geometry?.materials = [pbrMat(hex: 0xEF4444, emission: 0x7F1D1D, roughness: 0.5)]
+            pop.position = SCNVector3(px, Float(0.8 * ps), pz)
+            scene.rootNode.addChildNode(pop)
+        }
+        let pole = SCNNode(geometry: SCNCylinder(radius: 0.14, height: 4.4))
+        pole.geometry?.materials = [pbrMat(hex: 0x4A3222, roughness: 0.9)]
+        pole.position = SCNVector3(122, 2.2, -326)
+        scene.rootNode.addChildNode(pole)
+        addSign("POPPY FIELDS", "DO NOT SNEEZE", bg: 0x7F1D1D, border: 0xFDE68A, pos: SCNVector3(122, 5.6, -326), rotY: 0, w: 7.2, h: 1.6)
+        addAmberCrate(x: 114.5, z: -314.5)
+
+        // 8) CITY OF GOLD OUTSKIRTS — population: you
+        poiBox(x: -66, z: 318, w: 5.5, h: 3.6, d: 5, hex: 0xE5E0D0)
+        poiRoof(x: -66, z: 318, w: 5.5, d: 5, y: 3.6, hex: 0x7C2D12)
+        poiBox(x: -52, z: 322, w: 5, h: 3.2, d: 4.6, hex: 0xD8B06A)
+        poiRoof(x: -52, z: 322, w: 5, d: 4.6, y: 3.2, hex: 0x5B3A1E)
+        poiBox(x: -62, z: 334, w: 4.6, h: 3.4, d: 4.2, hex: 0xC9D6DF)
+        poiRoof(x: -62, z: 334, w: 4.6, d: 4.2, y: 3.4, hex: 0x334155)
+        poiBox(x: -46, z: 331, w: 5.2, h: 3.8, d: 5, hex: 0xE5E0D0)
+        poiRoof(x: -46, z: 331, w: 5.2, d: 5, y: 3.8, hex: 0x7C2D12)
+        addSign("CITY OF GOLD", "OUTSKIRTS — POPULATION: YOU", bg: 0x111827, border: 0xF4CF6A, pos: SCNVector3(-56, 6.4, 316.5), rotY: 0, w: 9.8, h: 1.8)
+        addAmberCrate(x: -44.5, z: 324.5)
+    }
+
+    // ————— Supply drops: the plane, the parachute, the beam, the ₽
+
+    private func spawnSupplyPlane() {
+        guard supplyPlane == nil, supplyCrate == nil else { return }
+        var rng = SplitMix64(seed: UInt64(truncatingIfNeeded: Int64(elapsed * 1000.0)) &+ 0xBADC0FFEE)
+        let drop = SCNVector3(rng.range(-380, 380), 0, rng.range(-380, 380))
+        if abs(drop.x) < 175 && abs(drop.z) < 175 { return } // stay out of the downtown airspace
+        supplyDropPoint = drop
+        let ang = rng.range(0, 6.28)
+        let dx = cos(ang) * 470, dz = sin(ang) * 470
+        supplyRouteFrom = SCNVector3(drop.x - dx, 46, drop.z - dz)
+        supplyRouteTo = SCNVector3(drop.x + dx, 46, drop.z + dz)
+
+        let plane = SCNNode()
+        let dark = pbrMat(hex: 0x15151D, metalness: 0.35, roughness: 0.5)
+        let goldStripe = pbrMat(hex: 0xF4CF6A, metalness: 0.85, roughness: 0.22, emission: 0x2A1E00)
+        let fuselage = SCNNode(geometry: SCNBox(width: 2.6, height: 1.9, length: 11.5, chamferRadius: 0.35))
+        fuselage.geometry?.materials = [dark]
+        plane.addChildNode(fuselage)
+        let nose = SCNNode(geometry: SCNBox(width: 2.1, height: 1.5, length: 2.4, chamferRadius: 0.3))
+        nose.geometry?.materials = [dark]
+        nose.position = SCNVector3(0, -0.1, 6.7)
+        plane.addChildNode(nose)
+        let wing = SCNNode(geometry: SCNBox(width: 13.5, height: 0.35, length: 3.4, chamferRadius: 0.08))
+        wing.geometry?.materials = [dark]
+        wing.position = SCNVector3(0, 0.72, 0.4)
+        plane.addChildNode(wing)
+        let stripe = SCNNode(geometry: SCNBox(width: 2.7, height: 0.4, length: 10.6, chamferRadius: 0.05))
+        stripe.geometry?.materials = [goldStripe]
+        stripe.position = SCNVector3(0, 0.35, 0)
+        plane.addChildNode(stripe)
+        let tailV = SCNNode(geometry: SCNBox(width: 0.3, height: 2.3, length: 1.7, chamferRadius: 0.05))
+        tailV.geometry?.materials = [dark]
+        tailV.position = SCNVector3(0, 1.3, -5.2)
+        plane.addChildNode(tailV)
+        let tailH = SCNNode(geometry: SCNBox(width: 4.6, height: 0.3, length: 1.6, chamferRadius: 0.05))
+        tailH.geometry?.materials = [dark]
+        tailH.position = SCNVector3(0, 0.5, -5.3)
+        plane.addChildNode(tailH)
+        let beacon = SCNNode(geometry: SCNBox(width: 0.5, height: 0.28, length: 0.5, chamferRadius: 0.04))
+        beacon.geometry?.materials = [pbrMat(hex: 0xEF4444, emission: 0xDC2626)]
+        beacon.name = "supplyBeacon"
+        beacon.position = SCNVector3(0, 1.05, 0.4)
+        plane.addChildNode(beacon)
+        plane.position = supplyRouteFrom
+        plane.eulerAngles.y = Float(atan2(Double(dx), Double(dz)))
+        scene.rootNode.addChildNode(plane)
+        supplyPlane = plane
+    }
+
+    private func releaseSupplyCrate(at pos: SCNVector3) {
+        let crate = SCNNode()
+        let body = SCNNode(geometry: SCNBox(width: 1.5, height: 1.2, length: 1.5, chamferRadius: 0.12))
+        body.geometry?.materials = [pbrMat(hex: 0xB45309, metalness: 0.4, roughness: 0.35, emission: 0x2A1503)]
+        crate.addChildNode(body)
+        let trim = SCNNode(geometry: SCNBox(width: 1.56, height: 0.26, length: 1.56, chamferRadius: 0.05))
+        trim.geometry?.materials = [pbrMat(hex: 0xF4CF6A, metalness: 0.85, roughness: 0.2, emission: 0x332401)]
+        trim.position = SCNVector3(0, 0.12, 0)
+        crate.addChildNode(trim)
+        // The parachute — every drop wears one
+        let canopy = SCNNode(geometry: SCNCone(radius: 1.9, height: 0.9))
+        let canopyMat = SCNMaterial()
+        canopyMat.lightingModel = .constant
+        canopyMat.diffuse.contents = UIColor(white: 0.95, alpha: 0.92)
+        canopy.geometry?.materials = [canopyMat]
+        canopy.position = SCNVector3(0, 2.15, 0)
+        canopy.name = "canopy"
+        crate.addChildNode(canopy)
+        crate.position = pos
+        scene.rootNode.addChildNode(crate)
+        supplyCrate = crate
+        supplyCrateVelY = 0
+    }
+
+    private func updateSupplyDrops(_ fdt: Float) {
+        if isTitleMode { return }
+        // Schedule the next run
+        if supplyPlane == nil && supplyCrate == nil && elapsed >= supplyNextDropAt {
+            spawnSupplyPlane()
+        }
+        // The plane crosses the sky
+        if let plane = supplyPlane {
+            let dir = SCNVector3(supplyRouteTo.x - supplyRouteFrom.x, 0, supplyRouteTo.z - supplyRouteFrom.z)
+            let len = (dir.x * dir.x + dir.z * dir.z).squareRoot()
+            if len > 0.001 {
+                let nx = dir.x / len
+                let nz = dir.z / len
+                plane.position.x += nx * 46 * fdt
+                plane.position.z += nz * 46 * fdt
+            }
+            if let beacon = plane.childNode(withName: "supplyBeacon", recursively: false) {
+                beacon.isHidden = Int(elapsed * 2.4) % 2 == 0
+            }
+            if let drop = supplyDropPoint {
+                let dx = plane.position.x - drop.x
+                let dz = plane.position.z - drop.z
+                if dx * dx + dz * dz < 36 {
+                    releaseSupplyCrate(at: SCNVector3(drop.x, plane.position.y, drop.z))
+                    supplyDropPoint = nil
+                }
+            }
+            let ddx = plane.position.x - supplyRouteTo.x
+            let ddz = plane.position.z - supplyRouteTo.z
+            if ddx * ddx + ddz * ddz < 144 {
+                plane.removeFromParentNode()
+                supplyPlane = nil
+                supplyNextDropAt = elapsed + Double.random(in: 70...110)
+            }
+        }
+        // The crate falls, lands, beams, gets jacked for ₽
+        if let crate = supplyCrate {
+            if crate.position.y > 0.34 {
+                supplyCrateVelY -= 14 * fdt
+                supplyCrateVelY = max(supplyCrateVelY, -21)
+                crate.position.y = max(0.34, crate.position.y + supplyCrateVelY * fdt)
+                crate.eulerAngles.y += 1.5 * fdt
+                if crate.position.y <= 0.34 {
+                    crate.childNode(withName: "canopy", recursively: false)?.removeFromParentNode()
+                    crate.eulerAngles.y = 0
+                    let beam = SCNNode(geometry: SCNCylinder(radius: 0.75, height: 24))
+                    let bm = SCNMaterial()
+                    bm.lightingModel = .constant
+                    bm.diffuse.contents = UIColor(hex: 0xFDE68A, alpha: 0.30)
+                    bm.blendMode = .add
+                    bm.writesToDepthBuffer = false
+                    beam.geometry?.materials = [bm]
+                    beam.position = SCNVector3(crate.position.x, 12.2, crate.position.z)
+                    scene.rootNode.addChildNode(beam)
+                    supplyBeam = beam
+                }
+            } else {
+                if let beam = supplyBeam {
+                    let s = 1.0 + Float(sin(elapsed * 3.1)) * 0.22
+                    beam.scale = SCNVector3(s, 1, s)
+                }
+                let dx = playerPos.x - crate.position.x
+                let dz = playerPos.z - crate.position.z
+                if dx * dx + dz * dz < 3.6 * 3.6 {
+                    crate.removeFromParentNode()
+                    supplyCrate = nil
+                    supplyBeam?.removeFromParentNode()
+                    supplyBeam = nil
+                    store?.adjustPokedollars(50_000)
+                    SoundManager.shared.playJackpot()
+                    store?.showToast("🪂 SUPPLY DROP SECURED! +" + PokeCurrency.format(50_000) + " ($5.00)")
+                    supplyNextDropAt = elapsed + Double.random(in: 75...120)
+                }
+            }
         }
     }
 
@@ -1586,8 +1947,8 @@ public final class CitySceneController: NSObject, SCNSceneRendererDelegate {
     }
 
     private func clampedPosition(x: Float, z: Float) -> SCNVector3 {
-        var nx = max(-320, min(320, x))
-        var nz = max(-320, min(320, z))
+        var nx = max(-448, min(448, x))
+        var nz = max(-448, min(448, z))
         for (minX, maxX, minZ, maxZ) in colliders {
             if nx > minX && nx < maxX && nz > minZ && nz < maxZ {
                 let dLeft = abs(nx - minX)
@@ -1631,7 +1992,9 @@ public final class CitySceneController: NSObject, SCNSceneRendererDelegate {
         }
 
         updateCrowd(fdt)
+        updatePlainsCrowd(fdt)
         updateGoldenPlains(fdt)
+        updateSupplyDrops(fdt)
 
         // FPS measurement
         fpsFrames += 1

@@ -67,6 +67,10 @@ Located in **`ios/BattleToweriOS/`** — a 100% native iOS 16+ Swift codebase wi
   - **Live Auto-FPS Dynamic Resolution Scaler** + **⚡ 60 FPS Turbo** preset in Graphics Studio (`[G]`).
   - Existing saves with slow defaults are automatically tuned once on first load.
 
+## 🛩️ v6.1 — The PUBG Pass (iOS)
+
+Bounds now **±448 in every direction**. New: **eight named loot districts** (PIRATE'S COVE, SENIOR'S VILLA, ANIKA SPEEDWAY EXT., GONE FISHING, THE BLACK MARKET, VICE MINE 7, POPPY FIELDS, CITY OF GOLD OUTSKIRTS — buildings, signs, amber crates, colliders), a **supply plane** crossing every 70–110 s that drops a **parachuted, beam-lit crate worth +₽50,000**, plus **10 wilderness strollers** and **2 guard pairs** (unnamed). Plane only flies during actual gameplay. Expect **v6.1 · BUILD 61** on the title screen.
+
 ## 🟩 v6.0 — The Golden Plains (iOS)
 
 Playable bounds are now **±320 in every direction** (from ±106) — 9× the walkable area. Past the seawall lies THE GOLDEN PLAINS: a seeded, procedural chunky savanna continent (trees, voxel boulders, ponds, poppies, mesa mountains), a drifting-slab cloud layer, and one ceremonial purple **VICE DIMENSION** portal far north. Chunks stream in/out by distance (hidden beyond ~185u), the city core is byte-identical, and fog was retuned for a hazy endless horizon. Wilderness props have no collision yet. Expect **v6.0 · BUILD 60** on the title screen.

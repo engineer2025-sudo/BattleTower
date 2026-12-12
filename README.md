@@ -119,6 +119,12 @@ See **`unreal/BattleTowerUE5/README_UE5.md`** for step-by-step setup in Unreal E
 ## Note on Scope ("1/5 of GTA 6")
 For transparency: a AAA open-world release like GTA 6 spans millions of lines of proprietary engine/gameplay code, thousands of person-years, and hundreds of gigabytes of photogrammetry, mocap, and licensed audio. Rather than generating fake or bloated filler files, this project focuses on **clean, working, hand-architected code** delivering every requested feature in an immediately playable 3D WebGL RPG — plus a modular UE5.4+ C++ & DataTable foundation ready to scale with Fab/Quixel Megascans and high-poly assets on a workstation GPU.
 
+## 🛩️ v6.1 — The PUBG Pass (iOS only): bigger map, loot districts, supply drops, more people
+
+The seawall era is over — the bounds are now **±448 in every direction** (~2× v6.0, ~18× the original city). The Golden Plains grew with it (one 960-wide grass continent, ~1,300 streamed chunks).
+
+**Eight named drop districts** — PIRATE'S COVE, SENIOR'S VILLA, ANIKA SPEEDWAY EXT., GONE FISHING, THE BLACK MARKET, VICE MINE 7, POPPY FIELDS, CITY OF GOLD OUTSKIRTS — each with buildings, a sign, amber crate props and collider-backed structures. **A supply plane crosses the skies every 70–110 seconds** (blocky original cargo silhouette, blinking beacon) and drops a **parachuted crate with a golden beam** somewhere over the plains; reach it on foot for **+₽50,000 ($5.00)**. **Wilderness folk added**: 10 blocky strollers wandering the districts + 2 silent guard pairs at the BLACK MARKET and the VILLA (unnamed — the 7 canon NPCs stay sacred). Amber POI crates and the plane are pure in-world; the drop reward wires into your real ₽ wallet. Web build unchanged (v5.8). iOS ships as **v6.1 · Build 61**.
+
 ## 🟩 v6.0 — The Golden Plains (iOS only, Minecraft-scale)
 
 The seawall is no longer the edge of the world. Past ±112 lies **THE GOLDEN PLAINS** — a seeded, procedurally generated continent of chunky savanna that stretches the playable map from an already-9× footprint (**±106 → ±320 in every direction, ~9× the walkable area**), streaming in and out by distance so memory stays flat:
