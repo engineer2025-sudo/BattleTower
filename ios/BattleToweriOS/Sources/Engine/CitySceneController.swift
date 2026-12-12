@@ -1752,7 +1752,7 @@ public final class CitySceneController: NSObject, SCNSceneRendererDelegate {
                     supplyBeam = nil
                     store?.adjustPokedollars(50_000)
                     SoundManager.shared.playJackpot()
-                    store?.showToast("🪂 SUPPLY DROP SECURED! +" + PokeCurrency.format(50_000) + " ($5.00)")
+                    store?.showToast("🪂 SUPPLY DROP SECURED! +" + PokeCurrency.format(50_000))
                     supplyNextDropAt = elapsed + Double.random(in: 75...120)
                 }
             }
