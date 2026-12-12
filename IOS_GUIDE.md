@@ -67,9 +67,13 @@ Located in **`ios/BattleToweriOS/`** — a 100% native iOS 16+ Swift codebase wi
   - **Live Auto-FPS Dynamic Resolution Scaler** + **⚡ 60 FPS Turbo** preset in Graphics Studio (`[G]`).
   - Existing saves with slow defaults are automatically tuned once on first load.
 
+## 🧱 v6.3 — Open-Source Meshes In-Engine (iOS)
+
+CC0 meshes converted **GLB → OBJ** via `scripts/glb2obj.py` (trimesh+pygltflib; see header for pip setup) and placed: ships at PIRATE'S COVE, Cyberpunk Black Market, factories at VICE MINE 7, tent at GONE FISHING, palms on the trade roads, teleporters at the VICE DIMENSION portal, five skyscrapers NE of the BLACK MARKET. Loaded via `MDLAsset` (Model I/O) from the bundled `OpenSourceOBJ/` folder reference — no Xcode asset drag required, ⌘R is enough. Expect **v6.3 · BUILD 63**.
+
 ## 🎨 Open-Source Art Assets (CC0) — vendored
 
-`ios/BattleToweriOS/Assets/OpenSource/` now holds **Kenney CC0** (City/Nature/Car/Roads GLBs + UI/2D/Icon packs) **and Quaternius CC0** (Cyberpunk, Buildings, Streets, Survival, Ships, Sci-Fi weaponry — license-audited in `Quaternius/LICENSES.md`). Not wired into the app bundle yet; next step is Reality Converter → USDZ → `SCNScene` in the districts.
+`ios/BattleToweriOS/Assets/OpenSource/` now holds **Kenney CC0** (City/Nature/Car/Roads GLBs + UI/2D/Icon packs) **and Quaternius CC0** (Cyberpunk, Buildings, Streets, Survival, Ships, Sci-Fi weaponry — license-audited in `Quaternius/LICENSES.md`). Wired into the app bundle as of iOS v6.3 — see the v6.3 entry below.
 
 
 ## 💸 v6.2 — The Dollar Is Dead (iOS)

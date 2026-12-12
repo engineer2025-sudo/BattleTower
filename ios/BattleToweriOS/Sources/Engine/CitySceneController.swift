@@ -260,7 +260,26 @@ public final class CitySceneController: NSObject, SCNSceneRendererDelegate {
         (-198.9, -193.1, 229.4, 234.6),// GONE FISHING shack
         (291.5, 304.5, 56, 68),       // THE BLACK MARKET main
         (305, 311, 67, 73),           // THE BLACK MARKET annex
-        (-325.5, -310.5, -24.5, -11.5)// VICE MINE 7 pit
+        (-325.5, -310.5, -24.5, -11.5),// VICE MINE 7 pit
+        // ── Open-source CC0 props (v6.3)
+        (250.0, 256.0, -196.5, -185.5),// Pirate's Cove Sail_ship
+        (240.7, 243.3, -177.4, -170.6),// Pirate's Cove Viking_boat
+        (177.4, 178.6, 209.9, 211.1),  // Anika Ext. construction barrier
+        (-193.1, -188.9, 221.4, 228.6),// Gone Fishing survival tent
+        (307.4, 312.6, 71.4, 74.6),    // Black Market cargo container
+        (312.4, 317.6, 76.4, 81.6),    // Black Market smokestack
+        (-326.8, -317.2, -25.1, -18.9),// Vice Mine 7 factory A
+        (-314.8, -305.2, -16.1, -9.9), // Vice Mine 7 factory B
+        (-58.1, -41.9, 323.1, 328.9),  // Outskirts mid-rise A
+        (-65.9, -58.1, 327.4, 334.6),  // Outskirts mid-rise B
+        (301.75, 303.25, 54.0, 57.0),  // Black Market sedan-sports
+        (329.1, 334.9, 25.1, 30.9),    // Skyline skyscraper A
+        (345.1, 350.9, 57.1, 62.9),    // Skyline skyscraper B
+        (331.4, 336.6, 49.2, 54.8),    // Skyline skyscraper C
+        (349.4, 354.6, 23.1, 28.9),    // Skyline skyscraper D
+        (317.4, 322.6, 35.2, 40.8),    // Skyline skyscraper E
+        (-5.95, -4.05, -392.95, -391.05), // Vice Dimension teleporter A
+        (4.05, 5.95, -392.95, -391.05)    // Vice Dimension teleporter B
     ]
 
     public init(store: GameStore) {
@@ -1027,6 +1046,7 @@ public final class CitySceneController: NSObject, SCNSceneRendererDelegate {
         buildPOIZones()
         spawnPlainsCrowd()
         spawnPlainsGuards()
+        placeOpenSourceProps()
 
         // Player & Companion nodes
         playerNode.addChildNode(playerBodyNode)
@@ -1756,6 +1776,19 @@ public final class CitySceneController: NSObject, SCNSceneRendererDelegate {
                     supplyNextDropAt = elapsed + Double.random(in: 75...120)
                 }
             }
+        }
+    }
+
+    /// CC0 open-source props (Kenney + Quaternius) from the scripted GLB→OBJ pipeline.
+    /// Purely additive dressing for the named districts & plains — city core untouched.
+    private func placeOpenSourceProps() {
+        for p in OpenSourceAssets.placements {
+            guard let node = OpenSourceAssets.makeNode(kit: p.kit, model: p.model) else { continue }
+            node.position = SCNVector3(p.x, 0, p.z)
+            node.eulerAngles.y = p.yaw
+            node.scale = SCNVector3(p.scale, p.scale, p.scale)
+            node.castsShadow = true
+            scene.rootNode.addChildNode(node)
         }
     }
 

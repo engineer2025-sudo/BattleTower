@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		EA0CBEF0EF59579D7AB08592 /* OpenSourceAssets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3914401D2F110B79A97F4C8D /* OpenSourceAssets.swift */; };
+		987201CF38EC67817D31E5FD /* OpenSourceOBJ in Resources */ = {isa = PBXBuildFile; fileRef = 21C3A31AE0C28C955BB8B350 /* OpenSourceOBJ */; };
 		7789A54677399F662576A995 /* BattleTowerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = EFAB74DDBCF734A6ED156E13 /* BattleTowerApp.swift */; };
 		321CAA982A71FEC14D289227 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94EBEED87021F99315C43901 /* Models.swift */; };
 		153235C705101E33340752B4 /* Currency.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5116335446AF61464F3F891 /* Currency.swift */; };
@@ -51,6 +53,8 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		3914401D2F110B79A97F4C8D /* OpenSourceAssets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "OpenSourceAssets.swift"; path = "Sources/Engine/OpenSourceAssets.swift"; sourceTree = "<group>"; };
+		21C3A31AE0C28C955BB8B350 /* OpenSourceOBJ */ = {isa = PBXFileReference; lastKnownFileType = folder; name = "OpenSourceOBJ"; path = "Assets/OpenSource/OpenSourceOBJ"; sourceTree = "<group>"; };
 		EFAB74DDBCF734A6ED156E13 /* BattleTowerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "BattleTowerApp.swift"; path = "Sources/App/BattleTowerApp.swift"; sourceTree = "<group>"; };
 		94EBEED87021F99315C43901 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "Models.swift"; path = "Sources/Core/Models.swift"; sourceTree = "<group>"; };
 		A5116335446AF61464F3F891 /* Currency.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "Currency.swift"; path = "Sources/Core/Currency.swift"; sourceTree = "<group>"; };
@@ -129,6 +133,7 @@
 				FAAC29BB656916AD1CFFF268 /* SoundManager.swift */,
 				C8D18EF8FB206A07A9F552F3 /* GameStore.swift */,
 				E1503454EDB5CA79D5A284BE /* CitySceneController.swift */,
+				3914401D2F110B79A97F4C8D /* OpenSourceAssets.swift */,
 				B59E00000000000000000002 /* BlockyAvatar.swift */,
 				7F776250CC7C0930E8DF3B4F /* ThemeAndHelpers.swift */,
 				1AD4BF1A19BFBA65932F2955 /* TitleAndSetupViews.swift */,
@@ -143,6 +148,7 @@
 			isa = PBXGroup;
 			children = (
 				5D89434AB2E564596B9CAFB8 /* Assets.xcassets */,
+				21C3A31AE0C28C955BB8B350 /* OpenSourceOBJ */,
 				94DD3B925E9EBDAAD65A22A6 /* hero-city-of-gold.jpg */,
 				045561FE1DFC9A61B62364CF /* owner-recording.wav */,
 				797A6C12C5145D807A26A96C /* portrait-anika.jpg */,
@@ -259,6 +265,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				8FC5827D4CDBAE1600081F05 /* Assets.xcassets in Resources */,
+				987201CF38EC67817D31E5FD /* OpenSourceOBJ in Resources */,
 				E2F0CE3027F396C9E1CEB4E2 /* hero-city-of-gold.jpg in Resources */,
 				00532B0083899F91908CE1AD /* owner-recording.wav in Resources */,
 				5D63DFA72697608F30B26949 /* portrait-anika.jpg in Resources */,
@@ -298,6 +305,7 @@
 				2EC916D3FA0EC3F12B580DAA /* SoundManager.swift in Sources */,
 				12076F708DD2CD13D7E44A2A /* GameStore.swift in Sources */,
 				5DE55112BCFB0A95B686342A /* CitySceneController.swift in Sources */,
+				EA0CBEF0EF59579D7AB08592 /* OpenSourceAssets.swift in Sources */,
 				B59E00000000000000000001 /* BlockyAvatar.swift in Sources */,
 				EAB44D776815EC7F51DD72A9 /* ThemeAndHelpers.swift in Sources */,
 				BA9F69CF55B1AE65C1EB4FB2 /* TitleAndSetupViews.swift in Sources */,
@@ -377,14 +385,14 @@
 				ASSETCATALOG_COMPILER_ACCENT_COLOR_NAME = AccentColor;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 62;
+				CURRENT_PROJECT_VERSION = 63;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 6.2;
+				MARKETING_VERSION = 6.3;
 				PRODUCT_BUNDLE_IDENTIFIER = com.battletower.cityofgold;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -398,14 +406,14 @@
 				ASSETCATALOG_COMPILER_ACCENT_COLOR_NAME = AccentColor;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 62;
+				CURRENT_PROJECT_VERSION = 63;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 6.2;
+				MARKETING_VERSION = 6.3;
 				PRODUCT_BUNDLE_IDENTIFIER = com.battletower.cityofgold;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;

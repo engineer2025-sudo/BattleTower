@@ -49,14 +49,15 @@ Highlights: `cyberpunk_pack` (Neon-noir Vice Dimension), `buildings_pack_2` (Tex
 - `buildings_pack_3` — no upstream license entry in the mirror's LICENSES.md; excluded until verified.
 - Roblox/Minecraft/Mojang/PUBG trademarked assets — never, under any license.
 
-## Using the models (integration path — still not wired, by design)
+## Using the models — INTEGRATED (v6.3, scripted, zero GUI)
 
-SceneKit does **not** read GLB natively. Options, in order of preference:
-1. **Apple Reality Converter** (free, Mac): GLB → **USDZ** → Xcode → `SCNScene(named:)`. Recommended.
-2. Scripted GLB→DAE (`pygltflib` + `trimesh`) → Collada is SceneKit-native — viable for CI but untested here.
-3. Scripted GLB→OBJ (`trimesh`) → load via `MDLAsset` + `SCNNode(mdlObject:)` — most portable, loses some PBR fidelity.
+SceneKit can't read GLB natively, so the app ships **`OpenSourceOBJ/`** (folder reference in `project.pbxproj`), converted by **`scripts/glb2obj.py`** (trimesh + pygltflib). Scene loads `MDLAsset(url:)` → `SCNNode(mdlObject:)` via `OpenSourceAssets.swift`, which re-pivots each mesh to base-center and places it through `CitySceneController.placeOpenSourceProps()` (62 models → 74 placements, district table in `OpenSourceAssets.swift`). Kenney's shared `colormap.png` is re-injected as `map_Kd` per material; Quaternius keeps its vertex colors. Regenerate with:
 
-Either way, colliders & placement are added in `CitySceneController` code. **None of the vendored art is in the app bundle yet; the shipping scene is unchanged.**
+    python3 -m venv /tmp/assetvenv && /tmp/assetvenv/bin/pip install trimesh pygltflib
+    /tmp/assetvenv/bin/python scripts/glb2obj.py            # curated placement set
+    /tmp/assetvenv/bin/python scripts/glb2obj.py --all      # every vendored GLB
+
+Converted but intentionally unused by placements: `car/hatchback-sports`, `cyberpunk_pack/Cable_Long`, `nature/tree_fat`, `simple_nature_pack/Tree2`, `street_pack/Street_Straight`, `survival_pack/FlareGun`, `survival_pack/GasCan`, `survival_pack/PropaneTank` — available for future districts. Higher-fidelity route (not required, still open): Reality Converter → USDZ → `SCNScene`.
 
 ## Credits (App Store “Acknowledgements”)
 
