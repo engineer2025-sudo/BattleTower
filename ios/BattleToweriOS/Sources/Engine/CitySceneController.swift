@@ -246,7 +246,11 @@ public final class CitySceneController: NSObject, SCNSceneRendererDelegate {
         (37, 47, -50, -40),    // Original east flank tower
         (24.5, 35.5, -43.5, -32.5), // Original north-east tower
         (-50.5, -41.5, 9.5, 18.5),  // Original south-west flank tower
-        (41.5, 50.5, 11.5, 20.5)   // Original south-east flank tower
+        (41.5, 50.5, 11.5, 20.5),   // Original south-east flank tower
+        (-88.5, -75.5, -22.5, -9.5), // Gilded Vice Row west tower
+        (75.5, 88.5, -22.5, -9.5),  // Gilded Vice Row east tower
+        (-7.6, -4.9, 46.2, 48.8),   // South welcome-gate pillar west
+        (4.9, 7.6, 46.2, 48.8)      // South welcome-gate pillar east
     ]
 
     public init(store: GameStore) {
@@ -992,6 +996,18 @@ public final class CitySceneController: NSObject, SCNSceneRendererDelegate {
             npcNodes[npc.id] = node
         }
 
+        // ————— GILDED VICE ROW — the blocky new district (Roblox mall energy, gold-rush spirit)
+        addBlockyTower(hex: 0xEC4899, name: "GILDED VICE ROW", sub: "WEST GATE — CITY OF GOLD", x: -82, z: -16, w: 11, h: 30, d: 11)
+        addBlockyTower(hex: 0x38E8FF, name: "GILDED VICE ROW", sub: "EAST GATE — CITY OF GOLD", x: 82, z: -16, w: 11, h: 30, d: 11)
+        addGatewayArch(name: "CITY OF GOLD", sub: "YOU ARE CORDIALLY WELCOME", x: 0, z: 47.5)
+        addBillboard(title: "ANIKA SPEEDWAY", sub: "OPEN 24/7 — SHOES OPTIONAL", x: -58, z: 28, rotY: 0.6, bg: 0xEC4899, border: 0x111827)
+        addBillboard(title: "EL DORADO GRANDE", sub: "THE GOLDEN ONE AWAITS", x: 58, z: 28, rotY: -0.6, bg: 0xB45309, border: 0xFFE69A)
+        addBillboard(title: "GILDED VICE ROW", sub: "NEXT GLORIOUS EXIT", x: -22, z: 53.5, rotY: 0.15, bg: 0x111827, border: 0xF4CF6A)
+        addBillboard(title: "CITY OF GOLD", sub: "EST. THE FIRST ROLL", x: 22, z: 53.5, rotY: -0.15, bg: 0x1E1B4B, border: 0xF4CF6A)
+
+        // ——— Roblox-style ambient crowd for the promenade (cosmetic wanderers, no combat)
+        spawnCrowd()
+
         // Player & Companion nodes
         playerNode.addChildNode(playerBodyNode)
         playerBodyNode.addChildNode(playerWeaponSlot)
@@ -1014,6 +1030,132 @@ public final class CitySceneController: NSObject, SCNSceneRendererDelegate {
         n.position = pos
         n.eulerAngles.y = rotY
         scene.rootNode.addChildNode(n)
+    }
+
+    private func addBlockyTower(hex: UInt32, name: String, sub: String, x: Float, z: Float, w: CGFloat, h: CGFloat, d: CGFloat) {
+        let tower = SCNNode(geometry: SCNBox(width: w, height: h, length: d, chamferRadius: 0.35))
+        tower.geometry?.materials = [pbrMat(hex: hex, metalness: 0.12, roughness: 0.42)]
+        tower.position = SCNVector3(x, Float(h) / 2, z)
+        tower.castsShadow = true
+        scene.rootNode.addChildNode(tower)
+        // Neon crown slab on the roof
+        let slab = SCNNode(geometry: SCNBox(width: w + 1.4, height: 1.1, length: d + 1.4, chamferRadius: 0.18))
+        slab.geometry?.materials = [pbrMat(hex: 0x111827, emission: 0xF59E0B, roughness: 0.35)]
+        slab.position = SCNVector3(x, Float(h) + 0.55, z)
+        scene.rootNode.addChildNode(slab)
+        // Giant sign facing downtown (+Z)
+        addSign(name, sub, bg: 0x111827, border: hex, pos: SCNVector3(x, Float(h) * 0.66, z + Float(d) / 2 + 0.09), rotY: 0, w: CGFloat(w) * 0.88, h: 4.4)
+    }
+
+    private func addGatewayArch(name: String, sub: String, x: Float, z: Float) {
+        for px in [x - 6.25, x + 6.25] {
+            let pillar = SCNNode(geometry: SCNBox(width: 2.1, height: 7.6, length: 2.1, chamferRadius: 0.16))
+            pillar.geometry?.materials = [pbrMat(hex: 0xF4CF6A, metalness: 0.85, roughness: 0.22, emission: 0x442C00)]
+            pillar.position = SCNVector3(px, 3.8, z)
+            pillar.castsShadow = true
+            scene.rootNode.addChildNode(pillar)
+        }
+        let beam = SCNNode(geometry: SCNBox(width: 15.4, height: 1.7, length: 1.35, chamferRadius: 0.12))
+        beam.geometry?.materials = [pbrMat(hex: 0xB8860B, metalness: 0.8, roughness: 0.3, emission: 0x2A1A00)]
+        beam.position = SCNVector3(x, 8.4, z)
+        scene.rootNode.addChildNode(beam)
+        // Front & back faces of the welcome gate
+        addSign(name, sub, bg: 0x111827, border: 0xF4CF6A, pos: SCNVector3(x, 8.4, z + 0.72), rotY: 0, w: 13.2, h: 1.45)
+        addSign(name, sub, bg: 0x111827, border: 0xF4CF6A, pos: SCNVector3(x, 8.4, z - 0.72), rotY: .pi, w: 13.2, h: 1.45)
+    }
+
+    private func addBillboard(title: String, sub: String, x: Float, z: Float, rotY: Float, bg: UInt32, border: UInt32) {
+        let pole = SCNNode(geometry: SCNBox(width: 0.55, height: 6.4, length: 0.55, chamferRadius: 0.08))
+        pole.geometry?.materials = [pbrMat(hex: 0x334155, roughness: 0.6)]
+        pole.position = SCNVector3(x, 3.2, z)
+        scene.rootNode.addChildNode(pole)
+        addSign(title, sub, bg: bg, border: border, pos: SCNVector3(x, 7.9, z), rotY: rotY, w: 7.4, h: 3.1)
+    }
+
+    private struct CrowdWalker {
+        var node: SCNNode
+        var leftArm: SCNNode
+        var rightArm: SCNNode
+        var leftLeg: SCNNode
+        var rightLeg: SCNNode
+        var x: Float
+        var z: Float
+        var tx: Float
+        var tz: Float
+        var speed: Float
+        var phase: Float
+        var stuck: Float
+    }
+    private var crowd: [CrowdWalker] = []
+
+    private static let crowdSpots: [(Float, Float)] = [
+        (0, -28), (-14, -30), (14, -30), (28, -20), (-28, -21),
+        (34, 14), (-34, 14), (24, 34), (-24, 34), (0, 22),
+        (52, 4), (-52, 4), (20, -58), (-20, -58), (66, -36), (-66, -36)
+    ]
+
+    private func spawnCrowd() {
+        let palettes: [BlockyAvatar.Palette] = [.classic, .crimson, .teal, .cityGold, .guest]
+        for i in 0..<14 {
+            let spot = Self.crowdSpots[i % Self.crowdSpots.count]
+            let target = Self.crowdSpots[(i * 5 + 3) % Self.crowdSpots.count]
+            let handle = BlockyAvatar.makeHandle(palette: palettes[i % palettes.count])
+            handle.root.position = SCNVector3(spot.0, 0, spot.1)
+            handle.root.eulerAngles.y = Float.random(in: 0...(2.0 * .pi))
+            scene.rootNode.addChildNode(handle.root)
+            crowd.append(CrowdWalker(node: handle.root,
+                                     leftArm: handle.leftArm,
+                                     rightArm: handle.rightArm,
+                                     leftLeg: handle.leftLeg,
+                                     rightLeg: handle.rightLeg,
+                                     x: spot.0, z: spot.1,
+                                     tx: target.0, tz: target.1,
+                                     speed: Float.random(in: 1.15...1.85),
+                                     phase: Float.random(in: 0...6.28),
+                                     stuck: 0))
+        }
+    }
+
+    private func updateCrowd(_ fdt: Float) {
+        if crowd.isEmpty { return }
+        for i in crowd.indices {
+            var c = crowd[i]
+            var dx = c.tx - c.x
+            var dz = c.tz - c.z
+            let dist = (dx * dx + dz * dz).squareRoot()
+            if dist < 0.7 {
+                let t = Self.crowdSpots[Int.random(in: 0..<Self.crowdSpots.count)]
+                c.tx = t.0
+                c.tz = t.1
+                crowd[i] = c
+                continue
+            }
+            let inv = 1.0 / dist
+            dx *= inv
+            dz *= inv
+            let step = c.speed * fdt
+            let nx0 = c.x + dx * step
+            let nz0 = c.z + dz * step
+            let clamped = clampedPosition(x: nx0, z: nz0)
+            if clamped.x != nx0 || clamped.z != nz0 { c.stuck += fdt } else { c.stuck = 0 }
+            if c.stuck > 1.0 {
+                let t = Self.crowdSpots[Int.random(in: 0..<Self.crowdSpots.count)]
+                c.tx = t.0
+                c.tz = t.1
+                c.stuck = 0
+            }
+            c.x = clamped.x
+            c.z = clamped.z
+            c.phase += step * 2.9
+            let swing = sin(c.phase * 2.0) * 0.62
+            c.node.position = SCNVector3(c.x, Float(sin(c.phase * 4.0) * 0.03), c.z)
+            c.node.eulerAngles.y = Float(atan2(Double(dx), Double(dz)))
+            c.leftLeg.eulerAngles.x = swing
+            c.rightLeg.eulerAngles.x = -swing
+            c.leftArm.eulerAngles.x = -swing * 0.8
+            c.rightArm.eulerAngles.x = swing * 0.8
+            crowd[i] = c
+        }
     }
 
     private func spawnSupercar(name: String, bodyHex: UInt32, trimHex: UInt32, x: Float, z: Float, yaw: Float) {
@@ -1062,43 +1204,12 @@ public final class CitySceneController: NSObject, SCNSceneRendererDelegate {
     }
 
     private func makeCharacterNode(primaryHex: UInt32, trimHex: UInt32, isOwner: Bool) -> SCNNode {
-        let g = SCNNode()
-        // Grounded AO contact shadow disc
-        let ao = SCNNode(geometry: SCNCylinder(radius: 0.56, height: 0.015))
-        let aoMat = SCNMaterial()
-        aoMat.lightingModel = .constant
-        aoMat.diffuse.contents = UIColor(white: 0, alpha: 0.38)
-        ao.geometry?.materials = [aoMat]
-        ao.position = SCNVector3(0, 0.05, 0)
-        g.addChildNode(ao)
-
-        let legs = SCNNode(geometry: SCNBox(width: 0.52, height: 0.78, length: 0.28, chamferRadius: 0.08))
-        legs.geometry?.materials = [pbrMat(hex: 0x1E293B, roughness: 0.78)]
-        legs.position = SCNVector3(0, 0.42, 0)
-        g.addChildNode(legs)
-
-        let torso = SCNNode(geometry: SCNBox(width: 0.66, height: 0.82, length: 0.34, chamferRadius: 0.1))
-        torso.geometry?.materials = [pbrMat(hex: primaryHex, metalness: isOwner ? 0.55 : 0.18, roughness: 0.45)]
-        torso.position = SCNVector3(0, 1.18, 0)
-        g.addChildNode(torso)
-
-        let head = SCNNode(geometry: SCNSphere(radius: 0.28))
-        head.geometry?.materials = [pbrMat(hex: isOwner ? 0xFFE5A3 : 0xE6B89C, roughness: 0.52, emission: isOwner ? 0x6B4A08 : nil)]
-        head.position = SCNVector3(0, 1.86, 0)
-        g.addChildNode(head)
-
-        if isOwner {
-            let crown = SCNNode(geometry: SCNTorus(ringRadius: 0.32, pipeRadius: 0.06))
-            crown.geometry?.materials = [pbrMat(hex: 0xFFD86B, metalness: 0.9, roughness: 0.18, emission: 0xD97706)]
-            crown.position = SCNVector3(0, 2.24, 0)
-            g.addChildNode(crown)
-        } else {
-            let trim = SCNNode(geometry: SCNBox(width: 0.70, height: 0.12, length: 0.38, chamferRadius: 0.03))
-            trim.geometry?.materials = [pbrMat(hex: trimHex, metalness: 0.6, roughness: 0.3)]
-            trim.position = SCNVector3(0, 0.84, 0)
-            g.addChildNode(trim)
-        }
-        return g
+        // Roblox-style blocky noob — box head, 2×2 studs, big smile (recreated in code, no external assets)
+        let palette = BlockyAvatar.Palette(skinHex: isOwner ? 0xFFE5A3 : 0xF5CD30,
+                                           torsoHex: primaryHex,
+                                           pantsHex: isOwner ? 0x241A38 : 0x00A651,
+                                           trimHex: trimHex)
+        return BlockyAvatar.makeHandle(palette: palette, isOwner: isOwner).root
     }
 
     public func rebuildPlayerAvatar(outfit: PlayerOutfit, weapon: WeaponID?) {
@@ -1278,6 +1389,8 @@ public final class CitySceneController: NSObject, SCNSceneRendererDelegate {
                 cell.node.isHidden = (dx * dx + dz * dz) > rr
             }
         }
+
+        updateCrowd(fdt)
 
         // FPS measurement
         fpsFrames += 1

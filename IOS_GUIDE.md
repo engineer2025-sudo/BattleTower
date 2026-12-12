@@ -67,6 +67,10 @@ Located in **`ios/BattleToweriOS/`** — a 100% native iOS 16+ Swift codebase wi
   - **Live Auto-FPS Dynamic Resolution Scaler** + **⚡ 60 FPS Turbo** preset in Graphics Studio (`[G]`).
   - Existing saves with slow defaults are automatically tuned once on first load.
 
+## 🤖 v5.9 — Roblox-Style Blocky Cast (iOS)
+
+All human characters now render as code-built **Roblox "noobs"** (box head, 2×2 studs, smile decal, slab torso, chunky green legs) — NPCs, the player body, and a new **14-citizen ambient crowd** wandering 16 promenade waypoints (walk swing, bob, wall-avoidance — cosmetic only). THE OWNER keeps the gold crown. New district: **GILDED VICE ROW** — west (hot pink) and east (cyan) gated towers with neon crowns and giant signs, a **CITY OF GOLD south welcome arch** (gold pillars, front/back signs), four neon billboards (ANIKA SPEEDWAY / EL DORADO GRANDE / GILDED VICE ROW / CITY OF GOLD). New structures are collider-backed. Playable bounds remain ±106 (cell-streaming partition) — full area expansion is a separate task. Expect **v5.9 · BUILD 59** on the title screen.
+
 ## 📜 v5.8 — A Real Opening, and the Covenant on Paper AND in Person (iOS)
 
 **Opening screen:** fully procedural Canvas-rendered City of Gold backdrop (stars, breathing sun, three-layer art-deco skyline with flickering windows, hero Battle Tower with gold pinstripes, sweeping spire beacon, twin rooftop searchlights) plus a **HOW TO ENTER** plaque row. No more "nothing but the orbiting camera."

@@ -119,6 +119,14 @@ See **`unreal/BattleTowerUE5/README_UE5.md`** for step-by-step setup in Unreal E
 ## Note on Scope ("1/5 of GTA 6")
 For transparency: a AAA open-world release like GTA 6 spans millions of lines of proprietary engine/gameplay code, thousands of person-years, and hundreds of gigabytes of photogrammetry, mocap, and licensed audio. Rather than generating fake or bloated filler files, this project focuses on **clean, working, hand-architected code** delivering every requested feature in an immediately playable 3D WebGL RPG — plus a modular UE5.4+ C++ & DataTable foundation ready to scale with Fab/Quixel Megascans and high-poly assets on a workstation GPU.
 
+## 🤖 v5.9 — Roblox-Style Blocky Cast (iOS only)
+
+The whole human cast now builds from a recreated **Roblox "noob" avatar** — box head with 2×2 studs and a big smile decal, slab torso with chest emblem and waist trim, green (or palette-matched) chunky legs, classic yellow skin — generated fully in code (`BlockyAvatar.swift`), no external model files, no licensing anywhere. THE OWNER keeps his crown; canonical outfit colors still dress each of the 7 user-given NPCs and the player. The promenade also gained a **living ambient crowd** — 14 wandering blocky citizens on waypoint walks with limb swing, bob and wall-avoidance (pure cosmetic, zero combat).
+
+**GILDED VICE ROW** — a new blocky "mall" district on both flanks: twin candy towers (hot-pink west gate, electric-cyan east gate) with neon crown slabs and giant downtown-facing signs, a **CITY OF GOLD welcome arch** on the south approach (gold pillars + front/back beam signs), and four neon billboards around the ring (ANIKA SPEEDWAY, EL DORADO GRANDE, GILDED VICE ROW, CITY OF GOLD). All new structures carry axis-aligned colliders.
+
+Note: **playable bounds stay ±106** this build — the v5.5 cell-streaming partition and ground slabs are baked to that extent; a true area expansion requires re-deriving the 7×7 cell grid and is queued as its own task. Web build unchanged (v5.8). iOS ships as **v5.9 · Build 59**.
+
 ## 📜 v5.8 — A Real Opening, and the Covenant on Paper AND in Person
 
 **The opening screen is no longer just the slow orbiting 3-D camera.** The title screen now paints its own living City of Gold: a dusk-gradient sky with twinkling stars, a breathing giant sun behind a three-layered art-deco skyline (far plum, mid indigo, near black) with flickering lit windows, the hero Battle Tower spire with gold pinstripes, a sweeping beacon from the spire tip, white-hot orb on the antenna, plus twin rooftop searchlights and an amber ground-haze — all procedural Canvas art, no external images, 30 FPS, underneath the existing ember field and shimmer logo. It also gains a three-plaque **HOW TO ENTER THE TOWER** row (Ⅰ Register · Ⅱ Roll · Ⅲ Ascend) and an issue-number "Aurel Province · Est. The First Roll" bar.

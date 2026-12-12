@@ -27,8 +27,8 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.battletower.cityofgold
         PRODUCT_NAME: BattleTower
         DISPLAY_NAME: Battle Tower
-        MARKETING_VERSION: "5.8"
-        CURRENT_PROJECT_VERSION: "58"
+        MARKETING_VERSION: "5.9"
+        CURRENT_PROJECT_VERSION: "59"
         SUPPORTS_MACCATALYST: true
         CODE_SIGN_STYLE: Automatic
   BattleTowerCoreTests:
