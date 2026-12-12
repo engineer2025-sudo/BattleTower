@@ -119,6 +119,10 @@ See **`unreal/BattleTowerUE5/README_UE5.md`** for step-by-step setup in Unreal E
 ## Note on Scope ("1/5 of GTA 6")
 For transparency: a AAA open-world release like GTA 6 spans millions of lines of proprietary engine/gameplay code, thousands of person-years, and hundreds of gigabytes of photogrammetry, mocap, and licensed audio. Rather than generating fake or bloated filler files, this project focuses on **clean, working, hand-architected code** delivering every requested feature in an immediately playable 3D WebGL RPG — plus a modular UE5.4+ C++ & DataTable foundation ready to scale with Fab/Quixel Megascans and high-poly assets on a workstation GPU.
 
+## 🎨 Open-Source Art Assets (CC0)
+
+The iOS app now vendors **Kenney’s CC0 kits** in `ios/BattleToweriOS/Assets/OpenSource/`: City Kit Commercial/Industrial/Roads + Car Kit + Nature Kit (3D, glTF-binary) and the classic UI Pack (2D) — ~520 models + ~880 sprites, **20 MB**, one licence (CC0 1.0, no credit required, we credit anyway). GLBs are staged for the next build (Reality Converter → USDZ → `SCNScene`); they are **not yet in the app bundle**. Quaternius MegaKits / ambientCG / Poly Haven are documented as download-on-Mac follow-ups (CC0/QAL, same rules). See `Assets/OpenSource/README.md` for provenance, licences, kit tables and integration path.
+
 ## 💸 v6.2 — The Dollar Is Dead (iOS only)
 
 Every USD and ≈$ conversion is **gone** from the iOS build: title & registration copy, the covenant FX clause (§3.2), the weak-Pokédollar ticker, wallet badges, shop/wardrobe/casino/tower/Anika/exam/toast text, and the weapon price notes. The Ancient Sword now sells for simply **₽85,000,000**. HUD wallet reads **NOT LEGAL TENDER**. Pokédollars stay gleefully hyperinflated fun-money; the 1 TB DDR5 ECC RAM benchmark stays; nothing else about the game changed. The web build keeps its FX satire (v5.8). iOS ships as **v6.2 · Build 62**.
