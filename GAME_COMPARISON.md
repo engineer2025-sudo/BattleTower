@@ -69,6 +69,53 @@ A **single-player, single-codebase hybrid** of five genres:
 | Anika chase lacks variety | GTA Wanted | District-wide alert levels + Anika drones |
 | Content breadth | Veloren/Stardew updates | Seasonal city events (carnival, rainy season) |
 
+
+## 8 · Measured size & lines — v6.3 branch vs open-source games
+
+Measured from tracked files (`git ls-files`), not from `node_modules/`, build output, caches, or `.git` history. **Code** means C/C++/C#/Swift/Rust/TS/TSX/JS/CSS/GLSL/etc.; comments and blank lines are included; JSON/CSV/data-table bulk is excluded. Binary files were detected by NUL bytes. **GitHub size** is the API `repos/<repo>.size` snapshot (default branch) and is not directly comparable to local checkout size. Stars are whatever the API reports today.
+
+### Battle Tower v6.3 — local branch snapshot
+
+- **Tracked files:** 4,775
+- **Tracked payload:** **119.33 MB**
+  - Open-source kits/icons/2D kept for reuse: **59.79 MB** (4,433 files)
+  - Audio: **39.82 MB** (11 files)
+  - Engine-ready `OpenSourceOBJ/`: **10.10 MB** (128 files → **62 OBJ/MTL pairs**, 108,765 triangles)
+  - Non-OpenSource images/icons: **7.51 MB** (18 files)
+  - Code: **1.80 MB** (134 files)
+- **Code lines:** **43,680** (extension-based counter)
+  - Web TS/TSX/JS/CSS/HTML: ~31.2k lines (~29.8k TS+TSX)
+  - Native iOS Swift: **~10.4k lines** (matches the 18/18 iOS verifier's ~10.4k figure)
+  - UE5 starter C++/C#: **~2.0k lines**
+  - `scripts/glb2obj.py`: 120 lines
+- **Binary/assets:** 4,446 files ≈ **107.14 MB** — Battle Tower is deliberately **asset-heavy, code-light** after vendoring CC0 kits.
+- Local workspace excluding `.git`, `node_modules`, `dist`: **128 MB**; `node_modules` is 253 MB locally and `dist/` is 26 MB; neither is tracked game source.
+
+### Side-by-side — mature open-source game projects
+
+| Project | Genre / role | Stars | GitHub size | Tracked payload | Code files | Code lines |
+|---|---|---:|---:|---:|---:|---:|
+| **Battle Tower v6.3 (this branch)** | Single-player RPG/open-world hybrid; web + native iOS + UE5 starter | 0 | 46.8 MB (default `main`; not this branch) | **119.33 MB** | **134** | **43,680** |
+| [OpenRA/OpenRA](https://github.com/OpenRA/OpenRA) | RTS engine/game (C&C/Red Alert classics) | 17,968 | 360.3 MB | 64.12 MB | 1,781 | 292,946 |
+| [supertuxkart/stk-code](https://github.com/supertuxkart/stk-code) | Kart racing | 5,526 | 397.9 MB | 98.31 MB | 2,955 | 1,058,755 |
+| [luanti-org/luanti](https://github.com/luanti-org/luanti) (ex-Minetest) | Voxel game engine | 13,966 | 147.6 MB | 45.11 MB | 1,440 | 413,345 |
+| [OpenTTD/OpenTTD](https://github.com/OpenTTD/OpenTTD) | Transport tycoon simulation | 8,583 | 764.2 MB | 55.68 MB | 1,516 | 493,233 |
+| [veloren/veloren](https://github.com/veloren/veloren) | Open-world voxel RPG | 7,755 | 1,272.6 MB | 494.58 MB | 1,114 | 419,593 |
+
+Battle Tower's **code** is:
+- **~15%** of OpenRA
+- **~4%** of SuperTuxKart
+- **~11%** of Luanti
+- **~9%** of OpenTTD
+- **~10%** of Veloren
+
+Its **tracked payload** is:
+- **~1.9×** OpenRA, **~1.2×** SuperTuxKart, **~2.6×** Luanti, **~2.1×** OpenTTD, **~24%** of Veloren
+
+Why: Battle Tower's bytes are mostly **CC0 art kits kept reusable plus one engine-ready OBJ conversion**, not engine code. The big comparators are multi-year community projects with networking, modding, tooling, packaging and cross-platform builds; Battle Tower is a focused solo-built single-player game that spans web, SceneKit/Metal and a UE5 starter but does **not** have their engineering-hour budget.
+
+**Honest read:** this is not "how many lines equals quality." The interesting fact is the inverse — Battle Tower packs a full open-world loop, 23 canonical Fakémon, a tower, casino, wardrobe, garage, exams, Anika and three engine targets into **43.7k code lines**, with a deliberately bulky, license-clean CC0 asset library. The cost is repository size; the benefit is zero asset-hunt on a fresh clone.
+
 ## 7 · Verdict
 
 Battle Tower isn't trying to beat Pokémon or GTA at their own scale — it's the **weird little gold nugget** at the intersection of creature-collecting, open-world driving, casino luck, and absurdist satire, playable free on phone and browser, with a real canon and three working engines. Its closest honest comps are **Pokémon Yellow's heart**, **Like a Dragon's silly confidence**, and **indie/casino-crud energy** — and it clears that bar. The path forward is content, not compromise.
