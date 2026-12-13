@@ -92,6 +92,63 @@ public struct BundledPortrait: View {
     }
 }
 
+/// Loads the curated Kenney CC0 UI/icon sprites bundled under `OpenSourceUI/`.
+/// White icon packs are template-tinted; colored packs keep their original pixels.
+public enum OpenSourceUIAssets {
+    public static let bundleSubdirectory = "OpenSourceUI"
+
+    public static func imageURL(named name: String, subdirectory: String) -> URL? {
+        Bundle.main.url(forResource: name, withExtension: "png",
+                        subdirectory: bundleSubdirectory + "/" + subdirectory)
+    }
+
+    #if canImport(UIKit)
+    public static func image(named name: String, subdirectory: String) -> UIImage? {
+        guard let url = imageURL(named: name, subdirectory: subdirectory) else { return nil }
+        return UIImage(contentsOfFile: url.path)
+    }
+    #endif
+}
+
+/// SwiftUI wrapper with graceful fallback and optional template tinting.
+public struct OpenSourceUIIcon: View {
+    public let name: String
+    public let subdirectory: String
+    public var size: CGFloat = 24
+    public var tint: Color? = .white
+    public var fallbackSystemName: String = "questionmark.square"
+
+    public init(_ name: String, subdirectory: String, size: CGFloat = 24, tint: Color? = .white, fallbackSystemName: String = "questionmark.square") {
+        self.name = name; self.subdirectory = subdirectory; self.size = size; self.tint = tint; self.fallbackSystemName = fallbackSystemName
+    }
+
+    public var body: some View {
+        Group {
+            #if canImport(UIKit)
+            if let img = OpenSourceUIAssets.image(named: name, subdirectory: subdirectory) {
+                Image(uiImage: img)
+                    .renderingMode(tint == nil ? .original : .template)
+                    .resizable()
+                    .scaledToFit()
+                    .foregroundColor(tint ?? .white)
+            } else {
+                Image(systemName: fallbackSystemName)
+                    .resizable()
+                    .scaledToFit()
+                    .foregroundColor(tint ?? .white)
+            }
+            #else
+            Image(systemName: fallbackSystemName)
+                .resizable()
+                .scaledToFit()
+                .foregroundColor(tint ?? .white)
+            #endif
+        }
+        .frame(width: size, height: size)
+        .accessibilityHidden(true)
+    }
+}
+
 /// Crisp stylized badge for any of the 23 canonical Real-Time Fakémon.
 public struct FakemonAvatar: View {
     public let speciesID: FakemonID

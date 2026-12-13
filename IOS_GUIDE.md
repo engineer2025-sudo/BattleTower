@@ -69,7 +69,7 @@ Located in **`ios/BattleToweriOS/`** — a 100% native iOS 16+ Swift codebase wi
 
 ## 🧱 v6.3 — Open-Source Meshes In-Engine (iOS)
 
-CC0 meshes converted **GLB → OBJ** via `scripts/glb2obj.py` (trimesh+pygltflib; see header for pip setup) and placed: ships at PIRATE'S COVE, Cyberpunk Black Market, factories at VICE MINE 7, tent at GONE FISHING, palms on the trade roads, teleporters at the VICE DIMENSION portal, five skyscrapers NE of the BLACK MARKET. Loaded via `MDLAsset` (Model I/O) from the bundled `OpenSourceOBJ/` folder reference — no Xcode asset drag required, ⌘R is enough. Expect **v6.3 · BUILD 63**.
+CC0 meshes converted **GLB → OBJ** via `scripts/glb2obj.py` (trimesh+pygltflib; see header for pip setup) and placed: ships at PIRATE'S COVE, Cyberpunk Black Market, factories at VICE MINE 7, tent at GONE FISHING, palms on the trade roads, teleporters at the VICE DIMENSION portal, five skyscrapers NE of the BLACK MARKET. Loaded via `MDLAsset` (Model I/O) from the bundled `OpenSourceOBJ/` folder reference; curated Kenney CC0 2D/icons ship as `OpenSourceUI/` and color the AurumOS grid, Vice Mart icons and THE OWNER’s dissolve. No Xcode asset drag required, ⌘R is enough. Expect **v6.3 · BUILD 63**.
 
 ## 🎨 Open-Source Art Assets (CC0) — vendored
 

@@ -441,6 +441,12 @@ public final class CitySceneController: NSObject, SCNSceneRendererDelegate {
             ps.emittingDirection = SCNVector3(0, 1, 0)
             ps.spreadingAngle = 48
             ps.blendMode = .additive
+            #if canImport(UIKit)
+            if let explosion = OpenSourceUIAssets.image(named: "regularExplosion04", subdirectory: "explosion") {
+                ps.particleImage = explosion
+                ps.particleColor = UIColor(hex: 0xFFD86B, alpha: 0.95)
+            }
+            #endif
             owner.addParticleSystem(ps)
         }
     }

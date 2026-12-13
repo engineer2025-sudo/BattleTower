@@ -17,7 +17,7 @@ public struct OpenSourcePlacement {
 
 /// CC0 open-source meshes (Kenney + Quaternius, converted GLB → OBJ via scripts/glb2obj.py).
 /// Loaded through Model I/O (`MDLAsset`) — SceneKit's only GLB-free path that still keeps the raw kits reusable.
-/// 74 placements across the named districts, THE GOLDEN PLAINS and the far north-east "unfinished part of the city".
+/// 82 placements across the named districts, THE GOLDEN PLAINS and the far north-east "unfinished part of the city".
 public enum OpenSourceAssets {
     public static let bundleSubdirectory = "OpenSourceOBJ"
 
@@ -45,12 +45,17 @@ public enum OpenSourceAssets {
         OpenSourcePlacement(kit: "city-roads", model: "light-square", x: 165, z: 212, yaw: 0, scale: 9.0),
         OpenSourcePlacement(kit: "city-roads", model: "light-square", x: 191, z: 212, yaw: 0, scale: 9.0),
         OpenSourcePlacement(kit: "car", model: "race", x: 178, z: 204.5, yaw: 1.5708, scale: 1.15),
+        OpenSourcePlacement(kit: "street_pack", model: "Street_Straight", x: 178, z: 199.5, yaw: 0, scale: 2.4),
 
         // ── GONE FISHING — dockside camp, far west-north shore (-192, 228)
         OpenSourcePlacement(kit: "survival_pack", model: "Tent", x: -191, z: 225, yaw: 0.3, scale: 0.28),
         OpenSourcePlacement(kit: "survival_pack", model: "Bonfire", x: -189, z: 231, yaw: 0.0, scale: 2.0),
         OpenSourcePlacement(kit: "nature", model: "tree_palmTall", x: -197, z: 224, yaw: 0.8, scale: 4.2),
         OpenSourcePlacement(kit: "city-roads", model: "sign-highway", x: -183, z: 232, yaw: 0.8, scale: 6.0),
+        OpenSourcePlacement(kit: "car", model: "hatchback-sports", x: -174, z: 228.5, yaw: 2.1, scale: 1.15),
+        OpenSourcePlacement(kit: "survival_pack", model: "FlareGun", x: -188.2, z: 229.2, yaw: -0.6, scale: 0.65),
+        OpenSourcePlacement(kit: "survival_pack", model: "GasCan", x: -190.6, z: 232.3, yaw: 0.5, scale: 0.72),
+        OpenSourcePlacement(kit: "survival_pack", model: "PropaneTank", x: -186.5, z: 233.2, yaw: -0.3, scale: 0.70),
 
         // ── THE BLACK MARKET — violet vaults at the north-east rim (298, 62) + annex (308, 70)
         OpenSourcePlacement(kit: "cyberpunk_pack", model: "AC", x: 293.5, z: 57.5, yaw: 0.3, scale: 1.6),
@@ -69,6 +74,7 @@ public enum OpenSourceAssets {
         OpenSourcePlacement(kit: "street_pack", model: "Streetlight_Double", x: 291, z: 60, yaw: 0, scale: 4.6),
         OpenSourcePlacement(kit: "city-industrial", model: "chimney-large", x: 315, z: 79, yaw: 0.2, scale: 5.0),
         OpenSourcePlacement(kit: "car", model: "sedan-sports", x: 302.5, z: 55.5, yaw: 0.8, scale: 1.15),
+        OpenSourcePlacement(kit: "cyberpunk_pack", model: "Cable_Long", x: 301.5, z: 62.5, yaw: 0.35, scale: 2.2),
 
         // ── VICE MINE 7 — the stacked-stone pit, far north-west (-318, -18)
         OpenSourcePlacement(kit: "city-industrial", model: "chimney-basic", x: -321.5, z: -15, yaw: 0.1, scale: 7.0),
@@ -81,6 +87,8 @@ public enum OpenSourceAssets {
         OpenSourcePlacement(kit: "nature", model: "mushroom_red", x: 113, z: -319, yaw: 0, scale: 3.0),
         OpenSourcePlacement(kit: "nature", model: "mushroom_red", x: 125, z: -332, yaw: 0.7, scale: 3.0),
         OpenSourcePlacement(kit: "nature", model: "plant_bush", x: 118, z: -325, yaw: 0.3, scale: 3.5),
+        OpenSourcePlacement(kit: "nature", model: "tree_fat", x: 109, z: -333, yaw: 1.4, scale: 4.5),
+        OpenSourcePlacement(kit: "simple_nature_pack", model: "Tree2", x: 132, z: -326, yaw: -0.8, scale: 0.9),
         OpenSourcePlacement(kit: "nature_pack", model: "BirchTree_3", x: 128, z: -317, yaw: 0.9, scale: 1.1),
 
         // ── CITY OF GOLD OUTSKIRTS — the last friendly cottages (-46..-66, 318..334)

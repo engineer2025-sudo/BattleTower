@@ -244,6 +244,15 @@ for (const jf of jsonFiles) {
 }
 check(`Assets.xcassets JSON manifests valid (${jsonFiles.length} files)`, jsonErrs.length === 0, jsonErrs.join('; '));
 
+check('Open-source graphics pipeline wired (OBJ + curated 2D UI)',
+  fs.existsSync(path.join(iosDir, 'Assets/OpenSource/OpenSourceOBJ')) &&
+  fs.existsSync(path.join(iosDir, 'Assets/OpenSource/OpenSourceUI')) &&
+  allSourcesText.includes('placeOpenSourceProps') &&
+  allSourcesText.includes('OpenSourceUIIcon') &&
+  fs.existsSync(path.join(iosDir, 'BattleTower.xcodeproj/project.pbxproj')) &&
+  fs.readFileSync(path.join(iosDir, 'BattleTower.xcodeproj/project.pbxproj'), 'utf8').includes('OpenSourceOBJ') &&
+  fs.readFileSync(path.join(iosDir, 'BattleTower.xcodeproj/project.pbxproj'), 'utf8').includes('OpenSourceUI'));
+
 const plist = fs.readFileSync(path.join(iosDir, 'Info.plist'), 'utf8');
 check('Info.plist well-formed XML header + bundle keys',
   plist.includes('<?xml') && plist.includes('<plist') && plist.includes('</plist>') && plist.includes('CFBundleExecutable') && plist.includes('UILaunchScreen'));

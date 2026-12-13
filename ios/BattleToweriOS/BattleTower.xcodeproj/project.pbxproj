@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		2030A828A775B8ED055F35B3 /* OpenSourceUI in Resources */ = {isa = PBXBuildFile; fileRef = F35E76337866BB89DBB7FB80 /* OpenSourceUI */; };
 		EA0CBEF0EF59579D7AB08592 /* OpenSourceAssets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3914401D2F110B79A97F4C8D /* OpenSourceAssets.swift */; };
 		987201CF38EC67817D31E5FD /* OpenSourceOBJ in Resources */ = {isa = PBXBuildFile; fileRef = 21C3A31AE0C28C955BB8B350 /* OpenSourceOBJ */; };
 		7789A54677399F662576A995 /* BattleTowerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = EFAB74DDBCF734A6ED156E13 /* BattleTowerApp.swift */; };
@@ -53,6 +54,7 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		F35E76337866BB89DBB7FB80 /* OpenSourceUI */ = {isa = PBXFileReference; lastKnownFileType = folder; name = "OpenSourceUI"; path = "Assets/OpenSource/OpenSourceUI"; sourceTree = "<group>"; };
 		3914401D2F110B79A97F4C8D /* OpenSourceAssets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "OpenSourceAssets.swift"; path = "Sources/Engine/OpenSourceAssets.swift"; sourceTree = "<group>"; };
 		21C3A31AE0C28C955BB8B350 /* OpenSourceOBJ */ = {isa = PBXFileReference; lastKnownFileType = folder; name = "OpenSourceOBJ"; path = "Assets/OpenSource/OpenSourceOBJ"; sourceTree = "<group>"; };
 		EFAB74DDBCF734A6ED156E13 /* BattleTowerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "BattleTowerApp.swift"; path = "Sources/App/BattleTowerApp.swift"; sourceTree = "<group>"; };
@@ -149,6 +151,7 @@
 			children = (
 				5D89434AB2E564596B9CAFB8 /* Assets.xcassets */,
 				21C3A31AE0C28C955BB8B350 /* OpenSourceOBJ */,
+				F35E76337866BB89DBB7FB80 /* OpenSourceUI */,
 				94DD3B925E9EBDAAD65A22A6 /* hero-city-of-gold.jpg */,
 				045561FE1DFC9A61B62364CF /* owner-recording.wav */,
 				797A6C12C5145D807A26A96C /* portrait-anika.jpg */,
@@ -266,6 +269,7 @@
 			files = (
 				8FC5827D4CDBAE1600081F05 /* Assets.xcassets in Resources */,
 				987201CF38EC67817D31E5FD /* OpenSourceOBJ in Resources */,
+				2030A828A775B8ED055F35B3 /* OpenSourceUI in Resources */,
 				E2F0CE3027F396C9E1CEB4E2 /* hero-city-of-gold.jpg in Resources */,
 				00532B0083899F91908CE1AD /* owner-recording.wav in Resources */,
 				5D63DFA72697608F30B26949 /* portrait-anika.jpg in Resources */,

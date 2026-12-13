@@ -51,13 +51,23 @@ Highlights: `cyberpunk_pack` (Neon-noir Vice Dimension), `buildings_pack_2` (Tex
 
 ## Using the models — INTEGRATED (v6.3, scripted, zero GUI)
 
-SceneKit can't read GLB natively, so the app ships **`OpenSourceOBJ/`** (folder reference in `project.pbxproj`), converted by **`scripts/glb2obj.py`** (trimesh + pygltflib). Scene loads `MDLAsset(url:)` → `SCNNode(mdlObject:)` via `OpenSourceAssets.swift`, which re-pivots each mesh to base-center and places it through `CitySceneController.placeOpenSourceProps()` (62 models → 74 placements, district table in `OpenSourceAssets.swift`). Kenney's shared `colormap.png` is re-injected as `map_Kd` per material; Quaternius keeps its vertex colors. Regenerate with:
+SceneKit can't read GLB natively, so the app ships **`OpenSourceOBJ/`** (folder reference in `project.pbxproj`), converted by **`scripts/glb2obj.py`** (trimesh + pygltflib). Scene loads `MDLAsset(url:)` → `SCNNode(mdlObject:)` via `OpenSourceAssets.swift`, which re-pivots each mesh to base-center and places it through `CitySceneController.placeOpenSourceProps()` (62 models → 82 placements, district table in `OpenSourceAssets.swift`). Kenney's shared `colormap.png` is re-injected as `map_Kd` per material; Quaternius keeps its vertex colors. Regenerate with:
 
     python3 -m venv /tmp/assetvenv && /tmp/assetvenv/bin/pip install trimesh pygltflib
     /tmp/assetvenv/bin/python scripts/glb2obj.py            # curated placement set
     /tmp/assetvenv/bin/python scripts/glb2obj.py --all      # every vendored GLB
 
-Converted but intentionally unused by placements: `car/hatchback-sports`, `cyberpunk_pack/Cable_Long`, `nature/tree_fat`, `simple_nature_pack/Tree2`, `street_pack/Street_Straight`, `survival_pack/FlareGun`, `survival_pack/GasCan`, `survival_pack/PropaneTank` — available for future districts. Higher-fidelity route (not required, still open): Reality Converter → USDZ → `SCNScene`.
+All 62 converted models are placed at least once: Gone Fishing carries the hatchback, flare gun, gas can and propane tank next to the tent/bonfire; Poppy Fields adds the fat tree and Tree2; the Anika Ext. approach gets a street slab; the Black Market gains a sagging cable. Higher-fidelity route (not required, still open): Reality Converter → USDZ → `SCNScene`.
+
+## Curated 2D/icon set — INTEGRATED (v6.3)
+
+`OpenSourceUI/` is a ~1.0 MB curated subset copied from Kenney CC0 packs: all Board Game Icons (64px), all white Game Icons (2×), regular explosion sprites, and flat foliage sprites. It is registered as a folder reference and loaded via `ThemeAndHelpers.OpenSourceUIAssets` / `OpenSourceUIIcon`:
+
+- AurumOS Phone grid uses CC0 icons (tower, cart, casino spinner, codex book, film, flag, crown, skull, flask, gear).
+- Vice Mart uses CC0 weapon icons (shield/sword/target/dice-sword) and supply icons (flasks, d20, iron, scroll, arrow).
+- THE OWNER’s vanish burst uses `regularExplosion04.png` as `SCNParticleSystem.particleImage`.
+
+The raw 2D folders stay in `Kenney/2d` and `Kenney/icons` for future use; only the curated `OpenSourceUI/` subset is copied into the iOS bundle.
 
 ## Credits (App Store “Acknowledgements”)
 

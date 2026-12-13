@@ -138,15 +138,51 @@ private struct PhoneMenuView: View {
             SoundManager.shared.playClick()
             action()
         } label: {
-            VStack(alignment: .leading, spacing: 3) {
-                Text(title).font(.system(size: 13, weight: .black)).foregroundColor(.white)
-                Text(sub).font(.system(size: 10, weight: .semibold)).foregroundColor(color)
+            HStack(spacing: 8) {
+                phoneTileIcon(for: title)
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(title.replacingOccurrences(of: #"^[^ ]+\s+"#, with: "", options: .regularExpression))
+                        .font(.system(size: 13, weight: .black))
+                        .foregroundColor(.white)
+                    Text(sub).font(.system(size: 10, weight: .semibold)).foregroundColor(color)
+                }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(12)
             .background(color.opacity(0.14))
             .clipShape(RoundedRectangle(cornerRadius: 14))
             .overlay(RoundedRectangle(cornerRadius: 14).stroke(color.opacity(0.45), lineWidth: 1))
+        }
+    }
+
+    private func phoneTileIcon(for title: String) -> OpenSourceUIIcon {
+        switch title {
+        case let t where t.contains("Battle Tower"):
+            return OpenSourceUIIcon("structure_tower", subdirectory: "board64", size: 24, tint: .towerGold, fallbackSystemName: "building.columns")
+        case let t where t.contains("Vice Mart"):
+            return OpenSourceUIIcon("shoppingCart", subdirectory: "gameWhite2x", size: 24, tint: .towerEmerald, fallbackSystemName: "cart")
+        case let t where t.contains("La Boutique"):
+            return OpenSourceUIIcon("tag_1", subdirectory: "board64", size: 24, tint: .towerPink, fallbackSystemName: "tag")
+        case let t where t.contains("El Dorado"):
+            return OpenSourceUIIcon("spinner", subdirectory: "board64", size: 24, tint: .towerGold, fallbackSystemName: "circle")
+        case let t where t.contains("Squad"):
+            return OpenSourceUIIcon("character", subdirectory: "board64", size: 24, tint: .towerCyan, fallbackSystemName: "person.3")
+        case let t where t.contains("Codex"):
+            return OpenSourceUIIcon("book_open", subdirectory: "board64", size: 24, tint: .purple, fallbackSystemName: "book")
+        case let t where t.contains("Anika Series"):
+            return OpenSourceUIIcon("movie", subdirectory: "gameWhite2x", size: 24, tint: .towerPink, fallbackSystemName: "film")
+        case let t where t.contains("Car's Race"):
+            return OpenSourceUIIcon("flag_triangle", subdirectory: "board64", size: 24, tint: .orange, fallbackSystemName: "flag")
+        case let t where t.contains("Summon OWNER"):
+            return OpenSourceUIIcon("crown_a", subdirectory: "board64", size: 24, tint: .towerGold, fallbackSystemName: "crown")
+        case let t where t.contains("Call Anika"):
+            return OpenSourceUIIcon("skull", subdirectory: "board64", size: 24, tint: .towerPink, fallbackSystemName: "exclamationmark.triangle")
+        case let t where t.contains("Free Heal"):
+            return OpenSourceUIIcon("flask_full", subdirectory: "board64", size: 24, tint: .towerEmerald, fallbackSystemName: "cross.case")
+        case let t where t.contains("60 FPS Studio"):
+            return OpenSourceUIIcon("gear", subdirectory: "gameWhite2x", size: 24, tint: .cyan, fallbackSystemName: "gearshape")
+        default:
+            return OpenSourceUIIcon("gamepad", subdirectory: "gameWhite2x", size: 24, tint: .white, fallbackSystemName: "gamecontroller")
         }
     }
 }
@@ -373,6 +409,7 @@ private struct MartSheetView: View {
                                 let isRam = w.id == .ancientSword
                                 GlassCard(borderColor: isRam ? .towerGold : (w.isAncientSeries ? .orange : .white.opacity(0.3))) {
                                     HStack(spacing: 12) {
+                                        weaponIcon(for: w)
                                         VStack(alignment: .leading, spacing: 3) {
                                             HStack(spacing: 6) {
                                                 Text(w.name)
@@ -424,7 +461,7 @@ private struct MartSheetView: View {
                                 let qty = s.inventory[item.id] ?? 0
                                 GlassCard(borderColor: item.id == "anti-anika-patch" ? .towerPink : .towerEmerald) {
                                     HStack {
-                                        Text(item.icon).font(.system(size: 28))
+                                        martItemIcon(for: item)
                                         VStack(alignment: .leading, spacing: 2) {
                                             Text("\(item.name)  (Bag: \(qty))")
                                                 .font(.system(size: 13, weight: .black))
@@ -479,6 +516,56 @@ private struct MartSheetView: View {
             .navigationTitle("Lord Context (L)'s Mart")
             .navigationBarTitleDisplayMode(.inline)
         )
+    }
+
+    private func martItemIcon(for item: ShopItemDef) -> OpenSourceUIIcon {
+        switch item.id {
+        case "anti-anika-patch":
+            return OpenSourceUIIcon("skull", subdirectory: "board64", size: 28, tint: .towerPink, fallbackSystemName: "cross.case")
+        case "aether-potion":
+            return OpenSourceUIIcon("flask_half", subdirectory: "board64", size: 28, tint: .towerEmerald, fallbackSystemName: "flask")
+        case "gold-elixir":
+            return OpenSourceUIIcon("flask_full", subdirectory: "board64", size: 28, tint: .towerGold, fallbackSystemName: "flask.fill")
+        case "pokedollar-orb":
+            return OpenSourceUIIcon("target", subdirectory: "gameWhite2x", size: 28, tint: .orange, fallbackSystemName: "target")
+        case "sovereign-orb":
+            return OpenSourceUIIcon("crown_b", subdirectory: "board64", size: 28, tint: .towerGold, fallbackSystemName: "crown")
+        case "evolution-prism", "solar-shard":
+            return OpenSourceUIIcon("d20", subdirectory: "board64", size: 28, tint: .purple, fallbackSystemName: "diamond")
+        case "ancient-shard":
+            return OpenSourceUIIcon("resource_iron", subdirectory: "board64", size: 28, tint: .orange, fallbackSystemName: "cube")
+        case "martial-scroll":
+            return OpenSourceUIIcon("notepad_write", subdirectory: "board64", size: 28, tint: .white, fallbackSystemName: "scroll")
+        case "glowing-diamond":
+            return OpenSourceUIIcon("d20_outline", subdirectory: "board64", size: 28, tint: .towerCyan, fallbackSystemName: "diamond.fill")
+        case "dark-arrow":
+            return OpenSourceUIIcon("arrow_diagonal", subdirectory: "board64", size: 28, tint: .purple, fallbackSystemName: "arrow.up.right")
+        case "weapon-scythe-token":
+            return OpenSourceUIIcon("dice_sword", subdirectory: "board64", size: 28, tint: .towerPink, fallbackSystemName: "seal")
+        case "aura-tonic":
+            return OpenSourceUIIcon("flask_full", subdirectory: "board64", size: 28, tint: .towerCyan, fallbackSystemName: "sparkles")
+        default:
+            return OpenSourceUIIcon("shoppingCart", subdirectory: "gameWhite2x", size: 28, tint: .towerEmerald, fallbackSystemName: "cart")
+        }
+    }
+
+    private func weaponIcon(for weapon: WeaponDef) -> OpenSourceUIIcon {
+        if weapon.id == .ancientShield {
+            return OpenSourceUIIcon("shield", subdirectory: "board64", size: 24, tint: .towerGold, fallbackSystemName: "shield")
+        }
+        if weapon.id == .scythe {
+            return OpenSourceUIIcon("dice_sword", subdirectory: "board64", size: 24, tint: .towerPink, fallbackSystemName: "wand.and.stars")
+        }
+        switch weapon.category {
+        case "Thrown", "Firearm":
+            return OpenSourceUIIcon("target", subdirectory: "gameWhite2x", size: 24, tint: .towerGold, fallbackSystemName: "scope")
+        case "Reaper":
+            return OpenSourceUIIcon("dice_sword", subdirectory: "board64", size: 24, tint: .towerPink, fallbackSystemName: "wand.and.stars")
+        case "Heavy":
+            return OpenSourceUIIcon("cards_skull", subdirectory: "board64", size: 24, tint: .white, fallbackSystemName: "hammer")
+        default:
+            return OpenSourceUIIcon("sword", subdirectory: "board64", size: 24, tint: weapon.isAncientSeries ? .towerGold : .white, fallbackSystemName: "sword")
+        }
     }
 }
 

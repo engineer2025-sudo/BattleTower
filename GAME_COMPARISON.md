@@ -76,26 +76,27 @@ Measured from tracked files (`git ls-files`), not from `node_modules/`, build ou
 
 ### Battle Tower v6.3 — local branch snapshot
 
-- **Tracked files:** 4,775
-- **Tracked payload:** **119.33 MB**
+- **Tracked files:** 5,195
+- **Tracked payload:** **120.39 MB**
   - Open-source kits/icons/2D kept for reuse: **59.79 MB** (4,433 files)
   - Audio: **39.82 MB** (11 files)
   - Engine-ready `OpenSourceOBJ/`: **10.10 MB** (128 files → **62 OBJ/MTL pairs**, 108,765 triangles)
+  - Curated `OpenSourceUI/` for iOS SwiftUI: **1.04 MB** (420 files — Board Game Icons, white Game Icons, foliage, explosion)
   - Non-OpenSource images/icons: **7.51 MB** (18 files)
   - Code: **1.80 MB** (134 files)
-- **Code lines:** **43,680** (extension-based counter)
+- **Code lines:** **43,847** (extension-based counter)
   - Web TS/TSX/JS/CSS/HTML: ~31.2k lines (~29.8k TS+TSX)
-  - Native iOS Swift: **~10.4k lines** (matches the 18/18 iOS verifier's ~10.4k figure)
+  - Native iOS Swift: **~10.6k lines** (matches the iOS verifier's ~10.6k figure)
   - UE5 starter C++/C#: **~2.0k lines**
   - `scripts/glb2obj.py`: 120 lines
-- **Binary/assets:** 4,446 files ≈ **107.14 MB** — Battle Tower is deliberately **asset-heavy, code-light** after vendoring CC0 kits.
-- Local workspace excluding `.git`, `node_modules`, `dist`: **128 MB**; `node_modules` is 253 MB locally and `dist/` is 26 MB; neither is tracked game source.
+- **Binary/assets:** 4,865 files ≈ **108.18 MB** — Battle Tower is deliberately **asset-heavy, code-light** after vendoring CC0 kits.
+- Local workspace excluding `.git`, `node_modules`, `dist`: **131 MB**; `node_modules` is 253 MB locally and `dist/` is 26 MB; neither is tracked game source.
 
 ### Side-by-side — mature open-source game projects
 
 | Project | Genre / role | Stars | GitHub size | Tracked payload | Code files | Code lines |
 |---|---|---:|---:|---:|---:|---:|
-| **Battle Tower v6.3 (this branch)** | Single-player RPG/open-world hybrid; web + native iOS + UE5 starter | 0 | 46.8 MB (default `main`; not this branch) | **119.33 MB** | **134** | **43,680** |
+| **Battle Tower v6.3 (this branch)** | Single-player RPG/open-world hybrid; web + native iOS + UE5 starter | 0 | 46.8 MB (default `main`; not this branch) | **120.39 MB** | **134** | **43,847** |
 | [OpenRA/OpenRA](https://github.com/OpenRA/OpenRA) | RTS engine/game (C&C/Red Alert classics) | 17,968 | 360.3 MB | 64.12 MB | 1,781 | 292,946 |
 | [supertuxkart/stk-code](https://github.com/supertuxkart/stk-code) | Kart racing | 5,526 | 397.9 MB | 98.31 MB | 2,955 | 1,058,755 |
 | [luanti-org/luanti](https://github.com/luanti-org/luanti) (ex-Minetest) | Voxel game engine | 13,966 | 147.6 MB | 45.11 MB | 1,440 | 413,345 |
@@ -114,7 +115,7 @@ Its **tracked payload** is:
 
 Why: Battle Tower's bytes are mostly **CC0 art kits kept reusable plus one engine-ready OBJ conversion**, not engine code. The big comparators are multi-year community projects with networking, modding, tooling, packaging and cross-platform builds; Battle Tower is a focused solo-built single-player game that spans web, SceneKit/Metal and a UE5 starter but does **not** have their engineering-hour budget.
 
-**Honest read:** this is not "how many lines equals quality." The interesting fact is the inverse — Battle Tower packs a full open-world loop, 23 canonical Fakémon, a tower, casino, wardrobe, garage, exams, Anika and three engine targets into **43.7k code lines**, with a deliberately bulky, license-clean CC0 asset library. The cost is repository size; the benefit is zero asset-hunt on a fresh clone.
+**Honest read:** this is not "how many lines equals quality." The interesting fact is the inverse — Battle Tower packs a full open-world loop, 23 canonical Fakémon, a tower, casino, wardrobe, garage, exams, Anika and three engine targets into **43.8k code lines**, with a deliberately bulky, license-clean CC0 asset library. The cost is repository size; the benefit is zero asset-hunt on a fresh clone.
 
 ## 7 · Verdict
 
