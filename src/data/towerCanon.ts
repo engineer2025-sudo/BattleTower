@@ -78,6 +78,24 @@ export const EXTRA_RULE_TOPICS = [
   },
 ];
 
+// Exact "*Extra" topic list from the pasted official Study Guide — do not trim or reorder.
+export const EXTRA_STUDY_TOPICS = [
+  'Ultra Beasts',
+  'Pseudo-Legendaries',
+  'Mythicals',
+  'Fakémon',
+  'Legendaries',
+  'Classes',
+  'Weapons',
+  'Dimensions',
+  'Distance',
+  'Secret Stats',
+] as const;
+
+// Red-highlight notice printed at the bottom of the official Study Guide. The pasted plain text
+// lost which lines were literally red, so the whole guide is treated as highlighted-important.
+export const STUDY_GUIDE_IMPORTANCE_NOTE = 'THE RED HIGHLIGHTED ABOVE IS VERY IMPORTANT.';
+
 // === ALL 6 CANONICAL BATTLE T.O.W.E.R. CLASSES ===
 export const TOWER_CLASSES: Record<TowerClassId, TowerClassDefinition> = {
   ace: {
@@ -1131,6 +1149,118 @@ export const TOWER_FAKEMONS: Record<FakemonId, ViceSpecies> = Object.fromEntries
 
 export const TOWER_FAKEMON_LIST: ViceSpecies[] = FAKEMON_SEEDS.map((s) => TOWER_FAKEMONS[s.id]);
 
+// === OFFICIAL STUDY GUIDE ANSWER KEYS (ASSESSMENT I & FINAL EXAM) ===
+export const ASSESSMENT1_ANSWER_KEY = [
+  {
+    id: 'a1-study-q1',
+    question: 'What happens when you run out of levels (below 1) ?',
+    answer: 'When you reach level 0, you get banned!',
+  },
+  {
+    id: 'a1-study-q2',
+    question: 'What happens when you die, but run out of lives?',
+    answer: 'You just get banned.',
+  },
+  {
+    id: 'a1-study-q3',
+    question: 'Name every Fakémon!',
+    answer:
+      'Taybel, Noob, Ritrockol. Among Us, Frugue, Chillmantis, Fangborn, Discaled, Magistreel, Virex, Valididdly, Raikitsu, Viscosythe, Wingz07, Japanese Symbol for Beginner, Draghastor, Chromatic, Videochairaquazaex, Egnever, sed.____ Dayrazaqaz, Isor, Calyrex-Hollow Rider.',
+  },
+  {
+    id: 'a1-study-q4',
+    question: 'Why can/can’t you have multiple Ace Pokémon?',
+    answer:
+      'The basic rules of the Ace class do not allow you to have more than one ace, therefore you can’t have multiple of them at one time.',
+  },
+  {
+    id: 'a1-study-q5',
+    question: 'Name the items needed to switch/become each class!',
+    answer:
+      'Necromancer - Scythe | Ancient-Arts - 5 Ancient Shards | Martial-Arts - Scroll | Doctor - Glowing Diamond | SS - Infused Dark Arrow | ACE - NONE',
+  },
+  {
+    id: 'a1-study-q6',
+    question: 'How many lives do you start with when first starting?',
+    answer: '3 and tshirts',
+  },
+] as const;
+
+export const FINAL_EXAM_ANSWER_KEY = [
+  {
+    id: 'fe-study-q1',
+    question: 'What does the ace class do? Try your best to explain in thorough detail.',
+    answer:
+      '(answers may vary, here is an example you could use:) Ace is a class that gives the user the ability to voluntarily gain a Pokémon or Fakémon with special abilities such as being LOCKED-IN and gaining an omni-boost and extra multipliers to various stats beyond the basics such as critical-hit rate, toughing-out fatal attacks, dodge-chances, move accuracies, S.T.A.B., etc. An ace Pokémon/Fakémon gains an extra 1.5x S.T.A.B. multiplier on top of their existing S.T.A.B. bonus.',
+  },
+  {
+    id: 'fe-study-q2',
+    question: 'Name every player-accesible weapon in Battle T.OW.E.R.',
+    answer:
+      'Chanook, Pistol, Knife, Switchblade, Ancient-Switchblade, Lava-Sword, Ancient-Shield, AK-47, Greatsword, Shuriken, Axe, Cursed Anchor, Doctor’s Knife, Scythe, DEPINS, Kunai, Isoluney.',
+  },
+  {
+    id: 'fe-study-q3',
+    question: 'Name every Pokémon type!',
+    answer:
+      'Normal, Fire, Water, Electric, Grass, Ice, Fighting, Poison, Ground, Flying, Psychic, Bug, Rock, Ghost, Dragon, Dark, Steel, Fairy.',
+  },
+  {
+    id: 'fe-study-q4',
+    question: 'List the items needed to become each class, along with it’s corresponding class.',
+    answer:
+      'Necromancer: Scythe, Ancient-Artist: 5x Ancient Shards, Martial-Artist: Scroll, Doctor: Glowing Diamond, Sharpshooter: Infused-Dark Arrow.',
+  },
+  {
+    id: 'fe-study-q5',
+    question: 'How many Pokémon are there in the Pokedex?',
+    answer: '1,025',
+  },
+  {
+    id: 'fe-study-q6',
+    question: 'How many lives are allocated incipiently?',
+    answer: '3',
+  },
+  {
+    id: 'fe-study-q7',
+    question: 'Explain the difference between Fakémon and Conceptual Fakémon.',
+    answer: 'Fakémon are in Real Time Battle T.OW.E.R.',
+  },
+  {
+    id: 'fe-study-q8',
+    question: 'How many legendary pokémon are there?',
+    answer: '94',
+  },
+  {
+    id: 'fe-study-q9',
+    question: 'Indentify one key feature about each class and write it down!',
+    answer:
+      'This answer depends on what you value the most, and so, instead of writing an answer I’m going to go ahead and say the amazing word that we know as hi.',
+  },
+  {
+    id: 'fe-study-q10',
+    question: 'How many mythical pokémon are there?',
+    answer: '23',
+  },
+  {
+    id: 'fe-study-q11',
+    question: 'Garrett thinks all legendaries are mythicals. Do you agree with him? (  Y  /  N  )',
+    answer: 'N',
+  },
+  {
+    id: 'fe-study-q12',
+    question:
+      'What are the pros, cons, obtainment, abilities, and progression of every class? (Answers will NOT be provided for this question…) [hint hint]',
+    answer:
+      'good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck.',
+  },
+  {
+    id: 'fe-study-q13',
+    question: 'True or false: Diddy is in T.O.W.E.R. (  Y  /  N  )',
+    answer: 'UNANSWERED (not provided in the official pasted answer key)',
+  },
+] as const;
+
 // === OFFICIAL STUDY GUIDE QUESTIONS (ASSESSMENT I & FINAL EXAM) ===
 export interface ExamQuestion {
   id: string;
@@ -1287,3 +1417,78 @@ export const EXAM_QUESTIONS: ExamQuestion[] = [
       '18 Pokémon Types (Normal → Fairy) and 17 Player-Accessible Weapons (Chanook → Isoluney).',
   },
 ];
+
+export const FULL_STUDY_GUIDE_MARKDOWN = `# OFFICIAL BATTLE T.O.W.E.R. STUDY GUIDE — ASSESSMENT I & FINAL EXAM
+
+## STUDY GUIDE - ASSESSMENT I: Answer Key
+
+What happens when you run out of levels (below 1) ?
+
+When you reach level 0, you get banned!
+
+What happens when you die, but run out of lives?
+
+You just get banned.
+
+Name every Fakémon!
+
+Taybel, Noob, Ritrockol. Among Us, Frugue, Chillmantis, Fangborn, Discaled, Magistreel, Virex, Valididdly, Raikitsu, Viscosythe, Wingz07, Japanese Symbol for Beginner, Draghastor, Chromatic, Videochairaquazaex, Egnever, sed.____ Dayrazaqaz, Isor, Calyrex-Hollow Rider. _____________________________
+
+Why can/can’t you have multiple Ace Pokémon?
+
+The basic rules of the Ace class do not allow you to have more than one ace, therefore you can’t have multiple of them at one time.________________
+
+Name the items needed to switch/become each class!
+
+Necromancer - Scythe | Ancient-Arts - 5 Ancient Shards | Martial-Arts - Scroll | Doctor - Glowing Diamond | SS - Infused Dark Arrow | ACE - NONE__________
+
+How many lives do you start with when first starting? 3 and tshirts
+
+## STUDY GUIDE - FINAL EXAM
+
+What does the ace class do? Try your best to explain in thorough detail.
+
+(answers may vary, here is an example you could use:) Ace is a class that gives the user the ability to voluntarily gain a Pokémon or Fakémon with special abilities such as being LOCKED-IN and gaining an omni-boost and extra multipliers to various stats beyond the basics such as critical-hit rate, toughing-out fatal attacks, dodge-chances, move accuracies, S.T.A.B., etc. An ace Pokémon/Fakémon gains an extra 1.5x S.T.A.B. multiplier on top of their existing S.T.A.B. bonus.
+
+Name every player-accesible weapon in Battle T.OW.E.R.
+
+Chanook, Pistol, Knife, Switchblade, Ancient-Switchblade, Lava-Sword, Ancient-Shield, AK-47, Greatsword, Shuriken, Axe, Cursed Anchor, Doctor’s Knife, Scythe, DEPINS, Kunai, Isoluney.
+
+Name every Pokémon type!
+
+Normal, Fire, Water, Electric, Grass, Ice, Fighting, Poison, Ground, Flying, Psychic, Bug, Rock, Ghost, Dragon, Dark, Steel, Fairy.
+
+List the items needed to become each class, along with it’s corresponding class.
+
+Necromancer: Scythe, Ancient-Artist: 5x Ancient Shards, Martial-Artist: Scroll, Doctor: Glowing Diamond, Sharpshooter: Infused-Dark Arrow.
+
+How many Pokémon are there in the Pokedex? 1,025
+
+How many lives are allocated incipiently? 3
+
+Explain the difference between Fakémon and Conceptual Fakémon.
+
+Fakémon are in Real Time Battle T.OW.E.R.
+
+How many legendary pokémon are there? 94
+
+Indentify one key feature about each class and write it down!
+
+This answer depends on what you value the most, and so, instead of writing an answer I’m going to go ahead and say the amazing word that we know as hi.
+
+How many mythical pokémon are there? 23
+
+Garrett thinks all legendaries are mythicals. Do you agree with him? (  Y  /  N  )
+
+N
+
+What are the pros, cons, obtainment, abilities, and progression of every class? (Answers will NOT be provided for this question…) [hint hint]
+
+good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck.
+
+True or false: Diddy is in T.O.W.E.R. (  Y  /  N  )
+
+*Extra: Learn about the rules of Ultra Beasts, Pseudo-Legendaries, Mythicals, Fakémon, Legendaries, Classes, Weapons, Dimensions, Distance, and Secret Stats.
+
+THE RED HIGHLIGHTED ABOVE IS VERY IMPORTANT.
+`;

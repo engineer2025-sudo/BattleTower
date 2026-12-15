@@ -155,6 +155,38 @@ try {
     assert.ok(intTxt.includes('createLinearReflectorShader()'));
   });
 
+  check('Official Study Guide answer keys bundled in canon + STUDY_GUIDE.md', () => {
+    assert.equal(canonMod.ASSESSMENT1_ANSWER_KEY.length, 6);
+    assert.equal(canonMod.FINAL_EXAM_ANSWER_KEY.length, 13);
+    assert.equal(canonMod.EXTRA_STUDY_TOPICS.length, 10);
+    assert.equal(canonMod.STUDY_GUIDE_IMPORTANCE_NOTE, 'THE RED HIGHLIGHTED ABOVE IS VERY IMPORTANT.');
+    assert.match(canonMod.FULL_STUDY_GUIDE_MARKDOWN, /1,025/);
+    assert.match(canonMod.FULL_STUDY_GUIDE_MARKDOWN, /How many mythical pokémon are there\? 23/i);
+    assert.match(canonMod.FULL_STUDY_GUIDE_MARKDOWN, /How many legendary pokémon are there\? 94/i);
+    assert.equal(canonMod.FINAL_EXAM_ANSWER_KEY[10].id, 'fe-study-q11');
+    assert.equal(canonMod.FINAL_EXAM_ANSWER_KEY[10].answer, 'N');
+    // Verbatim class-switch item strings (Assessment I Q5 + Final Exam Q4)
+    assert.match(canonMod.ASSESSMENT1_ANSWER_KEY[4].answer, /Necromancer - Scythe \| Ancient-Arts - 5 Ancient Shards/);
+    assert.match(canonMod.FINAL_EXAM_ANSWER_KEY[3].answer, /Sharpshooter: Infused-Dark Arrow\./);
+    // Player-accessible weapons line preserved verbatim
+    assert.match(canonMod.FINAL_EXAM_ANSWER_KEY[1].answer, /DEPINS, Kunai, Isoluney\./);
+
+    const mdPath = path.resolve('STUDY_GUIDE.md');
+    assert.ok(fs.existsSync(mdPath), 'STUDY_GUIDE.md missing at repo root');
+    const md = fs.readFileSync(mdPath, 'utf8');
+    for (const marker of [
+      'OFFICIAL BATTLE T.O.W.E.R. STUDY GUIDE',
+      'STUDY GUIDE - ASSESSMENT I: Answer Key',
+      'STUDY GUIDE - FINAL EXAM',
+      'How many lives do you start with when first starting? 3 and tshirts',
+      'Chanook, Pistol, Knife, Switchblade',
+      'Indentify one key feature about each class',
+      'THE RED HIGHLIGHTED ABOVE IS VERY IMPORTANT.',
+    ]) {
+      assert.ok(md.includes(marker), `STUDY_GUIDE.md missing: ${marker}`);
+    }
+  });
+
   check('UE5 DataTables & C++ source sync check', () => {
     const dtDir = path.resolve('unreal/BattleTowerUE5/Content/DataTables');
     const required = [
@@ -172,12 +204,18 @@ try {
       'DT_SpeciesLore.json',
       'DT_CityLandmarks.json',
       'DT_StudyGuide_Exams.json',
+      'DT_StudyGuide_Full.json',
     ];
     for (const f of required) {
       const p = path.join(dtDir, f);
       assert.ok(fs.existsSync(p), `Missing UE5 DataTable: ${f}`);
       JSON.parse(fs.readFileSync(p, 'utf8'));
     }
+    const fullGuide = JSON.parse(fs.readFileSync(path.join(dtDir, 'DT_StudyGuide_Full.json'), 'utf8'));
+    assert.ok(Array.isArray(fullGuide) && fullGuide.length === 1, 'DT_StudyGuide_Full.json should hold one OfficialStudyGuide row');
+    assert.ok(fullGuide[0].Markdown.includes('THE RED HIGHLIGHTED ABOVE IS VERY IMPORTANT.'));
+    assert.ok(fullGuide[0].Assessment1AnswerKey.length === 6);
+    assert.ok(fullGuide[0].FinalExamAnswerKey.length === 13);
   });
 
   check('All 8 canonical JPEG assets, Mac app icon & THE OWNER audio exist in public/assets/', () => {

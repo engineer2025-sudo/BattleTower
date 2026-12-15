@@ -22,7 +22,7 @@ This directory contains a clean, genuine **Unreal Engine 5.4+ C++ project scaffo
 - `WildRiftEncounterActor.{h,cpp}` — Placeable Wild Dimensional Rift encounter spawner with Aurel (`1.0×`) & Sovereign (`1.85×`) Orb capture evaluation.
 - `LivingCityTrafficSubsystem.{h,cpp}` — World subsystem tracking anonymous ambient traffic/crowds, 0–5 City Spotlight Heat stars & decay, and stunt-jump payouts.
 
-## Synced DataTables (`Content/DataTables/` — 25 files)
+## Synced DataTables (`Content/DataTables/` — 26 files)
 Re-generate anytime from the repo root with:
 ```bash
 npm run export:ue5
@@ -46,7 +46,8 @@ Exports:
 - `DT_TowerFloors.json` (10 Battle Tower floors)
 - `DT_StreetRaceCircuit.json` (Car's 12 checkpoints scaled to Unreal `cm`)
 - `DT_PokemonTypes.json` (all 18 Pokémon types + official Pokédex counts: 1,025 / 94 Legendary / 23 Mythical)
-- `DT_StudyGuide_Exams.json` (Assessment I & Final Exam answer keys)
+- `DT_StudyGuide_Exams.json` (Assessment I & Final Exam quiz answer keys)
+- `DT_StudyGuide_Full.json` (full verbatim official Study Guide — Assessment I + Final Exam answer keys, extra topics & the `THE RED HIGHLIGHTED ABOVE IS VERY IMPORTANT.` notice; `STUDY_GUIDE.md` at the repo root is the human-readable source)
 - `DT_CustomCharacters_Template.json` (empty slot ready for your next character list)
 
 ## How to Open in Unreal Engine 5.4+ (Windows / macOS)

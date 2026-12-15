@@ -1117,6 +1117,7 @@ private struct CodexSheetView: View {
                     Text("6 Classes").tag(0)
                     Text("Study Exam").tag(1)
                     Text("Canon Lore").tag(2)
+                    Text("Answer Key").tag(3)
                 }
                 .pickerStyle(.segmented)
                 .padding(.horizontal, 16)
@@ -1194,6 +1195,74 @@ private struct CodexSheetView: View {
                                     }
                                 }
                                 .padding(14)
+                            }
+                        } else if tab == 3 {
+                            VStack(spacing: 10) {
+                                GlassCard(borderColor: .red.opacity(0.6)) {
+                                    VStack(alignment: .leading, spacing: 4) {
+                                        Text("OFFICIAL STUDY GUIDE — FULL ANSWER KEY").font(.system(size: 12, weight: .black)).foregroundColor(.red)
+                                        Text(CanonicalData.studyGuideImportanceNote)
+                                            .font(.system(size: 11, weight: .black))
+                                            .foregroundColor(.red.opacity(0.9))
+                                        Text("Verbatim from the official Battle T.O.W.E.R. documents (STUDY_GUIDE.md).")
+                                            .font(.system(size: 10))
+                                            .foregroundColor(.white.opacity(0.6))
+                                    }
+                                    .padding(12)
+                                }
+
+                                GlassCard(borderColor: .towerGold) {
+                                    VStack(alignment: .leading, spacing: 8) {
+                                        Text("ASSESSMENT I — ANSWER KEY").font(.system(size: 12, weight: .black)).foregroundColor(.towerGold)
+                                        ForEach(Array(CanonicalData.assessment1AnswerKey.enumerated()), id: \.element.id) { idx, item in
+                                            VStack(alignment: .leading, spacing: 2) {
+                                                Text("\(idx + 1). \(item.question)")
+                                                    .font(.system(size: 11, weight: .bold))
+                                                    .foregroundColor(.white)
+                                                Text("↳ \(item.answer)")
+                                                    .font(.system(size: 11))
+                                                    .foregroundColor(.towerEmerald)
+                                            }
+                                            .frame(maxWidth: .infinity, alignment: .leading)
+                                        }
+                                    }
+                                    .padding(12)
+                                }
+
+                                GlassCard(borderColor: .towerCyan) {
+                                    VStack(alignment: .leading, spacing: 8) {
+                                        Text("FINAL EXAM — ANSWER KEY").font(.system(size: 12, weight: .black)).foregroundColor(.towerCyan)
+                                        ForEach(Array(CanonicalData.finalExamAnswerKey.enumerated()), id: \.element.id) { idx, item in
+                                            VStack(alignment: .leading, spacing: 2) {
+                                                Text("\(idx + 1). \(item.question)")
+                                                    .font(.system(size: 11, weight: .bold))
+                                                    .foregroundColor(.white)
+                                                Text("↳ \(item.answer)")
+                                                    .font(.system(size: 11))
+                                                    .foregroundColor(.towerEmerald)
+                                            }
+                                            .frame(maxWidth: .infinity, alignment: .leading)
+                                        }
+                                    }
+                                    .padding(12)
+                                }
+
+                                GlassCard(borderColor: .purple.opacity(0.6)) {
+                                    VStack(alignment: .leading, spacing: 6) {
+                                        Text("*EXTRA — LEARN THE RULES OF").font(.system(size: 12, weight: .black)).foregroundColor(.purple)
+                                        LazyVGrid(columns: [GridItem(.adaptive(minimum: 110), spacing: 6)], alignment: .leading, spacing: 6) {
+                                            ForEach(CanonicalData.extraStudyTopics, id: \.self) { topic in
+                                                Text(topic.uppercased())
+                                                    .font(.system(size: 9, weight: .black))
+                                                    .foregroundColor(.white.opacity(0.9))
+                                                    .padding(.vertical, 5).padding(.horizontal, 8)
+                                                    .background(Color.purple.opacity(0.28))
+                                                    .clipShape(Capsule())
+                                            }
+                                        }
+                                    }
+                                    .padding(12)
+                                }
                             }
                         } else {
                             GlassCard {

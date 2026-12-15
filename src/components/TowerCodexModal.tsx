@@ -16,9 +16,13 @@ import {
   X,
 } from 'lucide-react';
 import {
+  ASSESSMENT1_ANSWER_KEY,
   EXAM_QUESTIONS,
   EXTRA_RULE_TOPICS,
+  EXTRA_STUDY_TOPICS,
+  FINAL_EXAM_ANSWER_KEY,
   POKEMON_TYPES,
+  STUDY_GUIDE_IMPORTANCE_NOTE,
   TOWER_CLASSES,
   TOWER_CLASS_LIST,
   TOWER_FAKEMON_LIST,
@@ -687,7 +691,7 @@ export function TowerCodexModal({
                   className="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold text-gold-200 flex items-center gap-1.5 cursor-pointer"
                 >
                   <Eye className="w-3.5 h-3.5" />
-                  {showKey ? 'Hide Answer Key' : 'Peek Study Guide Key'}
+                  {showKey ? 'Hide Official Answer Key' : 'Peek Study Guide Key'}
                 </button>
               </div>
 
@@ -750,6 +754,70 @@ export function TowerCodexModal({
                 >
                   {isSubmitted ? 'Re-Grade Exam' : 'Submit Exam'}
                 </button>
+              </div>
+            </div>
+          )}
+
+          {/* OFFICIAL FULL STUDY GUIDE ANSWER KEY (Assessment I + Final Exam) */}
+          {tab === 'exams' && showKey && (
+            <div className="mt-5 max-w-3xl mx-auto rounded-2xl border border-red-500/45 bg-red-950/20 p-4 sm:p-5">
+              <div>
+                <p className="text-[10px] font-black uppercase tracking-widest text-red-300">
+                  Official Study Guide — Full Answer Key (STUDY_GUIDE.md)
+                </p>
+                <h3 className="font-display text-lg font-bold text-white">
+                  Battle T.O.W.E.R. Assessment I &amp; Final Exam
+                </h3>
+              </div>
+
+              <p className="mt-2 text-xs font-black uppercase tracking-wider text-red-300">
+                {STUDY_GUIDE_IMPORTANCE_NOTE}
+              </p>
+
+              <div className="mt-3 grid gap-3">
+                <section className="rounded-xl border border-white/12 bg-black/45 p-3">
+                  <h4 className="text-xs font-black uppercase tracking-widest text-gold-200">
+                    Assessment I — Answer Key
+                  </h4>
+                  <ol className="mt-2 space-y-2">
+                    {ASSESSMENT1_ANSWER_KEY.map((q, i) => (
+                      <li key={q.id} className="text-[11px] leading-snug">
+                        <span className="font-bold text-white">{i + 1}. {q.question}</span>
+                        <span className="block text-emerald-200/95 italic mt-0.5">↳ {q.answer}</span>
+                      </li>
+                    ))}
+                  </ol>
+                </section>
+
+                <section className="rounded-xl border border-white/12 bg-black/45 p-3">
+                  <h4 className="text-xs font-black uppercase tracking-widest text-cyan-200">
+                    Final Exam — Answer Key
+                  </h4>
+                  <ol className="mt-2 space-y-2">
+                    {FINAL_EXAM_ANSWER_KEY.map((q, i) => (
+                      <li key={q.id} className="text-[11px] leading-snug">
+                        <span className="font-bold text-white">{i + 1}. {q.question}</span>
+                        <span className="block text-emerald-200/95 italic mt-0.5">↳ {q.answer}</span>
+                      </li>
+                    ))}
+                  </ol>
+                </section>
+
+                <section className="rounded-xl border border-fuchsia-400/30 bg-fuchsia-500/10 p-3">
+                  <h4 className="text-xs font-black uppercase tracking-widest text-fuchsia-200">
+                    *Extra — Learn the rules of
+                  </h4>
+                  <div className="mt-2 flex flex-wrap gap-1.5">
+                    {EXTRA_STUDY_TOPICS.map((topic) => (
+                      <span
+                        key={topic}
+                        className="px-2 py-1 rounded-lg border border-fuchsia-300/35 bg-fuchsia-500/15 text-[10px] font-bold uppercase tracking-wide text-fuchsia-100"
+                      >
+                        {topic}
+                      </span>
+                    ))}
+                  </div>
+                </section>
               </div>
             </div>
           )}

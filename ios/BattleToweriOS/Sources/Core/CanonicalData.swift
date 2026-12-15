@@ -734,4 +734,47 @@ public enum CanonicalData {
         ExamQuestionDef(id: "q11", prompt: "How many canonical Real-Time Battle T.O.W.E.R. Fakémon exist?", choices: ["6", "18", "23", "29"], correctIndex: 2, explanation: "Exactly 23 canonical Real-Time Fakémon — zero invented species!"),
         ExamQuestionDef(id: "q12", prompt: "What is the Ancient Sword benchmarked to?", choices: ["A fancy lunch", "1 TB DDR5 ECC RAM", "A small yacht", "A bag of beans"], correctIndex: 1, explanation: "1 TB of enterprise DDR5 server RAM — priced to exactly ₽85,000,000 Pokédollars!"),
     ]
+
+    // MARK: - Official Study Guide Answer Keys (Assessment I + Final Exam)
+    // Verbatim from the official Battle T.O.W.E.R. study guide documents. THE RED HIGHLIGHTED ABOVE IS VERY IMPORTANT.
+
+    public static let studyGuideImportanceNote = "THE RED HIGHLIGHTED ABOVE IS VERY IMPORTANT."
+
+    public static let assessment1AnswerKey: [StudyGuideAnswerDef] = [
+        StudyGuideAnswerDef(id: "a1-study-q1", question: "What happens when you run out of levels (below 1) ?", answer: "When you reach level 0, you get banned!"),
+        StudyGuideAnswerDef(id: "a1-study-q2", question: "What happens when you die, but run out of lives?", answer: "You just get banned."),
+        StudyGuideAnswerDef(id: "a1-study-q3", question: "Name every Fakémon!", answer: "Taybel, Noob, Ritrockol. Among Us, Frugue, Chillmantis, Fangborn, Discaled, Magistreel, Virex, Valididdly, Raikitsu, Viscosythe, Wingz07, Japanese Symbol for Beginner, Draghastor, Chromatic, Videochairaquazaex, Egnever, sed.____ Dayrazaqaz, Isor, Calyrex-Hollow Rider."),
+        StudyGuideAnswerDef(id: "a1-study-q4", question: "Why can/can’t you have multiple Ace Pokémon?", answer: "The basic rules of the Ace class do not allow you to have more than one ace, therefore you can’t have multiple of them at one time."),
+        StudyGuideAnswerDef(id: "a1-study-q5", question: "Name the items needed to switch/become each class!", answer: "Necromancer - Scythe | Ancient-Arts - 5 Ancient Shards | Martial-Arts - Scroll | Doctor - Glowing Diamond | SS - Infused Dark Arrow | ACE - NONE"),
+        StudyGuideAnswerDef(id: "a1-study-q6", question: "How many lives do you start with when first starting?", answer: "3 and tshirts"),
+    ]
+
+    public static let finalExamAnswerKey: [StudyGuideAnswerDef] = [
+        StudyGuideAnswerDef(id: "fe-study-q1", question: "What does the ace class do? Try your best to explain in thorough detail.", answer: "(answers may vary, here is an example you could use:) Ace is a class that gives the user the ability to voluntarily gain a Pokémon or Fakémon with special abilities such as being LOCKED-IN and gaining an omni-boost and extra multipliers to various stats beyond the basics such as critical-hit rate, toughing-out fatal attacks, dodge-chances, move accuracies, S.T.A.B., etc. An ace Pokémon/Fakémon gains an extra 1.5x S.T.A.B. multiplier on top of their existing S.T.A.B. bonus."),
+        StudyGuideAnswerDef(id: "fe-study-q2", question: "Name every player-accesible weapon in Battle T.OW.E.R.", answer: "Chanook, Pistol, Knife, Switchblade, Ancient-Switchblade, Lava-Sword, Ancient-Shield, AK-47, Greatsword, Shuriken, Axe, Cursed Anchor, Doctor’s Knife, Scythe, DEPINS, Kunai, Isoluney."),
+        StudyGuideAnswerDef(id: "fe-study-q3", question: "Name every Pokémon type!", answer: "Normal, Fire, Water, Electric, Grass, Ice, Fighting, Poison, Ground, Flying, Psychic, Bug, Rock, Ghost, Dragon, Dark, Steel, Fairy."),
+        StudyGuideAnswerDef(id: "fe-study-q4", question: "List the items needed to become each class, along with it’s corresponding class.", answer: "Necromancer: Scythe, Ancient-Artist: 5x Ancient Shards, Martial-Artist: Scroll, Doctor: Glowing Diamond, Sharpshooter: Infused-Dark Arrow."),
+        StudyGuideAnswerDef(id: "fe-study-q5", question: "How many Pokémon are there in the Pokedex?", answer: "1,025"),
+        StudyGuideAnswerDef(id: "fe-study-q6", question: "How many lives are allocated incipiently?", answer: "3"),
+        StudyGuideAnswerDef(id: "fe-study-q7", question: "Explain the difference between Fakémon and Conceptual Fakémon.", answer: "Fakémon are in Real Time Battle T.OW.E.R."),
+        StudyGuideAnswerDef(id: "fe-study-q8", question: "How many legendary pokémon are there?", answer: "94"),
+        StudyGuideAnswerDef(id: "fe-study-q9", question: "Indentify one key feature about each class and write it down!", answer: "This answer depends on what you value the most, and so, instead of writing an answer I’m going to go ahead and say the amazing word that we know as hi."),
+        StudyGuideAnswerDef(id: "fe-study-q10", question: "How many mythical pokémon are there?", answer: "23"),
+        StudyGuideAnswerDef(id: "fe-study-q11", question: "Garrett thinks all legendaries are mythicals. Do you agree with him? (  Y  /  N  )", answer: "N"),
+        StudyGuideAnswerDef(id: "fe-study-q12", question: "What are the pros, cons, obtainment, abilities, and progression of every class? (Answers will NOT be provided for this question…) [hint hint]", answer: "good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck. good luck."),
+        StudyGuideAnswerDef(id: "fe-study-q13", question: "True or false: Diddy is in T.O.W.E.R. (  Y  /  N  )", answer: "UNANSWERED (not provided in the official pasted answer key)"),
+    ]
+
+    public static let extraStudyTopics: [String] = [
+        "Ultra Beasts",
+        "Pseudo-Legendaries",
+        "Mythicals",
+        "Fakémon",
+        "Legendaries",
+        "Classes",
+        "Weapons",
+        "Dimensions",
+        "Distance",
+        "Secret Stats",
+    ]
 }

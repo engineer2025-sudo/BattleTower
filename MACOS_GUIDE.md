@@ -108,7 +108,7 @@ npm run preview     # Serve production dist/ at http://localhost:4173
   - `E`: Talk / Enter 3D interior / Wild Rift / Street Race
   - `F`: Enter / Exit nearest supercar
   - `Tab`: Open **AurumOS Smartphone** (Garage, Contracts, Trophies, Matchup Lab, Radio, Snapmatic)
-  - `B`: **Battle T.O.W.E.R. Codex** (Exams, 23 Fakémon, 6 Classes, 17 Weapons, 18×18 Types)
+  - `B`: **Battle T.O.W.E.R. Codex** (Exams + full verbatim Study Guide Answer Keys, 23 Fakémon, 6 Classes, 17 Weapons, 18×18 Types)
   - `V`: **Squad & Storage Box**
   - `M`: **City GPS Map** (fast travel)
   - `G`: **Graphics Studio** (Look Presets, ACES Exposure, Bloom, **Motion3D Mini Physics**, Weather, Time of Day)

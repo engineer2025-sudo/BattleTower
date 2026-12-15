@@ -253,6 +253,17 @@ check('Open-source graphics pipeline wired (OBJ + curated 2D UI)',
   fs.readFileSync(path.join(iosDir, 'BattleTower.xcodeproj/project.pbxproj'), 'utf8').includes('OpenSourceOBJ') &&
   fs.readFileSync(path.join(iosDir, 'BattleTower.xcodeproj/project.pbxproj'), 'utf8').includes('OpenSourceUI'));
 
+check('Official Study Guide answer keys wired in iOS Codex',
+  allSourcesText.includes('assessment1AnswerKey') &&
+  allSourcesText.includes('finalExamAnswerKey') &&
+  allSourcesText.includes('studyGuideImportanceNote') &&
+  allSourcesText.includes('Answer Key') &&
+  allSourcesText.includes('THE RED HIGHLIGHTED ABOVE IS VERY IMPORTANT.') &&
+  allSourcesText.includes('Taybel, Noob, Ritrockol.') &&
+  allSourcesText.includes('DEPINS, Kunai, Isoluney.') &&
+  fs.existsSync(path.join(root, 'STUDY_GUIDE.md')),
+  'CanonicalData.swift carries the verbatim Assessment I + Final Exam keys, GameplayModals.swift exposes the Answer Key tab, and STUDY_GUIDE.md ships at repo root.');
+
 const plist = fs.readFileSync(path.join(iosDir, 'Info.plist'), 'utf8');
 check('Info.plist well-formed XML header + bundle keys',
   plist.includes('<?xml') && plist.includes('<plist') && plist.includes('</plist>') && plist.includes('CFBundleExecutable') && plist.includes('UILaunchScreen'));

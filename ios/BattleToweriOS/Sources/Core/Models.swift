@@ -453,6 +453,12 @@ public struct ExamQuestionDef: Codable, Sendable, Identifiable {
     public let explanation: String
 }
 
+public struct StudyGuideAnswerDef: Codable, Sendable, Identifiable {
+    public let id: String
+    public let question: String
+    public let answer: String
+}
+
 // MARK: - Graphics & Thermal-Safe 60 FPS Settings
 
 public enum MetalQualityPreset: String, CaseIterable, Codable, Sendable, Identifiable {

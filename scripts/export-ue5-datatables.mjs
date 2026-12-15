@@ -212,8 +212,19 @@ try {
     types: canonMod.POKEMON_TYPES,
   });
 
-  // 10. Official Study Guide Exams (Assessment I & Final Exam)
+  // 10. Official Study Guide Exams (Assessment I & Final Exam) + Full official answer key
   writeJson('DT_StudyGuide_Exams.json', canonMod.EXAM_QUESTIONS);
+  writeJson('DT_StudyGuide_Full.json', [
+    {
+      Name: 'OfficialStudyGuide',
+      Title: 'BATTLE T.O.W.E.R. Study Guide — Assessment I & Final Exam',
+      Markdown: canonMod.FULL_STUDY_GUIDE_MARKDOWN,
+      Assessment1AnswerKey: canonMod.ASSESSMENT1_ANSWER_KEY,
+      FinalExamAnswerKey: canonMod.FINAL_EXAM_ANSWER_KEY,
+      ExtraStudyTopics: canonMod.EXTRA_STUDY_TOPICS,
+      ImportanceNote: canonMod.STUDY_GUIDE_IMPORTANCE_NOTE,
+    },
+  ]);
 
   // 11. Full 18x18 Pokémon Type Effectiveness Matrix (v4)
   const typeMatrixRows = typeChartMod.exportTypeChartRows().map((r) => ({
@@ -350,7 +361,7 @@ try {
   ]);
 
   console.log(
-    `Exported UE5 DataTables -> ${OUT_DIR} (${coreViceRows.length} Core Vices, ${fakemonRows.length} Real-Time Fakémon, ${classRows.length} Classes, ${weaponRows.length} Weapons, ${wardrobeRows.length} Wardrobe items incl. T-Shirts, ${npcRows.length} NPCs, ${floorRows.length} Tower Floors, ${raceRows.length} Race Checkpoints, ${typeMatrixRows.length}x18 Type Matrix, ${dimRows.length} Dimensions, ${stashRows.length} Stashes, ${riftRows.length} Wild Rifts, ${contractRows.length} Contracts, ${canonMod.EXAM_QUESTIONS.length} Exam Questions)`
+      `Exported UE5 DataTables -> ${OUT_DIR} (${coreViceRows.length} Core Vices, ${fakemonRows.length} Real-Time Fakémon, ${classRows.length} Classes, ${weaponRows.length} Weapons, ${wardrobeRows.length} Wardrobe items incl. T-Shirts, ${npcRows.length} NPCs, ${floorRows.length} Tower Floors, ${raceRows.length} Race Checkpoints, ${typeMatrixRows.length}x18 Type Matrix, ${dimRows.length} Dimensions, ${stashRows.length} Stashes, ${riftRows.length} Wild Rifts, ${contractRows.length} Contracts, ${canonMod.EXAM_QUESTIONS.length} Exam Questions, 1 Full Study Guide)`
   );
 } finally {
   await server.close();
